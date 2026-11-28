@@ -44,14 +44,20 @@ export function channelState(value,env){
   return state;
 }
 export const channelTables=env=>env.VERCEL_ENV==='production'&&env.BROADCAST_SANDBOX!=='1'?{channels:'broadcast_channels',library:'broadcast_libraries'}:{channels:'broadcast_channels_preview',library:'broadcast_libraries_preview'};
-export function createChannelStore(env){
+export function createChannelStore(env,{connect=neon}={}){
   const table=channelTables(env);
   let sql,ready;
   async function db(){
     if(!env.DATABASE_URL)throw new Error('No channel database');
-    sql??=neon(env.DATABASE_URL);
-    ready??=(async()=>{await sql.query(`CREATE TABLE IF NOT EXISTS ${table.channels} (id text PRIMARY KEY, control_hash text NOT NULL, state jsonb NOT NULL, revision integer NOT NULL DEFAULT 1, updated_at timestamptz NOT NULL DEFAULT now())`);await sql.query(`CREATE TABLE IF NOT EXISTS ${table.library} (channel_id text PRIMARY KEY REFERENCES ${table.channels}(id) ON DELETE CASCADE, items jsonb NOT NULL DEFAULT '[]', revision integer NOT NULL DEFAULT 1)`);})().catch(e=>{ready=null;throw e;});
-    await ready;return sql;
+    sql??=connect(env.DATABASE_URL);
+    // Existing channels need one query, not two schema writes on every cold start.
+    return {async query(text,params){
+      try{return await sql.query(text,params);}catch(error){
+        if(error.code!=='42P01')throw error;
+        ready??=(async()=>{await sql.query(`CREATE TABLE IF NOT EXISTS ${table.channels} (id text PRIMARY KEY, control_hash text NOT NULL, state jsonb NOT NULL, revision integer NOT NULL DEFAULT 1, updated_at timestamptz NOT NULL DEFAULT now())`);await sql.query(`CREATE TABLE IF NOT EXISTS ${table.library} (channel_id text PRIMARY KEY REFERENCES ${table.channels}(id) ON DELETE CASCADE, items jsonb NOT NULL DEFAULT '[]', revision integer NOT NULL DEFAULT 1)`);})().catch(e=>{ready=null;throw e;});
+        await ready;return sql.query(text,params);
+      }
+    }};
   }
   return {
     async create(id,hash,state){const dbsql=await db();const rows=await dbsql.query(`INSERT INTO ${table.channels} (id,control_hash,state) VALUES ($1,$2,$3::jsonb) RETURNING id,state,revision,updated_at`,[id,hash,JSON.stringify(state)]);return rows[0];},

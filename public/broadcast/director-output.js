@@ -39,7 +39,7 @@ export async function runDirectorOutput({id,api,root,base}){
   const epoch=nonce;
   try{
    const url=new URL(api,location.origin);url.search=new URLSearchParams({channel:id});
-   const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(4000)});
+   const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw new Error('Channel unavailable');
    const row=await response.json();if(row.id!==id||row.state?.directorVersion!==2||row.revision<lastRevision)throw new Error('Invalid director state');
    lastSuccess=Date.now();lastRevision=row.revision;document.body.dataset.connection='ok';

@@ -15,7 +15,7 @@ export function createDirectorChannel({api='/api/broadcast',base=location.href,o
  const notify=()=>onChange();
  async function request(method,body,library=false){
   const url=new URL(api,location.origin);url.search=new URLSearchParams(binding?{channel:binding.id,...(library?{library:'1'}:{})}:{channels:'1'});
-  const response=await fetch(url,{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(8000),headers:{...(method!=='GET'?{'content-type':'application/json',...(binding?{authorization:'Bearer '+binding.key}:{})}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const response=await fetch(url,{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000),headers:{...(method!=='GET'?{'content-type':'application/json',...(binding?{authorization:'Bearer '+binding.key}:{})}:{})},...(body?{body:JSON.stringify(body)}:{})});
   const data=await response.json();if(!response.ok){const failure=new Error(data.error||'OBS connection failed');failure.status=response.status;throw failure;}return data;
  }
  function accept(next){if(!row||next.revision>=row.revision){row=next;sandbox=next.sandbox===true;}error='';}

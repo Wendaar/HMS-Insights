@@ -21,7 +21,7 @@ export function createChannelControl({api,base,getState,onChange}){
   if(imported){binding={id:imported[1],key:imported[2]};localStorage.setItem(storageKey,JSON.stringify(binding));const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);}
   const endpoint=library=>{const url=new URL(api,location.origin);url.search=new URLSearchParams(binding?{channel:binding.id,...(library?{library:'1'}:{})}:{channels:'1'});return url.href;};
   async function request(method,body,library=false){
-    const response=await fetch(endpoint(library),{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),
+    const response=await fetch(endpoint(library),{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(12000),
       headers:method==='GET'?{}:{'content-type':'application/json',...(binding?{authorization:'Bearer '+binding.key}:{})},...(body?{body:JSON.stringify(body)}:{})});
     const data=await response.json();if(!response.ok)throw new Error(data.error||'OBS kanál nyní není dostupný. Zkuste to znovu.');return data;
   }
@@ -58,7 +58,7 @@ export async function runChannelView({id,api,root,base}){
     try{
       if(!valid(id))throw new Error('Invalid channel');
       const url=new URL(api,location.origin);url.search=new URLSearchParams({channel:id});
-      const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(4000)});
+      const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)});
       if(!response.ok)throw new Error('Channel unavailable');
       const row=await response.json(),s=row.state;
       if(row.id!==id||!s||typeof s.visible!=='boolean'||!/^([A-Z][A-Z0-9_]{1,23})$/.test(s.org))throw new Error('Invalid state');
