@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createChannelHandler,channelState} from '../src/web/broadcast-channel.js';
+import {createChannelHandler,channelState,channelFailureReason} from '../src/web/broadcast-channel.js';
 export function memoryChannels(){const rows=new Map();return {
   async create(id,hash,state){const row={id,control_hash:hash,state,revision:1};rows.set(id,row);return row;},
   async get(id){return rows.get(id);},
@@ -9,6 +9,15 @@ export function memoryChannels(){const rows=new Map();return {
 export const fixtureChannelState={org:'EUCHL',gameId:'6C02DF50-CE27-11F1-A5F0-6320901B5AD5',lang:'cs',layer:'opening',side:'home',period:'current',page:1,insight:'',visible:true};
 export const channelTestEnv={HMS_EUCHL_ORGANIZATION_ID:'11111111-1111-1111-1111-111111111111',HMS_EUCHL_API_TOKEN:'server-token'};
 const response=()=>({headers:{},setHeader(k,v){this.headers[k]=v;},status(code){this.code=code;return this;},json(value){this.body=value;}});
+test('storage diagnostics classify failures without logging secrets or channel keys',async()=>{
+  assert.equal(channelFailureReason(new Error('Your compute time quota has been exceeded')),'database-limit');
+  assert.equal(channelFailureReason(new Error('password authentication failed')),'database-authentication');
+  const logs=[],secret='postgresql://private:secret@database/private';
+  const handler=createChannelHandler({env:channelTestEnv,store:{get:async()=>{throw new Error(secret);}},logger:{error:(...args)=>logs.push(args)}});
+  const res=response();await handler({method:'GET',headers:{},query:{channel:'a'.repeat(48)}},res);
+  assert.equal(res.code,503);assert.deepEqual(logs,[['broadcast-channel-storage','database-unavailable']]);
+  assert.ok(!JSON.stringify([logs,res.body]).includes(secret));
+});
 test('channel public URL can read but cannot control; keys are hashed and never returned by reads',async()=>{
   const store=memoryChannels(),handler=createChannelHandler({env:channelTestEnv,store}),headers={'content-type':'application/json'};
   const created=response();await handler({method:'POST',headers,body:{state:{...fixtureChannelState,token:'never-copy'}},query:{channels:'1'}},created);

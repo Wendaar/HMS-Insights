@@ -8,6 +8,17 @@ import {isGameId} from '../domain/game-summary.js';
 import {broadcastLibrary,LIBRARY_BYTES} from '../domain/broadcast-library.js';
 export const channelId=v=>typeof v==='string'&&/^[a-f0-9]{48}$/.test(v);
 const digest=v=>createHash('sha256').update(v).digest('hex');
+// Log only recognised categories: database errors may contain connection secrets.
+export function channelFailureReason(error){
+  const message=String(error?.message??'').toLowerCase();
+  if(/quota|compute.*limit|exceed.*limit/.test(message))return 'database-limit';
+  if(/suspend|disabled|inactive/.test(message))return 'database-suspended';
+  if(/password|authentication|unauthorized/.test(message))return 'database-authentication';
+  if(/read.only|permission denied/.test(message))return 'database-permission';
+  if(/timeout|timed out/.test(message))return 'database-timeout';
+  if(/fetch|connect|network|socket/.test(message))return 'database-connection';
+  return 'database-unavailable';
+}
 export function channelState(value,env){
   if(!value||value.org!==organizationEntry(value.org,env).code||!isGameId(value.gameId)||!organizationConfig(value.org,env).token
     ||!['cs','en'].includes(value.lang)||!['opening','periods','lineup','scoresheet','insights','cta','sponsors','announcement','powerplay','leaders','leaders-strip','standings','next','results'].includes(value.layer)
@@ -99,6 +110,10 @@ export function createChannelHandler(options={}){
       if(!token)return res.status(403).json({error:'Chybí oprávnění ovládat kanál.'});
       const row=await store.update(id,digest(token),body.revision,state);
       return row?res.status(200).json(publicRow(row)):res.status(409).json({error:'Kanál nebyl změněn. Obnovte ovládání; kanál mohl změnit jiný ovladač.'});
-    }catch(e){return res.status(e instanceof TypeError||e instanceof SyntaxError?400:503).json({error:e instanceof TypeError||e instanceof SyntaxError?'Neplatné nastavení kanálu.':'OBS kanál nyní není dostupný. Zkuste to znovu.'});}
+    }catch(e){
+      const invalid=e instanceof TypeError||e instanceof SyntaxError;
+      if(!invalid)(options.logger??console).error('broadcast-channel-storage',channelFailureReason(e));
+      return res.status(invalid?400:503).json({error:invalid?'Neplatné nastavení kanálu.':'OBS kanál nyní není dostupný. Zkuste to znovu.'});
+    }
   };
 }
