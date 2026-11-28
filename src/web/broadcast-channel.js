@@ -8,6 +8,17 @@ import {isGameId} from '../domain/game-summary.js';
 import {broadcastLibrary,LIBRARY_BYTES} from '../domain/broadcast-library.js';
 export const channelId=v=>typeof v==='string'&&/^[a-f0-9]{48}$/.test(v);
 const digest=v=>createHash('sha256').update(v).digest('hex');
+// Log only recognised categories: database errors may contain connection secrets.
+export function channelFailureReason(error){
+  const message=String(error?.message??'').toLowerCase();
+  if(/quota|compute.*limit|exceed.*limit/.test(message))return 'database-limit';
+  if(/suspend|disabled|inactive/.test(message))return 'database-suspended';
+  if(/password|authentication|unauthorized/.test(message))return 'database-authentication';
+  if(/read.only|permission denied/.test(message))return 'database-permission';
+  if(/timeout|timed out/.test(message))return 'database-timeout';
+  if(/fetch|connect|network|socket/.test(message))return 'database-connection';
+  return 'database-unavailable';
+}
 export function channelState(value,env){
   if(!value||value.org!==organizationEntry(value.org,env).code||!isGameId(value.gameId)||!organizationConfig(value.org,env).token
     ||!['cs','en'].includes(value.lang)||!['opening','periods','lineup','scoresheet','insights','cta','sponsors','announcement','powerplay','leaders','leaders-strip','standings','next','results'].includes(value.layer)
@@ -33,14 +44,20 @@ export function channelState(value,env){
   return state;
 }
 export const channelTables=env=>env.VERCEL_ENV==='production'&&env.BROADCAST_SANDBOX!=='1'?{channels:'broadcast_channels',library:'broadcast_libraries'}:{channels:'broadcast_channels_preview',library:'broadcast_libraries_preview'};
-export function createChannelStore(env){
+export function createChannelStore(env,{connect=neon}={}){
   const table=channelTables(env);
   let sql,ready;
   async function db(){
     if(!env.DATABASE_URL)throw new Error('No channel database');
-    sql??=neon(env.DATABASE_URL);
-    ready??=(async()=>{await sql.query(`CREATE TABLE IF NOT EXISTS ${table.channels} (id text PRIMARY KEY, control_hash text NOT NULL, state jsonb NOT NULL, revision integer NOT NULL DEFAULT 1, updated_at timestamptz NOT NULL DEFAULT now())`);await sql.query(`CREATE TABLE IF NOT EXISTS ${table.library} (channel_id text PRIMARY KEY REFERENCES ${table.channels}(id) ON DELETE CASCADE, items jsonb NOT NULL DEFAULT '[]', revision integer NOT NULL DEFAULT 1)`);})().catch(e=>{ready=null;throw e;});
-    await ready;return sql;
+    sql??=connect(env.DATABASE_URL);
+    // Existing channels need one query, not two schema writes on every cold start.
+    return {async query(text,params){
+      try{return await sql.query(text,params);}catch(error){
+        if(error.code!=='42P01')throw error;
+        ready??=(async()=>{await sql.query(`CREATE TABLE IF NOT EXISTS ${table.channels} (id text PRIMARY KEY, control_hash text NOT NULL, state jsonb NOT NULL, revision integer NOT NULL DEFAULT 1, updated_at timestamptz NOT NULL DEFAULT now())`);await sql.query(`CREATE TABLE IF NOT EXISTS ${table.library} (channel_id text PRIMARY KEY REFERENCES ${table.channels}(id) ON DELETE CASCADE, items jsonb NOT NULL DEFAULT '[]', revision integer NOT NULL DEFAULT 1)`);})().catch(e=>{ready=null;throw e;});
+        await ready;return sql.query(text,params);
+      }
+    }};
   }
   return {
     async create(id,hash,state){const dbsql=await db();const rows=await dbsql.query(`INSERT INTO ${table.channels} (id,control_hash,state) VALUES ($1,$2,$3::jsonb) RETURNING id,state,revision,updated_at`,[id,hash,JSON.stringify(state)]);return rows[0];},
@@ -99,6 +116,10 @@ export function createChannelHandler(options={}){
       if(!token)return res.status(403).json({error:'Chybí oprávnění ovládat kanál.'});
       const row=await store.update(id,digest(token),body.revision,state);
       return row?res.status(200).json(publicRow(row)):res.status(409).json({error:'Kanál nebyl změněn. Obnovte ovládání; kanál mohl změnit jiný ovladač.'});
-    }catch(e){return res.status(e instanceof TypeError||e instanceof SyntaxError?400:503).json({error:e instanceof TypeError||e instanceof SyntaxError?'Neplatné nastavení kanálu.':'OBS kanál nyní není dostupný. Zkuste to znovu.'});}
+    }catch(e){
+      const invalid=e instanceof TypeError||e instanceof SyntaxError;
+      if(!invalid)(options.logger??console).error('broadcast-channel-storage',channelFailureReason(e));
+      return res.status(invalid?400:503).json({error:invalid?'Neplatné nastavení kanálu.':'OBS kanál nyní není dostupný. Zkuste to znovu.'});
+    }
   };
 }
