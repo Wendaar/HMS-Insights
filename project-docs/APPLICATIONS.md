@@ -17,6 +17,7 @@ Last reviewed: 2026-11-10. This is a **navigation index**, not a guarantee that 
 | All Stars | [ALL-STARS](../docs/ALL-STARS.md) | Check API beta versus historical sheet-based generator. |
 | Team comparison | [TEAM-COMPARISON](../docs/TEAM-COMPARISON.md) | Organisation-scoped comparison tooling. |
 | Playoff players | [PLAYOFF-PLAYERS](../docs/PLAYOFF-PLAYERS.md) | Existing configuration/public output. |
+| Player Universe / Player Intelligence (V0 proposal) | [Product specification](../docs/PLAYER-UNIVERSE.md), [data audit](../docs/PLAYER-UNIVERSE-DATA-AUDIT.md), [architecture](../docs/PLAYER-UNIVERSE-ARCHITECTURE.md), [V1 task](../docs/PLAYER-UNIVERSE-V1.md) | Audit/design only; future profiles, cards and spotlight. Existing game-specific Player Card contracts remain unchanged. |
 | Photo tools / archive | [PHOTO-PICKER](../docs/PHOTO-PICKER.md), [HMS-FLICKR-API](../docs/HMS-FLICKR-API.md), `photo-archive/` | Verify photo archive implementation state from files; do not assume production readiness. |
 | Virtual Camera | [VIRTUAL-CAMERA](../docs/VIRTUAL-CAMERA.md) | Camera signalling/control is independent of a specific HMS game. |
 | Public portal / embeds | [PUBLIC-PORTAL](../docs/PUBLIC-PORTAL.md), [GAMES-EMBED](../docs/GAMES-EMBED.md) | Check iframe, routing and CORS/security behaviour before modifying. |
