@@ -13,6 +13,7 @@ export const metrics={
  savePercentage:{field:'sv',role:'goalie',cs:'Úspěšnost %',en:'Save %',direction:-1,digits:2},
 };
 export const widgetRegistry={
+ 'player-profile':{widgetType:'player-profile',name:'Player Profile / Profil hráče',description:'Hráč, kariéra, statistiky a historie zápasů.',category:'Players',icon:'◈',supportedScopes:scopeKeys,supportedDisplayModes:['auto','full','compact'],renderer:'player-profile',dataRequirements:['player-intelligence-v1'],configSchema:{playerSelection:{mode:['fixed','context','search']},modules:{enum:['overview','breakdown','rankings','games']}}},
  "game-strip":{widgetType:"game-strip",name:"Zápasový pás / Game Strip",description:"Rozpis, výsledky a odkazy po hracích dnech.",category:"Games",icon:"↔",supportedScopes:scopeKeys,supportedDisplayModes:["auto"],renderer:"game-strip",dataRequirements:["season-games"],configSchema:{}},
  insights:{widgetType:'insights',name:'Insights / Příklepy',description:'To nejlepší z ledu · veřejný výběr organizace.',category:'Content',icon:'✦',supportedScopes:['organisationId'],supportedDisplayModes:['auto'],renderer:'insights',dataRequirements:['public-insights'],configSchema:{}},
  leaders:{widgetType:'leaders',name:'Leaders',description:'Jedna statistika, TOP 5 nebo TOP 10. Hráči i brankáři.',category:'Statistics',icon:'#',supportedScopes:scopeKeys,supportedDisplayModes:['auto','standard','compact'],renderer:'leaders',dataRequirements:['official-player-statistics'],configSchema:{metric:{enum:Object.keys(metrics),default:'points'},limit:{enum:[5,10],default:5},displayMode:{enum:['auto','standard','compact'],default:'auto'}}},
@@ -34,6 +35,14 @@ export function normalizeWidget(input){
  const layout=input.layout??{},section=layout.section??(input.widgetType==='game-strip'?'top':'bottom'),width=layout.width??'full';
  if(!['top','main','bottom'].includes(section)||!['full','half','third'].includes(width))throw new TypeError('widget layout');
  const result={widgetInstanceId:input.widgetInstanceId,widgetType:input.widgetType,enabled:input.enabled!==false,placement,scope,layout:{section,width},display:{mode,showPlayerPhoto:display.showPlayerPhoto!==false,showTeamLogo:display.showTeamLogo!==false,showScopeBranding:display.showScopeBranding!==false}};
+ if(input.widgetType==='player-profile'){
+  const selection=input.playerSelection??{mode:'search'};
+  if(!['fixed','context','search'].includes(selection.mode)||selection.playerId!=null&&!uuid(selection.playerId)||selection.mode==='fixed'&&!uuid(selection.playerId))throw new TypeError('Player selection');
+  result.playerSelection={mode:selection.mode,...(selection.playerId?{playerId:selection.playerId.toLowerCase()}:{})};
+  result.range=input.range??'career';if(!['career','season'].includes(result.range))throw new TypeError('Profile range');
+  result.role=input.role??'skater';if(!['skater','goalie'].includes(result.role))throw new TypeError('Profile role');
+  const modules=input.modules??['overview','breakdown','rankings','games'];if(!Array.isArray(modules)||modules.length>4||new Set(modules).size!==modules.length||!modules.every(m=>['overview','breakdown','rankings','games'].includes(m)))throw new TypeError('Profile modules');result.modules=[...modules];
+ }
  if(input.widgetType==='insights'&&Object.keys(scope).some(k=>k!=='organisationId'&&scope[k]))throw new TypeError('Insights supports organisation scope only');
  if(input.widgetType==='leaders'){
   const metric=input.metric??'points',limit=input.limit??5;if(!Object.hasOwn(metrics,metric)||![5,10].includes(limit))throw new TypeError('widget metric/limit');

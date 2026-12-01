@@ -1,27 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {PGlite} from '@electric-sql/pglite';
 import {playerRepository,playerNamespace} from '../src/infrastructure/player-intelligence-repository.js';
 import {createPlayerIntelligence} from '../src/app/player-intelligence.js';
 import {createPlayersHandler} from '../src/web/players-handler.js';
 import {aggregatePlayerFacts,playerScope} from '../src/domain/player-intelligence.js';
-export const id=n=>`${String(n).padStart(8,'0')}-1111-4111-8111-111111111111`;
-export const playerTestEnv={HMS_PHM_ORGANIZATION_ID:id(1),HMS_EUCHL_ORGANIZATION_ID:id(2),HMS_PHM_PORTAL_ADMIN_SECRET:'test-only',HMS_EUCHL_PORTAL_ADMIN_SECRET:'euchl-test'};
-export async function playerDatabase(){
- const pg=new PGlite();for(const f of ['001_mvp.sql','002_media_context.sql','005_game_event_snapshot.sql'])await pg.exec(await readFile(new URL('../db/migrations/'+f,import.meta.url),'utf8'));
- await pg.exec(`alter table games add column competition_name text,add column season_name text,add column group_name text,add column phase_name text,add column score_was_overridden boolean default false;`);
- await pg.exec(await readFile(new URL('../db/migrations/009_player_intelligence.sql',import.meta.url),'utf8'));
- const sql={query:async(t,v=[])=>(await pg.query(t,v)).rows};return {pg,sql,repo:playerRepository({sql,env:playerTestEnv})};
-}
-export async function insertPlayerGame(pg,{game=100,org=1,team=20,season=10,player=50,goals=2,goalie=false,sparse=false,photo=null}={}){
- const roster=[{id:id(player),teamId:id(team),isGoalie:goalie,name:goalie?'Matěj Brankář':'Štěpán Hokejista',number:27,position:goalie?'G':'F',imageUrl:photo}];
- await pg.transaction(async tx=>{
-  await tx.query(`insert into games(game_id,organization_id,competition_id,season_id,group_id,phase_id,status,played_on,started_at,home_team_id,away_team_id,home_team_name,away_team_name,home_score,away_score,competition_name,season_name,group_name,phase_name,event_snapshot) values($1,$2,$3,$4,$5,$6,'FINISHED','2026-10-10','2026-10-10 18:00',$7,$8,'HMS Wolves','HMS Bears',2,1,'HMS Cup','2026/27','Division A','Regular',$9)`,[id(game),id(org),id(11),id(season),id(30),id(40),id(team),id(21),JSON.stringify({collections:{goals:!sparse,saves:!sparse,penalties:!sparse},roster})]);
-  await tx.query(`insert into team_game_stats(game_id,team_id,team_name,side,goals,goals_against,score_difference,lineup_size,result,primary_color) values($1,$2,'HMS Wolves','HOME',2,1,1,1,'WIN','#167b89')`,[id(game),id(team)]);
-  if(!goalie)await tx.query(`insert into player_game_stats(game_id,player_id,team_id,player_name,goals,assists,pim,player_image_url) values($1,$2,$3,'Štěpán Hokejista',$4,1,0,$5)`,[id(game),id(player),id(team),goals,photo]);
- });
-}
+import {persistAnalysisPostgres} from '../src/infrastructure/postgres-repository.js';
+import {analyzeHmsResponses} from '../src/app/analyze.js';
+import {gameEvents,lineup} from '../src/fixtures/zbraslav-kosti.js';
+import {id,playerTestEnv,playerDatabase,insertPlayerGame} from '../scripts/player-test-support.mjs';
 test('real PostgreSQL migration, durable aggregation, transfers, correction/deletion and tenant guard',async()=>{
  const {pg,repo}=await playerDatabase();try{
   await insertPlayerGame(pg);await insertPlayerGame(pg,{game:101,team:22,season:12});
@@ -62,6 +48,8 @@ test('sparse history stays unknown and eventless goalie has lineup observations 
   const s=createPlayerIntelligence({env:playerTestEnv,playerRepository:repo});
   const p=await s.profile('phm',{playerId:id(50)},{preview:true});assert.equal(p.overview.goals.value,null);assert.equal(p.coverage.complete,false);
   const k=await s.profile('phm',{playerId:id(51),role:'goalie'},{preview:true});assert.equal(k.overview.appearances.value,1);assert.equal(k.overview.savePercentage.value,null);assert.equal(k.overview.verifiedAppearances.value,null);assert.equal(k.identity.name,'Matěj Brankář');
+  await insertPlayerGame(pg,{game:102,player:50,goalie:true});await repo.drain(id(1));
+  assert.equal((await s.profile('phm',{playerId:id(50),role:'skater'},{preview:true})).identity.position,'F');assert.equal((await s.profile('phm',{playerId:id(50),role:'goalie'},{preview:true})).identity.position,'G');
   assert.ok(!JSON.stringify(p).includes('registration'));assert.throws(()=>playerScope({range:'career',seasonId:id(10)}),TypeError);
   assert.throws(()=>aggregatePlayerFacts([{game_id:'x',role:'skater',fact:{}},{game_id:'x',role:'skater',fact:{}}]),/Duplicate/);
  }finally{await pg.close();}
@@ -75,5 +63,34 @@ test('authorized publication requires explicit approval; public and foreign muta
   assert.equal((await run({...request,headers:{...request.headers,origin:'https://evil.example',host:'localhost'}})).code,403);
   assert.equal((await run({...request,body:{...request.body,publicationApproved:true}})).code,200);
   assert.equal((await run({...request,body:{...request.body,publicationApproved:true}})).code,409);
+ }finally{await pg.close();}
+});
+test('existing transactional importer replays/corrects snapshots and CAS cannot publish obsolete aggregates',async()=>{
+ const {pg,sql,repo}=await playerDatabase();try{
+  const analysis=analyzeHmsResponses(gameEvents,lineup),org=analysis.game.organizationId;
+  // Match Neon deferred query semantics, executing all writes in the actual PG transaction.
+  const lazy={query(text,values=[]){return {text,values,then(resolve,reject){return sql.query(text,values).then(resolve,reject);}};},transaction:queries=>pg.transaction(async tx=>{for(const q of queries)await tx.query(q.text,q.values);})};
+  const opts={sql:lazy,ensureSchema:false,refreshSeasonInsights:false,refreshRankingInsight:false};
+  await persistAnalysisPostgres(analysis,opts);await repo.drain(org,{limit:50});
+  const player=analysis.game.playerStats.find(p=>p.goals>0),before=await repo.state(org,player.playerId),count=(await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n;
+  await Promise.all([persistAnalysisPostgres(analysis,opts),persistAnalysisPostgres(analysis,opts)]);await repo.drain(org,{limit:50});
+  assert.equal((await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n,count);assert.deepEqual((await repo.state(org,player.playerId)).projection.buckets,before.projection.buckets);
+  let raced=false;const raceSql={query:async(t,v)=>{if(!raced&&t.startsWith('update player_intelligence_state set projection')){raced=true;await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);}return sql.query(t,v);}};
+  await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);
+  const worker=playerRepository({sql:raceSql,env:playerTestEnv});assert.equal((await worker.drain(org,{limit:50})).saved,0);
+  const dirty=await repo.state(org,player.playerId);assert.notEqual(dirty.generation,dirty.cached_generation);await repo.drain(org,{limit:50});
+  assert.equal((await repo.state(org,player.playerId)).projection.buckets[0].counts.goals,player.goals+2);
+  await assert.rejects(pg.transaction(async tx=>{await tx.query('delete from games where game_id=$1',[analysis.game.gameId]);throw Error('interrupt');}),/interrupt/);
+  assert.equal((await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n,count);
+ }finally{await pg.close();}
+});
+test('one bounded-history failure is retried durably without starving other player aggregates',async()=>{
+ const {pg,sql,repo}=await playerDatabase();try{
+  await insertPlayerGame(pg);await insertPlayerGame(pg,{game:101,player:51,goalie:true});
+  const failingSql={query:(text,values)=>text.startsWith('select * from player_intelligence_facts')&&values[1]===id(50)?Promise.resolve(Array(20001).fill({})):sql.query(text,values)};
+  const result=await playerRepository({sql:failingSql,env:playerTestEnv}).drain(id(1));assert.equal(result.saved,1);assert.equal(result.failures[0].reason,'history-bound');
+  const failed=await repo.state(id(1),id(50));assert.equal(failed.attempts,1);assert.notEqual(failed.generation,failed.cached_generation);assert.equal((await repo.drain(id(1))).processed,0);
+  // A corrected contribution immediately makes that player's job eligible again.
+  await pg.query('update player_game_stats set goals=3 where player_id=$1',[id(50)]);assert.equal((await repo.drain(id(1))).saved,1);
  }finally{await pg.close();}
 });

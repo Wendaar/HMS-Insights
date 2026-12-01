@@ -3,8 +3,8 @@ begin;
 create table if not exists player_intelligence_state (
  organization_id uuid not null, player_id uuid not null,
  generation bigint not null default 1, cached_generation bigint not null default 0,
- public boolean not null default false, portrait_allowed boolean not null default false,
- policy_revision bigint not null default 0, projection jsonb,
+ projection jsonb,
+ retry_after timestamptz not null default now(),attempts integer not null default 0,
  updated_at timestamptz not null default now(), aggregated_at timestamptz,
  primary key (organization_id,player_id)
 );
@@ -19,9 +19,17 @@ create table if not exists player_intelligence_facts (
 create index if not exists player_intelligence_log_idx on player_intelligence_facts (organization_id,player_id,role,played_on desc,started_at desc,game_id desc);
 create table if not exists player_intelligence_rankings (
  organization_id uuid not null, scope_key text not null, role text not null,
- projection jsonb not null, refreshed_at timestamptz not null default now(),
+ projection jsonb not null, source_generation bigint not null, refreshed_at timestamptz not null default now(),
  primary key(organization_id,scope_key,role)
 );
+create table if not exists player_intelligence_organizations(organization_id uuid primary key,generation bigint not null default 1);
+create table if not exists player_intelligence_ranking_items (
+ organization_id uuid not null,scope_key text not null,role text not null,record_key text not null,
+ player_id uuid not null,context_team_key text not null,projection jsonb not null,
+ primary key(organization_id,scope_key,role,record_key),
+ foreign key(organization_id,scope_key,role) references player_intelligence_rankings(organization_id,scope_key,role) on delete cascade
+);
+create index if not exists player_intelligence_rank_player_idx on player_intelligence_ranking_items(organization_id,scope_key,role,player_id,context_team_key);
 create table if not exists player_intelligence_publications (
  namespace text not null, organization_id uuid not null, player_id uuid not null,
  public boolean not null default false, portrait_allowed boolean not null default false,
@@ -32,19 +40,25 @@ create table if not exists player_intelligence_publications (
 -- transaction. Cascades on deletion retain identity/policy but remove all facts.
 create or replace function player_intelligence_dirty() returns trigger language plpgsql as $$
 begin
+ -- Acquire tenant generation before individual players consistently, avoiding
+ -- opposite player-order deadlocks between two imported games of one tenant.
+ insert into player_intelligence_organizations values(coalesce(new.organization_id,old.organization_id),1)
+ on conflict(organization_id) do update set generation=player_intelligence_organizations.generation+1;
  insert into player_intelligence_state(organization_id,player_id) values(coalesce(new.organization_id,old.organization_id),coalesce(new.player_id,old.player_id))
- on conflict(organization_id,player_id) do update set generation=player_intelligence_state.generation+1,updated_at=now();
- delete from player_intelligence_rankings where organization_id=coalesce(new.organization_id,old.organization_id);
+ on conflict(organization_id,player_id) do update set generation=player_intelligence_state.generation+1,updated_at=now(),retry_after=now(),attempts=0;
+ -- Keep owned scope proof for a bounded lazy refresh. Public reads require the
+ -- exact current generation, so an older ranking can never be served here.
  return null;
 end $$;
 drop trigger if exists player_intelligence_fact_dirty on player_intelligence_facts;
 create trigger player_intelligence_fact_dirty after insert or update or delete on player_intelligence_facts for each row execute function player_intelligence_dirty();
 
--- Called after commit-time canonical writes, including legacy writers. Facts
+-- Called at deferred commit time after canonical writes, including legacy writers. Facts
 -- contain an allowlisted contribution, never the source response or biography.
 create or replace function player_intelligence_refresh_game(target uuid) returns void language plpgsql as $$
 declare g games%rowtype;
 begin
+ perform pg_advisory_xact_lock(hashtextextended(lower(target::text),0));
  select * into g from games where game_id=target;
  if not found then return; end if;
  if g.status<>'FINISHED' then delete from player_intelligence_facts where game_id=target; return; end if;
@@ -108,18 +122,14 @@ create constraint trigger player_intelligence_child_changed after insert or upda
 drop trigger if exists player_intelligence_child_changed on team_game_stats;
 create constraint trigger player_intelligence_child_changed after insert or update or delete on team_game_stats deferrable initially deferred for each row execute function player_intelligence_child_changed();
 -- Ownership guard also survives the existing delete/reinsert import transaction.
-create or replace function player_intelligence_owner_guard() returns trigger language plpgsql as $$
-begin
- if exists(select 1 from player_intelligence_facts where game_id=new.game_id and organization_id<>new.organization_id) then raise exception 'Game organization cannot change'; end if;
- return new;
-end $$;
 -- Immutable ownership ledger prevents delete/reinsert tenant reassignment.
-create table if not exists player_intelligence_game_owners(game_id uuid primary key,organization_id uuid not null);
-insert into player_intelligence_game_owners select game_id,organization_id from games on conflict do nothing;
+create table if not exists player_intelligence_game_owners(game_id uuid primary key,organization_id uuid not null,deleted boolean not null default false,deletion_verified_at timestamptz);
+insert into player_intelligence_game_owners(game_id,organization_id) select game_id,organization_id from games on conflict do nothing;
 create or replace function player_intelligence_owner() returns trigger language plpgsql as $$
 begin
- insert into player_intelligence_game_owners values(new.game_id,new.organization_id) on conflict do nothing;
+ insert into player_intelligence_game_owners(game_id,organization_id) values(new.game_id,new.organization_id) on conflict do nothing;
  if not exists(select 1 from player_intelligence_game_owners where game_id=new.game_id and organization_id=new.organization_id) then raise exception 'Game organization cannot change'; end if;
+ if exists(select 1 from player_intelligence_game_owners where game_id=new.game_id and deleted) then raise exception 'Verified deleted game cannot be reimported'; end if;
  return new;
 end $$;
 drop trigger if exists player_intelligence_owner on games;

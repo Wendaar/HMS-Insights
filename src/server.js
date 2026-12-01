@@ -1,4 +1,5 @@
 import {createWidgetsHandler} from './web/widgets-handler.js';
+import {createPlayersHandler} from './web/players-handler.js';
 import {createVirtualCameraHandler} from './web/virtual-camera-handler.js';
 import {createPhotoArchiveHandler} from './web/photo-archive-handler.js';
 const photoArchiveHandler=createPhotoArchiveHandler();
@@ -42,6 +43,7 @@ import { gameEvents as zbraslavEvents, lineup as zbraslavLineup } from "./fixtur
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const publicDirectory = join(directory, "..", "public");
+const playersHandler=createPlayersHandler();
 const registrationsHandler = createRegistrationControlHandler();
 const port = Number(process.env.PORT ?? 3000);
 const zbraslavAnalysis = analyzeHmsResponses(zbraslavEvents, zbraslavLineup);
@@ -88,6 +90,19 @@ const assets = {
 
 export const server = createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host ?? "localhost"}`);
+  if(url.pathname==='/api/players'||url.pathname==='/api/game-summary'&&url.searchParams.get('view')==='players'){
+    request.query=Object.fromEntries(url.searchParams);
+    if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>16000){response.writeHead(413);response.end();return;}}request.body=body;}
+    await playersHandler(request,{setHeader:(k,v)=>response.setHeader(k,v),status(c){response.statusCode=c;return this;},json(body){response.setHeader('content-type','application/json; charset=utf-8');response.end(JSON.stringify(body));}});return;
+  }
+  const playerAsset=/^\/players\/(index.html|app.js|profile.js|profile.css|manager.js)$/.exec(url.pathname),playerPage=/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}\/?$/i.test(url.pathname)||url.pathname==='/control/apps/player-profiles';
+  if(playerAsset||playerPage){
+    if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{allow:'GET, HEAD'});response.end();return;}
+    const file=playerAsset?.[1]??'index.html';response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript');
+    response.setHeader('cache-control','no-store');response.setHeader('x-content-type-options','nosniff');response.setHeader('referrer-policy','no-referrer');
+    response.setHeader('content-security-policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors "+(url.pathname.startsWith('/control')?"'none'":'*'));
+    response.end(request.method==='HEAD'?undefined:await readFile(join(publicDirectory,'players',file)));return;
+  }
   if(url.pathname==='/api/photo-archive' || url.pathname==='/api/game-summary' && url.searchParams.get('view')==='photo-archive'){
     request.query=Object.fromEntries(url.searchParams);
     if(request.method==='POST'){let raw='';for await(const chunk of request){raw+=chunk;if(Buffer.byteLength(raw)>16000){response.writeHead(413);response.end();return;}}request.body=raw;}
@@ -132,7 +147,7 @@ export const server = createServer(async (request, response) => {
   if(url.pathname==='/api/widgets'||url.pathname==='/api/game-summary'&&url.searchParams.get('view')==='widgets'){
     request.query=Object.fromEntries(url.searchParams);await createWidgetsHandler()(request,{setHeader:(k,v)=>response.setHeader(k,v),status(c){response.statusCode=c;return this;},json(body){response.setHeader('content-type','application/json; charset=utf-8');response.end(JSON.stringify(body));}});return;
   }
-  if(/^\/widgets\/(definitions|statistics|renderers|picker|scope-options|scope-picker|strip-view)\.js$/.test(url.pathname)||url.pathname==='/widgets/styles.css'||['/player-card.js','/player-card.css','/player-portrait.js'].includes(url.pathname)){
+  if(/^\/widgets\/(definitions|statistics|renderers|picker|scope-options|scope-picker|strip-view|player-editor)\.js$/.test(url.pathname)||url.pathname==='/widgets/styles.css'||['/player-card.js','/player-card.css','/player-portrait.js'].includes(url.pathname)){
     if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{allow:'GET, HEAD'});response.end();return;}
     response.setHeader('content-type',url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8');response.end(request.method==='HEAD'?undefined:await readFile(join(publicDirectory,url.pathname)));return;
   }

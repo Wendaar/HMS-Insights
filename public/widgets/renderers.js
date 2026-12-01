@@ -134,6 +134,7 @@ export async function renderGameStrip(container,instance,options){
 }
 
 const renderers={
+ 'player-profile':async(container,instance,options)=>{const {mountPlayerProfile}=await import('../players/profile.js');return mountPlayerProfile(container,{...options,instance,playerId:instance.playerSelection.mode==='fixed'?instance.playerSelection.playerId:options.pageContext?.playerId,widgetInstanceId:options.standalone&&instance.widgetInstanceId==='standalone'?options.widgetInstanceId:instance.widgetInstanceId});},
  'game-strip':renderGameStrip,
  leaders:renderLeaders,
  insights:async(container,instance,options)=>{container.className='hms-widget insights-widget';await mountInsightsCarousel(container,{org:options.org,lang:options.lang,allHref:options.insightsHref??('/priklepy/'+options.org+'?'+new URLSearchParams({lang:options.lang??'cs'})),openAllInNewTab:options.standalone===true,signal:options.signal});if(!options.signal?.aborted&&!container.children.length)container.textContent=options.lang==='en'?'No highlights are available yet.':'Zatím nejsou dostupné žádné Příklepy.';},

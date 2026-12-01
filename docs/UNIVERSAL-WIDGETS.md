@@ -1,5 +1,10 @@
 # HMS Universal Widgets + Leaders V1.1
 
+Player Universe V1 adds the opt-in `player-profile` widget. See [implementation,
+publication controls and validation](PLAYER-UNIVERSE-IMPLEMENTATION.md). Player
+publication is separate from portal publication; existing configurations and
+game-specific Player Card behavior are preserved.
+
 ## Game Strip
 
 **Widgets → Add Widget → Zápasový pás / Game Strip** adds an independent instance.

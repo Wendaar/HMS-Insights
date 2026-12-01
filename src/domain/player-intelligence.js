@@ -23,11 +23,12 @@ export function aggregatePlayerFacts(rows){
   const bucketKey=JSON.stringify({...scope,role:row.role});
   let b=buckets.get(bucketKey);
   if(!b){b={...scope,role:row.role,competition:text(f.competition),season:text(f.season),group:text(f.group),phase:text(f.phase),team:text(f.team),teamLogoUrl:sportingImage(f.teamLogoUrl),color:/^#[\da-f]{6}$/i.test(f.color??'')?f.color:null,games:0,counts:{},known:{},firstDate:null,lastDate:null};buckets.set(bucketKey,b);}
-  b.games++;const date=String(row.played_on instanceof Date?row.played_on.toISOString():row.played_on).slice(0,10);
+  b.games++;if((row.role==='skater'?['goals','assists']:['saves','ga']).every(k=>validCount(f[k])!==null))b.usable=(b.usable??0)+1;const date=String(row.played_on instanceof Date?row.played_on.toISOString():row.played_on).slice(0,10);
   b.firstDate=!b.firstDate||date<b.firstDate?date:b.firstDate;b.lastDate=!b.lastDate||date>b.lastDate?date:b.lastDate;
   for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga']){const value=validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
   // Latest observed identity, never an assertion of current registration.
   if(!identity||date>=identity.observedOn)identity={name:text(f.name)||identity?.name||'',portraitUrl:sportingImage(f.portraitUrl)??identity?.portraitUrl??null,number:validCount(f.number),position:['F','D'].includes(f.position)?f.position:row.role==='goalie'?'G':null,observedOn:date,team:text(f.team),teamId:row.team_id,teamLogoUrl:sportingImage(f.teamLogoUrl),color:b.color,teamBasis:'last-recorded'};
+  if(!b.identity||date>=b.identity.observedOn)b.identity={name:text(f.name)||identity?.name||'',portraitUrl:sportingImage(f.portraitUrl)??b.identity?.portraitUrl??identity?.portraitUrl??null,number:validCount(f.number),position:['F','D'].includes(f.position)?f.position:row.role==='goalie'?'G':null,observedOn:date,team:text(f.team),teamId:row.team_id,teamLogoUrl:sportingImage(f.teamLogoUrl),color:b.color,teamBasis:'last-recorded'};
  }
  if(buckets.size>1000)throw new RangeError('Player context limit');
  return {modelVersion:playerModelVersion,identity,buckets:[...buckets.values()]};
@@ -40,11 +41,12 @@ export function playerOverview(buckets,role){
  else for(const k of ['verifiedAppearances','shotsFaced','savePercentage','gaa','timeOnIce'])result[k]=metric(null,0,total,k==='savePercentage'?'actual-attributed-shots':'unverified');
  return result;
 }
-export function profileProjection(cube,scope,{playerId,organisationId,generation,policyRevision,portraitAllowed=false,aggregatedAt,dirty=false}){
+export function profileProjection(cube,scope,{playerId,organisationId,generation,policyRevision,portraitAllowed=false,aggregatedAt,dirty=false,breakdownOffset=0,contextConstraints={}}){
  const buckets=cube.buckets.filter(b=>matchesScope(b,scope)),overview=playerOverview(buckets,scope.role);
+ const identity=buckets.map(b=>b.identity).filter(Boolean).sort((a,b)=>a.observedOn.localeCompare(b.observedOn)).at(-1)??cube.identity;
  // Validate hierarchy against observed owned contexts, including empty selections.
  for(const k of dimensions)if(scope[k]&&!cube.buckets.some(b=>dimensions.every(parent=>parent===k||!scope[parent]||b[parent]===scope[parent])&&b[k]===scope[k]))throw new TypeError('Unknown player context');
- const contexts=cube.buckets.map(b=>Object.fromEntries([...dimensions,'role','competition','season','group','phase','team'].map(k=>[k,b[k]])));
- const breakdown=buckets.slice(0,100).map(b=>({...Object.fromEntries([...dimensions,'competition','season','group','phase','team','teamLogoUrl'].map(k=>[k,b[k]])),overview:playerOverview([b],scope.role)}));
- return {schemaVersion:1,modelVersion:playerModelVersion,identity:{...cube.identity,playerId,portraitUrl:portraitAllowed?cube.identity?.portraitUrl:null},scope:{...scope,organisationId},generation:Number(generation),policyRevision:Number(policyRevision),overview,contexts,breakdown,breakdownTruncated:buckets.length>100,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
+ const contexts=cube.buckets.filter(b=>dimensions.every(k=>!contextConstraints[k]||b[k]===contextConstraints[k])).map(b=>Object.fromEntries([...dimensions,'role','competition','season','group','phase','team'].map(k=>[k,b[k]])));
+ const breakdown=buckets.slice(breakdownOffset,breakdownOffset+10).map(b=>({...Object.fromEntries([...dimensions,'competition','season','group','phase','team','teamLogoUrl'].map(k=>[k,b[k]])),overview:playerOverview([b],scope.role)}));
+ return {schemaVersion:1,modelVersion:playerModelVersion,identity:{...identity,playerId,portraitUrl:portraitAllowed?identity?.portraitUrl:null},scope:{...scope,organisationId},generation:Number(generation),policyRevision:Number(policyRevision),overview,contexts:contexts.slice(0,25),contextsNextOffset:contexts.length>25?25:null,breakdown,breakdownNextOffset:buckets.length>breakdownOffset+10?breakdownOffset+10:null,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,usable:buckets.reduce((n,b)=>n+(b.usable??0),0),excluded:(overview.appearances.value??0)-buckets.reduce((n,b)=>n+(b.usable??0),0),basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'overview',state:'known'},{id:'breakdown',state:'known'},{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
 }
