@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-01T17:58:45.619Z",
+  "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+  "resource": {
+    "name": "hms-insights-preview-db",
+    "id": "store_aDY57twQaDqb7h2v",
+    "plan": "launch_v3",
+    "projects": []
+  },
+  "identity": {
+    "db": "hms_preview",
+    "username": "hms_preview_app",
+    "schema": "pu_v1_acceptance",
+    "search_path": "pu_v1_acceptance"
+  },
+  "migrations": [
+    "001_mvp.sql",
+    "002_media_context.sql",
+    "003_vercel_public_feed.sql",
+    "004_fractional_penalty_minutes.sql",
+    "005_extended_insights.sql",
+    "005_game_event_snapshot.sql",
+    "006_tool_instances.sql",
+    "007_pregame_rankings.sql",
+    "008_game_day_reminders.sql",
+    "010_player_intelligence.sql"
+  ],
+  "playerMigration": "010 (009 reserved for Official Closing PR82)",
+  "tables": [
+    {
+      "tablename": "acceptance_migrations"
+    },
+    {
+      "tablename": "detected_priklepy"
+    },
+    {
+      "tablename": "games"
+    },
+    {
+      "tablename": "goalie_game_stats"
+    },
+    {
+      "tablename": "hms_reminder_attempts"
+    },
+    {
+      "tablename": "hms_reminder_jobs"
+    },
+    {
+      "tablename": "hms_reminder_settings"
+    },
+    {
+      "tablename": "hms_tool_instances"
+    },
+    {
+      "tablename": "player_game_stats"
+    },
+    {
+      "tablename": "player_intelligence_facts"
+    },
+    {
+      "tablename": "player_intelligence_game_owners"
+    },
+    {
+      "tablename": "player_intelligence_organizations"
+    },
+    {
+      "tablename": "player_intelligence_publications"
+    },
+    {
+      "tablename": "player_intelligence_ranking_items"
+    },
+    {
+      "tablename": "player_intelligence_rankings"
+    },
+    {
+      "tablename": "player_intelligence_state"
+    },
+    {
+      "tablename": "pregame_rankings"
+    },
+    {
+      "tablename": "team_game_stats"
+    }
+  ],
+  "productionDatabaseTouched": false,
+  "previewPublicSchemaTouched": false
+}

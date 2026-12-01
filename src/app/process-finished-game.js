@@ -20,6 +20,12 @@ export async function processFinishedGame(gameId, options = {}) {
     throw new Error("HMS API vrátilo zápas jiné organizace, než oznámil webhook.");
   }
   await persist(analysis, options);
+  // Optional additive Player Intelligence migration. Canonical import succeeds
+  // even when a bounded post-commit drain fails; durable generations stay dirty.
+  if(!options.persist&&options.refreshPlayers!==false){
+    try{const {playerRepository}=await import('../infrastructure/player-intelligence-repository.js');await playerRepository(options).drain(analysis.game.organizationId,{limit:50});}
+    catch{/* No public/legacy import error or sensitive DB diagnostic exposure. */}
+  }
   return {
     gameId: analysis.game.gameId,
     score: `${analysis.game.homeScore}:${analysis.game.awayScore}`,

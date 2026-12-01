@@ -20,6 +20,7 @@
     "@vercel/blob": "^2.8.2"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "esbuild": "^0.28.2"
   }
 }

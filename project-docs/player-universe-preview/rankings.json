@@ -1,0 +1,48 @@
+[
+  {
+    "role": "skater",
+    "scope": {},
+    "refreshed": true,
+    "population": 1651
+  },
+  {
+    "role": "skater",
+    "scope": {
+      "groupId": "4a4e9670-47d0-11f1-a223-bfdfbdd3a64b"
+    },
+    "refreshed": true,
+    "population": 314
+  },
+  {
+    "role": "skater",
+    "scope": {
+      "groupId": "4a4e9670-47d0-11f1-a223-bfdfbdd3a64b",
+      "phaseId": "c800e560-869f-11f1-bdd5-8958b510b6a2"
+    },
+    "refreshed": true,
+    "population": 314
+  },
+  {
+    "role": "goalie",
+    "scope": {},
+    "refreshed": true,
+    "population": 172
+  },
+  {
+    "role": "goalie",
+    "scope": {
+      "groupId": "4a4e9670-47d0-11f1-a223-bfdfbdd3a64b"
+    },
+    "refreshed": true,
+    "population": 28
+  },
+  {
+    "role": "goalie",
+    "scope": {
+      "groupId": "4a4e9670-47d0-11f1-a223-bfdfbdd3a64b",
+      "phaseId": "c800e560-869f-11f1-bdd5-8958b510b6a2"
+    },
+    "refreshed": true,
+    "population": 28
+  }
+]
