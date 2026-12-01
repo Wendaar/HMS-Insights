@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-01T18:13:01.959Z",
+  "players": 52,
+  "unchangedReplayPreservesGeneration": true,
+  "correctionInvalidatesAndReaggregates": true,
+  "fixtureRestored": true,
+  "allCanonicalCountsMatch": true,
+  "allFresh": true
+}

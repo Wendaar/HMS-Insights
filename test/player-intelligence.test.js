@@ -87,7 +87,7 @@ test('existing transactional importer replays/corrects snapshots and CAS cannot 
 test('one bounded-history failure is retried durably without starving other player aggregates',async()=>{
  const {pg,sql,repo}=await playerDatabase();try{
   await insertPlayerGame(pg);await insertPlayerGame(pg,{game:101,player:51,goalie:true});
-  const failingSql={query:(text,values)=>text.startsWith('select * from player_intelligence_facts')&&values[1]===id(50)?Promise.resolve(Array(20001).fill({})):sql.query(text,values)};
+  const failingSql={query:(text,values)=>text.includes('from player_intelligence_facts')&&values[1]===id(50)?Promise.resolve(Array(20001).fill({})):sql.query(text,values)};
   const result=await playerRepository({sql:failingSql,env:playerTestEnv}).drain(id(1));assert.equal(result.saved,1);assert.equal(result.failures[0].reason,'history-bound');
   const failed=await repo.state(id(1),id(50));assert.equal(failed.attempts,1);assert.notEqual(failed.generation,failed.cached_generation);assert.equal((await repo.drain(id(1))).processed,0);
   // A corrected contribution immediately makes that player's job eligible again.

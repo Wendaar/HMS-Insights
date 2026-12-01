@@ -20,7 +20,7 @@ export function playerRepository({env=process.env,sql}={}){
   },
   async drain(org,{limit=5}={}){
    const dirty=await query('select player_id,generation from player_intelligence_state where organization_id=$1::uuid and generation<>cached_generation and retry_after<=now() order by updated_at limit $2',[org,limit]);let saved=0;const failures=[];
-   for(const s of dirty){try{const rows=await query('select * from player_intelligence_facts where organization_id=$1::uuid and player_id=$2::uuid order by played_on,game_id,role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
+   for(const s of dirty){try{const rows=await query('select game_id,role,team_id,competition_id,season_id,group_id,phase_id,played_on::text,fact from player_intelligence_facts where organization_id=$1::uuid and player_id=$2::uuid order by played_on,game_id,role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
     const updated=await query('update player_intelligence_state set projection=$4::jsonb,cached_generation=$3,aggregated_at=now() where organization_id=$1::uuid and player_id=$2::uuid and generation=$3 returning player_id',[org,s.player_id,s.generation,JSON.stringify(projection)]);saved+=updated.length;
    }catch(error){failures.push({playerId:s.player_id,reason:error instanceof RangeError?'history-bound':'aggregation-unavailable'});await query("update player_intelligence_state set retry_after=now()+interval '1 minute',attempts=attempts+1 where organization_id=$1::uuid and player_id=$2::uuid and generation=$3",[org,s.player_id,s.generation]);}}
    return {processed:dirty.length,saved,failures};

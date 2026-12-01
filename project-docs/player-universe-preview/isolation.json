@@ -1,0 +1,51 @@
+{
+  "checkedBeforeWrites": "2026-12-01T17:49:34.004Z",
+  "project": {
+    "id": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "name": "hms-insights-preview",
+    "protection": {
+      "deploymentType": "all_except_custom_domains"
+    },
+    "gitLinked": false,
+    "scheduledCrons": 0
+  },
+  "databasePrivileges": {
+    "db": "hms_preview",
+    "username": "hms_preview_app",
+    "schema": "public",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolbypassrls": false,
+    "admin_member": false,
+    "default_connect": false,
+    "schema_create": true
+  },
+  "guard": {
+    "enforced": true,
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "host": "ep-ancient-tree-bbl53ck0.c-15.us-east-1.aws.neon.tech",
+    "database": "hms_preview",
+    "user": "hms_preview_app"
+  },
+  "productionBefore": {
+    "deployment": "dpl_4WWsX3hcZxcPvSVxiZwjeiNMuEMM",
+    "sha": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+    "projectUpdatedAt": 1795895543498,
+    "crons": "fd91e4a17e28fb8b5514e2a452de2b53bada4d0307f7c475c35854494e3727c5",
+    "environment": "6b21777d5943465f498a907a4968a4bab99661a7b52f3973df1503265b33fb8a",
+    "domains": "ba05e573754dfbd7b5c773a56820328778a31e01e1323698f9322b7858e3314b",
+    "portals": {
+      "phm": "ca6b65de249d1b004d7ee63749d4301b4613f5561115b95a9da4c6d50d5d347a",
+      "euchl": "3040a8fb6e1de7dd0080705247b0ad7f9e06c11c2df92dc753f5ac7353360aa9",
+      "yhg": "5b75a8783662eacabf18bf2c731006400d6f57e7f7f821ebe0e7a97896b1afe9"
+    }
+  },
+  "productionUnchanged": true,
+  "schema": "pu_v1_acceptance",
+  "oldPreviewPublicSchemaWritten": false,
+  "credentialsCopied": false,
+  "newPaidServices": 0,
+  "existingResourcePlan": "launch_v3",
+  "protectionRetained": true
+}

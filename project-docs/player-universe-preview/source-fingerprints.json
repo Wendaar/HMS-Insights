@@ -1,0 +1,42 @@
+{
+  "src/infrastructure/player-intelligence-repository.js": {
+    "deployedSha256": "5b511efb01305aeeedc14cee23824fa2285b5406b7750a089366f7f74bbb1877",
+    "reviewSha256": "aa30c59d53d1bb974726f2bb0bd9b37913abd2fec9a8cb3ee28eb0f35b42e04a",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/web/public-portal-handler.js": {
+    "deployedSha256": "fc99b7da1a5618e67e3d950893e1cb31a9a36492a45eb6af454beb5c2dba669b",
+    "reviewSha256": "fc99b7da1a5618e67e3d950893e1cb31a9a36492a45eb6af454beb5c2dba669b",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/league/app.js": {
+    "deployedSha256": "32c7d1673580aff3189c88e1c63174b43d3ed21c4e67b1da8ad3bbb65b149dac",
+    "reviewSha256": "32c7d1673580aff3189c88e1c63174b43d3ed21c4e67b1da8ad3bbb65b149dac",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/runtime.js": {
+    "deployedSha256": "0ede1fc64027e3443d62189544ddbbcfd8d53ed6d1fc1b12b8cf12b701707f10",
+    "reviewSha256": "c5224ef386adf89a07c4bbefa489c7c46e36b2d71c85c6b1f46c4df3c7306ff9",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/preview-environment.js": {
+    "deployedSha256": "8447d18f8980e067579251964c1030e42061807ec6b04cad027236bbaa3dfaec",
+    "reviewSha256": "8447d18f8980e067579251964c1030e42061807ec6b04cad027236bbaa3dfaec",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/index.html": {
+    "deployedSha256": "311730bf17070c5c8c9ca444a84001129967d4d634fa8a39bae1929ad2067186",
+    "reviewSha256": "7a13ac4f2aaf1da4ac3ca5cbd21462cad93d25d1dcd102f5033254c379a4a074",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/hub.js": {
+    "deployedSha256": "6fe1fe1fc409a74be9eb495165997ec8613be85e5b539b3822e6a5d6a63222cc",
+    "reviewSha256": "6fe1fe1fc409a74be9eb495165997ec8613be85e5b539b3822e6a5d6a63222cc",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/notice.js": {
+    "deployedSha256": "21dea822002b87f6d7ed235f06bad95644c3588279a80b7a999c41277d01bda8",
+    "reviewSha256": "21dea822002b87f6d7ed235f06bad95644c3588279a80b7a999c41277d01bda8",
+    "equivalentExceptTrailingNewline": true
+  }
+}

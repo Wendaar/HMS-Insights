@@ -120,7 +120,7 @@ async function mountManager(){
  $('save').onclick=()=>mutate('save');$('publish').onclick=()=>mutate('publish');$('pause').onclick=()=>mutate('pause');
  $('preview').onclick=async()=>{$('preview-root').hidden=false;await mountPortal($('preview-root'),org,secret,true);$('preview-root').scrollIntoView({behavior:'smooth'});};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+'/league/'+org);setStatus('Adresa portálu zkopírována.');}catch{setStatus('Adresa: '+location.origin+'/league/'+org);}};
- try{const d=await request(org,'organizations');$('org').replaceChildren(...d.organizations.filter(o=>o.configured).map(o=>new Option(o.name,o.slug)));if([...$('org').options].some(o=>o.value===org))$('org').value=org;else org=$('org').value;}catch(e){setStatus(e.message,true);}
+ try{const d=await request(org,'organizations');$('org').replaceChildren(...d.organizations.filter(o=>o.configured||o.fixtureDataAvailable).map(o=>new Option(o.name,o.slug)));if([...$('org').options].some(o=>o.value===org))$('org').value=org;else org=$('org').value;}catch(e){setStatus(e.message,true);}
 }
 async function mountStandaloneWidget(container,match){
  const [,type,org]=match,lang=query.get('lang')==='en'?'en':'cs';document.documentElement.lang=lang;document.body.classList.add('widget-page');container.className='widget-shell';container.replaceChildren();

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-01T18:05:08.670Z",
+  "sources": [
+    "https://public.heromanagementsystem.com/api/game-summary?gameId=f6321894-98ca-11f1-8bdf-ef2495d048f3",
+    "https://public.heromanagementsystem.com/api/game-summary?gameId=f6312e3a-98ca-11f1-8bdf-ef2495d048f3"
+  ],
+  "portraitAllowed": false,
+  "ownership": "Published PHM portal season + full public standings membership",
+  "rankings": [
+    {
+      "role": "skater",
+      "refreshed": true,
+      "population": 1651
+    },
+    {
+      "role": "goalie",
+      "refreshed": true,
+      "population": 172
+    }
+  ]
+}
