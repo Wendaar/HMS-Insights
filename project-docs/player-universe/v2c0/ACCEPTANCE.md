@@ -1,5 +1,7 @@
 # V2c.0 — Players Page & Navigation
 
+Reviewable implementation: [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), based on unmerged [PR #93](https://github.com/Wendaar/HMS-Insights/pull/93).
+
 Focused owner-authorized navigation increment on the accepted V2b branch, PR #93 / commit `997c8278f316e96cf5585627d71e90a1002f7abc`. The owner explicitly accepted V2b including its latest corrections in this task. V2c.0 acceptance is pending. No Trophy Room, HMS Awards integration, collectible cards, Social Studio or Broadcast Spotlight is implemented here. Those later phases still require their dedicated functional/visual packages.
 
 The visual brief is the owner's inline layout: `PLAYERS / HRÁČI`, persistent search, season/competition/team filters, results or selected identity, the existing Career Overview/enabled modules/Game Log; single-column mobile with search accessible while scrolling. This uses the accepted Profile, HMS fonts/result/media rules, existing player picker and Site Builder. The Player Profile itself is retained. Original V2b reference artifacts are unchanged.

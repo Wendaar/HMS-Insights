@@ -233,4 +233,4 @@ Immediate handoff:
 3. Codex inspects them, maps reusable HMS zone/venue/situation evidence and unresolved fields, then implements only the approved bounded increment. Missing source parts stay blocked/nullable, not mock-filled.
 4. No production release/migration/merge, live Broadcast action or paid infrastructure without separate authorization.
 
-V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0 are pending.
+V2c.0 implementation is reviewable in [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), stacked on #93. V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0 are pending.
