@@ -1,0 +1,5 @@
+# Preserve approved input bytes, including original line endings.
+CODEX-SPEC.md -text
+VISUAL-PROTOTYPE.html -text
+DESKTOP.png -text
+MOBILE.png -text

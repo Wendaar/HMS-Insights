@@ -4,7 +4,7 @@ Updated 2026-12-02. Current shared product ledger, read with [design/delivery pr
 
 ## Current decision and record semantics
 
-The owner accepted **V2b including the latest PR #93 feedback corrections** on 2026-12-02 (commit `997c8278f316e96cf5585627d71e90a1002f7abc`, isolated Preview only). **V2c.0 Players Page & Navigation is authorized** by its inline layout/reference brief; acceptance of this new increment is pending. V2c.1/V2c.2/V2d implementation remains gated by dedicated functional and visual packages. Production release and unresolved real-source gates are separate.
+The owner accepted **V2b including the latest PR #93 feedback corrections** on 2026-12-02 (commit `997c8278f316e96cf5585627d71e90a1002f7abc`, isolated Preview only). **V2c.0 Players Page & Navigation is authorized** by its inline layout/reference brief; acceptance of this new increment is pending. The owner has now supplied and approved the V2c.1 Hall of Glory functional/visual package and authorized T01–T05 in isolated Preview; implementation acceptance remains pending. V2c.2/V2d remain gated by their dedicated packages. Production release and unresolved real-source gates are separate.
 
 Each feature row is a maintained record: **phase heading + evidence record supply planned phase, related PR, functional specification, visual reference, synthetic validation, real validation, owner acceptance and production readiness**. The row supplies description/intended behavior, implementation status and upstream dependencies; explicit row limits override inherited evidence. This inheritance applies to every row, not just the phase summary. Existing reusable HMS code is not proof of a delivered Player Universe module.
 
@@ -110,17 +110,19 @@ Evidence: [functional/navigation contract and acceptance](v2c0/ACCEPTANCE.md), o
 | N01 | Persistent visitor player selection above a shared profile in desktop/mobile/iframe widgets; preserve scope and cancel stale work. | Implemented; isolated Preview acceptance pending. | Published identities, existing widget authority, bounded search/context metadata, no fixed/context regression. |
 | N02 | Native Players / Hráči Site Builder page with named filters, directory/media policy, shared profile, permalink/history and configurable navigation/scope/modules. | Implemented opt-in page; existing portals stay disabled. | Existing portal save/preview/publish and organization scope; public players only. No second database or duplicated analytics. |
 
-## V2c.1 — Achievements and Trophy Room
+## V2c.1 — Hall of Glory & Achievement Engine
+
+Approved [specification](v2c-achievements/CODEX-SPEC.md), [interactive prototype](v2c-achievements/VISUAL-PROTOTYPE.html), [desktop](v2c-achievements/DESKTOP.png), [mobile](v2c-achievements/MOBILE.png), [original hashes](v2c-achievements/reference-hashes.json) and [implementation/acceptance evidence](v2c-achievements/ACCEPTANCE.md). Dedicated Hall/tab/category views supersede an inline long Trophy Room block. Stacked on #94 → accepted #93; both are unmerged, and acceptance of V2c.0 is not inferred. T01–T05 are reviewable in [PR #95](https://github.com/Wendaar/HMS-Insights/pull/95), with 715 regression tests and 107 hosted checks. They have a shared prepared engine and explicit source gates; owner acceptance and production release remain pending.
 
 Evidence record: outline [new request](workflow/REQUEST.md), original Trophy Room inventory/audit; dedicated spec/visual package pending. Related PR: none. Synthetic/real validation: none for integrated Trophy Room. Owner: direction only. Production: not ready. Existing counters/rules are reusable dependencies, not an awards ledger. This phase must investigate HMS Awards and integrate its verified organization/player/game award contracts when the dedicated functional and visual package is approved. No Awards integration is part of V2c.0.
 
 | ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
 | --- | --- | --- | --- |
-| T01 | Player Insights/Příklepy history, Game Stars, hattricks and notable performances. | Planned history/integration; per-game Stars/counts already supported in F06/P02. | Approved Insights adapter/rule versions, game/player/team award references and coverage. Insight ≠ official trophy. |
-| T02 | Career/season achievements, official awards/medals and published All Stars selections. | Planned; official award data contract pending. | Approved Official Closing #82 contract when available; distinguish published editorial selection, provisional nomination and official award. |
-| T03 | Milestone badges integrated into Trophy Room; locked/unlocked achievements. | Planned lifecycle/gallery; metric/tier renderer already implemented #91/P01. | Versioned criteria/evidence/coverage, revocation after corrections; no static mock trophies. |
-| T04 | Fair Play and Arena Explorer badges. | Planned awards, not granted by current progress or venue counts. | Approved criteria, penalty/appearance/venue proof and source policy; H03 supplies venue foundation. |
-| T05 | Featured achievement badges in profile header. | Planned presentation, **not implemented by #91 badge component**. | Approved header design, supported achievement contract and featured-selection rules; no unreviewed redesign. |
+| T01 | Player Insights/Příklepy history, Game Stars, hattricks and notable performances. | Prepared canonical game/season Insights and verified Game Stars; grouped indexed occurrences and evidence details. | Approved Insights adapter/rule versions, game/player/team award references and coverage. Insight ≠ official trophy. |
+| T02 | Career/season achievements, official awards/medals and published All Stars selections. | Prepared clubs, published editorial adapter and verified individual-award adapter boundary/DEMO fixture. Real HMS/Closing assignment transport remains unavailable. | Approved Official Closing #82 contract when available; distinguish published editorial selection, provisional nomination and official award. |
+| T03 | Milestone badges integrated into Trophy Room; locked/unlocked achievements. | Dedicated Hall, versioned collectible tiers including 60 GP, full ladder, reversible prepared grants and optional local unlock acknowledgement. | Versioned criteria/evidence/coverage, revocation after corrections; no static mock trophies. |
+| T04 | Fair Play and Arena Explorer badges. | Qualified Fair Play/other streaks and gated physical-site Arena Explorer engine; venue UUID/map alone grants nothing. | Approved criteria, penalty/appearance/venue proof and source policy; H03 supplies venue foundation. |
+| T05 | Featured achievement badges in profile header. | Opt-in shelf of up to four attained/source-aware shared badges in existing header; click to detail. | Approved header design, supported achievement contract and featured-selection rules; no unreviewed redesign. |
 
 ## V2c.2 — Collectible Player Cards and Social Studio
 
@@ -229,8 +231,8 @@ Every phase/change updates affected feature rows and evidence records in the sam
 Immediate handoff:
 
 1. Owner reviews #90 real pilot and #91 feedback; record acceptance/remaining corrections without starting another feature phase.
-2. V2b is accepted. Review V2c.0 navigation next; V2c.1 and later phases still require their dedicated approved packages.
+2. V2b is accepted. Review V2c.0 navigation and the authorized V2c.1 Hall implementation; acceptance remains pending. V2c.2 cards/Social Studio and V2d Spotlight await dedicated approved packages.
 3. Codex inspects them, maps reusable HMS zone/venue/situation evidence and unresolved fields, then implements only the approved bounded increment. Missing source parts stay blocked/nullable, not mock-filled.
 4. No production release/migration/merge, live Broadcast action or paid infrastructure without separate authorization.
 
-V2c.0 implementation is reviewable in [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), stacked on #93. V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0 are pending.
+V2c.0 implementation is reviewable in [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), stacked on #93. V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0/V2c.1 are pending. V2c.1 retains all 71 IDs, including T01–T05 and navigation N01/N02.

@@ -9,7 +9,7 @@ export function createPlayersHandler(options={}){
  return async(req,res)=>{
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');
   const q=req.query??{},action=q.action??'profile',fail=(code,error)=>res.status(code).json({error});
-  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts'];
+  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
   if(![...mutations,...reads].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}
@@ -28,6 +28,7 @@ export function createPlayersHandler(options={}){
      const saved=await service.repository.updatePublication(config.id,b.playerId.toLowerCase(),{revision:b.revision,public:action==='publish',portraitAllowed:action==='publish'&&b.portraitAllowed===true});
      return saved?res.status(200).json({revision:Number(saved.revision),published:action==='publish'}):fail(409,'Publication changed; reload.');
     }
+    if(action==='prepare-achievements')return res.status(200).json(await service.prepareAchievements(config.code,{inventory:b.inventory===true,resume:b.resume===true}));
     if(action==='drain')return res.status(200).json(await service.repository.drain(config.id,{limit:5}));
     if(action==='bootstrap'){if(b.after&&!isGameId(b.after))throw new TypeError('cursor');return res.status(200).json(await service.repository.bootstrap(config.id,{after:b.after??null,limit:5}));}
     if(action==='remove-game'){

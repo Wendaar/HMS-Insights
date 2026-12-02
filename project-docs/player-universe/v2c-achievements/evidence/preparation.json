@@ -1,0 +1,146 @@
+{
+  "migration": "013_player_achievements.sql",
+  "hash": "27eedb7385bf635a6b444104f98ee57aa833d6994fd657e1bbcc2612052fae7a",
+  "inventory": {
+    "players": 18,
+    "facts": 400,
+    "pending": 18
+  },
+  "batches": [
+    {
+      "processed": 5,
+      "saved": 5,
+      "results": [
+        {
+          "saved": true,
+          "projections": 46,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 20,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        }
+      ],
+      "elapsedMs": 2830
+    },
+    {
+      "processed": 5,
+      "saved": 5,
+      "results": [
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        }
+      ],
+      "elapsedMs": 1675
+    },
+    {
+      "processed": 5,
+      "saved": 5,
+      "results": [
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 12,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 16,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 16,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 16,
+          "evidence": 0
+        }
+      ],
+      "elapsedMs": 1687
+    },
+    {
+      "processed": 3,
+      "saved": 3,
+      "results": [
+        {
+          "saved": true,
+          "projections": 16,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 32,
+          "evidence": 0
+        },
+        {
+          "saved": true,
+          "projections": 26,
+          "evidence": 0
+        }
+      ],
+      "elapsedMs": 1428
+    },
+    {
+      "processed": 0,
+      "saved": 0,
+      "results": [],
+      "elapsedMs": 219
+    }
+  ],
+  "elapsedMs": 8535.8396,
+  "counters": {
+    "transactions": 59,
+    "statements": 118,
+    "queries": 59,
+    "ms": 8390.500799999996
+  },
+  "hmsCalls": 0,
+  "githubRuntimeCalls": 0,
+  "existingFactsUnchanged": true,
+  "existingPoliciesUnchanged": true
+}
