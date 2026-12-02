@@ -236,3 +236,8 @@ Immediate handoff:
 4. No production release/migration/merge, live Broadcast action or paid infrastructure without separate authorization.
 
 V2c.0 implementation is reviewable in [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), stacked on #93. V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0/V2c.1 are pending. V2c.1 retains all 71 IDs, including T01–T05 and navigation N01/N02.
+
+
+## V2c.1 polish / readiness revision · 2026-12-03
+
+Owner accepts the functional architecture but rejects the previous final artwork quality. Focused dark hover/focus fixes and replaceable temporary badge/Hall artwork are delivered for renewed visual acceptance; T01–T05 contracts and all71 feature IDs remain unchanged. [Revision delivery, screenshots and tests](v2c-achievements/polish-readiness/ACCEPTANCE.md), [integration/data/preparation/rollout plan](v2c-achievements/polish-readiness/PRODUCTION-PLAN.md), [capacity/cost gates](v2c-achievements/polish-readiness/CAPACITY.md). Real verified isolated PHM sample is408 persons/39 reports, not a league census; mixed fixtures are explicitly excluded. Production NO-GO until the named integration, schema, source/policy, workflow, capacity and authorization gates pass. V2c.0/revised Hall owner acceptance remains pending. No real publication, production action or next-phase work is authorized by this entry.
