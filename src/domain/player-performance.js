@@ -2,7 +2,7 @@ import {calculateHockey,hockeyModules} from './player-hockey.js';
 import {playerScope,scopeKey,dimensions,validCount} from './player-intelligence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const performanceVersion='player-performance-v2b.1';
+export const performanceVersion='player-performance-v2b.2';
 export const performanceModules=[...hockeyModules,'form','milestones','records','development','fair-play','opponents'];
 export const metricLadders={appearances:[5,10,15,20,25,30,40,50,75,100,125,150,200,250,300,400,500,750,1000],goals:[1,5,10,15,20,25,30,40,50,75,100,150,200],assists:[1,5,10,20,30,40,50,75,100,150],points:[1,5,10,20,25,30,40,50,75,100,150,200,250],wins:[1,5,10,15,20,25,30,40,50,75,100],stars:[1,3,5,10,15,20,25,50],saves:[25,50,100,200,300,400,500,750,1000],shutouts:[1,3,5,10,15,20],clean:[5,10,15,20,25,30,50]};
 export function nextMilestone(value,metric){

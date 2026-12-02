@@ -5,7 +5,22 @@ import {calculateHockey,hockeyModules} from '../src/domain/player-hockey.js';
 import {hockeyFixtureRows,hockeyScenarios,hockeyId,seedHockeyFixtures} from '../scripts/player-hockey-fixtures.mjs';
 import {playerDatabase,playerTestEnv,id} from '../scripts/player-test-support.mjs';
 import {createPlayerIntelligence} from '../src/app/player-intelligence.js';
+import {zoneBubble} from '../public/players/hockey.js';
+import {demoVenueMetadata} from '../scripts/player-hockey-venue-fixtures.mjs';
 const calc=(n,role='skater')=>calculateHockey(hockeyFixtureRows(hockeyScenarios[n-1]).filter(r=>r.role===role),{role});
+test('categorical bubbles use count-proportional areas; venue branding cannot infer a location',()=>{
+ assert.equal(zoneBubble(4,16,30),15);assert.equal(zoneBubble(16,16,30),30);assert.equal(zoneBubble(0,0,30),4);
+ const rows=hockeyFixtureRows(hockeyScenarios[0]).slice(0,1);rows[0].venue_logo_url='https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/test-venue.png';rows[0].venue_name='Ambiguous location, Prague';
+ let v=calculateHockey(rows,{role:'skater'})['hockey-world'].items[0];assert.equal(v.logoUrl,'https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/test-venue.png');assert.equal(v.locationState,'unmapped');assert.equal(v.coordinates,null);
+ rows[0].venue_logo_url='javascript:alert(1)';v=calculateHockey(rows,{role:'skater'})['hockey-world'].items[0];assert.equal(v.logoUrl,null);
+});
+test('only reviewed synthetic venue IDs and explicit official coordinate proof enter mapped coverage',()=>{
+ const rows=hockeyFixtureRows(hockeyScenarios[0]);for(const r of rows)r.event_snapshot.reviewedVenue=demoVenueMetadata.find(m=>m.venueId===r.venue_id);
+ const d=calculateHockey(rows,{role:'skater'})['hockey-world'];assert.equal(d.mappedVenues,2);assert.equal(d.unmappedVenues,3);assert.equal(d.knownCities,1);assert.equal(d.knownCityVenues,4);assert.deepEqual(d.items[0].coordinates,demoVenueMetadata[0].coordinates);
+ rows[0].event_snapshot.acceptanceFixture=false;assert.equal(calculateHockey(rows.slice(0,1),{role:'skater'})['hockey-world'].mappedVenues,0);
+ rows[0].event_snapshot.acceptanceFixture=true;rows[0].event_snapshot.reviewedVenue={...demoVenueMetadata[0],venueId:hockeyId(101)};assert.equal(calculateHockey(rows.slice(0,1),{role:'skater'})['hockey-world'].mappedVenues,0);
+ rows[0].event_snapshot.reviewedVenue={...demoVenueMetadata[0],coordinatesVerified:false};assert.equal(calculateHockey(rows.slice(0,1),{role:'skater'})['hockey-world'].mappedVenues,0);
+});
 test('canonical 128-game fixture independently reconciles venue games, situations and both zone denominators',()=>{
  const d=calc(1),w=d['hockey-world'],s=d['special-teams'];assert.equal(w.observed,128);assert.deepEqual(w.items.map(v=>v.observed),[48,35,21,14,10]);assert.equal(w.items.reduce((n,v)=>n+v.goals,0),79);assert.deepEqual(s.counts,{EV:51,PP:19,SH:4,OTHER:2,UNKNOWN:3});assert.equal(s.total,79);assert.equal(w.knownCities,null);assert.equal(w.mappedVenues,0);
  for(const module of ['scoring-dna','goal-target'])for(const [sit,b]of Object.entries(d[module].filters)){assert.equal(Object.values(b.counts).reduce((a,b)=>a+b,0),b.classified);assert.equal(b.classified+b.unknown,b.events);assert.equal(b.events,sit==='ALL'?79:s.counts[sit]);}

@@ -1,0 +1,38 @@
+{
+  "src/domain/player-hockey.js": {
+    "reviewSha256": "05f6bbed71cb968f1be1f537931359fa0dbbeff08a7fc6cc7f4afba8f4d5b7e2",
+    "deployedSha256": "05f6bbed71cb968f1be1f537931359fa0dbbeff08a7fc6cc7f4afba8f4d5b7e2"
+  },
+  "src/domain/player-performance.js": {
+    "reviewSha256": "fe76fb162b857dbccde5dfa103939eb0b525d16678dd9d7dd5c0ccac7d308940",
+    "deployedSha256": "fe76fb162b857dbccde5dfa103939eb0b525d16678dd9d7dd5c0ccac7d308940"
+  },
+  "src/infrastructure/player-intelligence-repository.js": {
+    "reviewSha256": "57f529db460a7698915ccf0ce106a2f6ccce5861952f011556d02fa2453ce1b8",
+    "deployedSha256": "57f529db460a7698915ccf0ce106a2f6ccce5861952f011556d02fa2453ce1b8"
+  },
+  "public/players/hockey.js": {
+    "reviewSha256": "e3cdf3cd86f012631d185374849969fe997b7166567b3e7c450dacd7d2256045",
+    "deployedSha256": "e3cdf3cd86f012631d185374849969fe997b7166567b3e7c450dacd7d2256045"
+  },
+  "public/players/hockey.css": {
+    "reviewSha256": "4870fd5e46173b28bf60443b84def98ec41cc9d02099844c8de1305ed3b6f2f5",
+    "deployedSha256": "4870fd5e46173b28bf60443b84def98ec41cc9d02099844c8de1305ed3b6f2f5"
+  },
+  "public/players/profile.js": {
+    "reviewSha256": "772a4f1e3dfd1ef1c74513071171b2b2cb6e258d715b865e361bb234f72a94ef",
+    "deployedSha256": "772a4f1e3dfd1ef1c74513071171b2b2cb6e258d715b865e361bb234f72a94ef"
+  },
+  "public/players/performance.js": {
+    "reviewSha256": "13a676c9ec639294fc6b8d9df095743980f7eed5e2e8144432cc7126687af61e",
+    "deployedSha256": "13a676c9ec639294fc6b8d9df095743980f7eed5e2e8144432cc7126687af61e"
+  },
+  "src/app/player-intelligence.js": {
+    "reviewSha256": "f706266d5e4239a1b5cacb1362394dfd824a00f40908c811b63acf23c4c0f3cb",
+    "deployedSha256": "f706266d5e4239a1b5cacb1362394dfd824a00f40908c811b63acf23c4c0f3cb"
+  },
+  "public/widgets/definitions.js": {
+    "reviewSha256": "5c32083366a54592cb0d2e2f7d39365286968ba40ec9f157ae0498a29feab5b1",
+    "deployedSha256": "5c32083366a54592cb0d2e2f7d39365286968ba40ec9f157ae0498a29feab5b1"
+  }
+}
