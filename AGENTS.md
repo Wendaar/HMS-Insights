@@ -25,6 +25,7 @@ Current code/configuration and tests > feature-specific docs > overview document
 ## Where to look
 - [HMS overview](project-docs/HMS_OVERVIEW.md)
 - [Application-to-document index](project-docs/APPLICATIONS.md)
+- New sports UI components: follow [shared result colors, typography, regional dates and badges](docs/HMS-SPORT-UI.md). Do not retrofit other applications without task scope authorization.
 - Existing feature docs are mostly in `docs/*.md`. **Caution:** `docs/` also contains GitHub Pages/static assets; do not restructure it casually.
 - Runtime: `src/`, `api/`, `public/`; tests: `test/`; deployment: `vercel.json`, `VERCEL_SETUP.md`.
 

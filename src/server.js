@@ -69,6 +69,8 @@ const assets = {
   '/public-output.js':['text/javascript; charset=utf-8','public-output.js'],
   '/insights-i18n.js':['text/javascript; charset=utf-8','insights-i18n.js'],
   '/hms-brand.css':['text/css; charset=utf-8','hms-brand.css'],
+  '/hms-sport-ui.css':['text/css; charset=utf-8','hms-sport-ui.css'],
+  '/hms-sport-ui.js':['text/javascript; charset=utf-8','hms-sport-ui.js'],
   '/hms-brand.js':['text/javascript; charset=utf-8','hms-brand.js'],
   '/hms-logo.png':['image/png','hms-logo.png'],
   "/organization-import.js": ["text/javascript; charset=utf-8", "organization-import.js"],
