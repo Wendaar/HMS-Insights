@@ -95,7 +95,7 @@ export const server = createServer(async (request, response) => {
     if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>16000){response.writeHead(413);response.end();return;}}request.body=body;}
     await playersHandler(request,{setHeader:(k,v)=>response.setHeader(k,v),status(c){response.statusCode=c;return this;},json(body){response.setHeader('content-type','application/json; charset=utf-8');response.end(JSON.stringify(body));}});return;
   }
-  const playerAsset=/^\/players\/(index.html|app.js|profile.js|profile.css|manager.js)$/.exec(url.pathname),playerPage=/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}\/?$/i.test(url.pathname)||url.pathname==='/control/apps/player-profiles';
+  const playerAsset=/^\/players\/(index.html|app.js|profile.js|profile.css|manager.js|performance.js|performance.css)$/.exec(url.pathname),playerPage=/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}\/?$/i.test(url.pathname)||url.pathname==='/control/apps/player-profiles';
   if(playerAsset||playerPage){
     if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{allow:'GET, HEAD'});response.end();return;}
     const file=playerAsset?.[1]??'index.html';response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript');

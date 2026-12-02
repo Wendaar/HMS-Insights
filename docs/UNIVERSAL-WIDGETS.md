@@ -1,5 +1,7 @@
 # HMS Universal Widgets + Leaders V1.1
 
+Player Profile V2a adds six independently ordered opt-in modules, preserving existing stored defaults and published configurations. See [V2a formulas, configuration and Preview acceptance](PLAYER-UNIVERSE-V2A.md). Full/compact, protected preview and standalone/iframe enforce the same saved module and scope constraints.
+
 Player Universe V1 adds the opt-in `player-profile` widget. See [implementation,
 publication controls and validation](PLAYER-UNIVERSE-IMPLEMENTATION.md). Player
 publication is separate from portal publication; existing configurations and

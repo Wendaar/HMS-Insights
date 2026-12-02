@@ -1,0 +1,102 @@
+{
+  "src/app/player-intelligence.js": {
+    "reviewSha256": "f695d1d469a1c19fb5d48da5e857b1276d228da535a886193b0a85623bd56714",
+    "deployedSha256": "f695d1d469a1c19fb5d48da5e857b1276d228da535a886193b0a85623bd56714",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/domain/player-performance.js": {
+    "reviewSha256": "63ea742a059d51fb8bbb31084788712a474c0b09490d18eb38ac7c40a9fca60a",
+    "deployedSha256": "63ea742a059d51fb8bbb31084788712a474c0b09490d18eb38ac7c40a9fca60a",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/domain/player-intelligence.js": {
+    "reviewSha256": "52a90b7d70a6df9d9b9c1dfeef52da902dd63f97c819024cb7d892baf2eb329c",
+    "deployedSha256": "52a90b7d70a6df9d9b9c1dfeef52da902dd63f97c819024cb7d892baf2eb329c",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/infrastructure/player-intelligence-repository.js": {
+    "reviewSha256": "d1a8cd25fe35330b02d5861cea245ac575cc4be8c3c59bb3f4657082b66c8b32",
+    "deployedSha256": "d1a8cd25fe35330b02d5861cea245ac575cc4be8c3c59bb3f4657082b66c8b32",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/web/players-handler.js": {
+    "reviewSha256": "fcdf4ad8486edfa14ccbc512e0f0f9599f11a397f4a6e965ca160a4cd00284a1",
+    "deployedSha256": "fcdf4ad8486edfa14ccbc512e0f0f9599f11a397f4a6e965ca160a4cd00284a1",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/web/public-portal-handler.js": {
+    "reviewSha256": "624c3fce2580c26adc0980f204cc22565713b8b8ed21360d5a8b02e3c01e5a02",
+    "deployedSha256": "624c3fce2580c26adc0980f204cc22565713b8b8ed21360d5a8b02e3c01e5a02",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/app/player-widget.js": {
+    "reviewSha256": "0923644c5bb08a09d5ae302d18e082d19c48d28608bca1adddcd0079d7d8c684",
+    "deployedSha256": "0923644c5bb08a09d5ae302d18e082d19c48d28608bca1adddcd0079d7d8c684",
+    "equivalentExceptTrailingNewline": true
+  },
+  "src/server.js": {
+    "reviewSha256": "4b272297f12720aab78fc5a7f26e4084854cf313921439d224cdfdda2b6f0cef",
+    "deployedSha256": "4b272297f12720aab78fc5a7f26e4084854cf313921439d224cdfdda2b6f0cef",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/league/app.js": {
+    "reviewSha256": "14d4b6bd430fa502881d8c006055632f55dca82d73072fb33cc37a8b1902dba5",
+    "deployedSha256": "14d4b6bd430fa502881d8c006055632f55dca82d73072fb33cc37a8b1902dba5",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/players/app.js": {
+    "reviewSha256": "1180e31392d7b827b9e87be4462b57309588e2b4bff0ae757840292afb000ae5",
+    "deployedSha256": "1180e31392d7b827b9e87be4462b57309588e2b4bff0ae757840292afb000ae5",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/players/profile.js": {
+    "reviewSha256": "ab2c03f9f44d5e8116d9cc5493a2b82d938b1101196311b331a659597a730d90",
+    "deployedSha256": "ab2c03f9f44d5e8116d9cc5493a2b82d938b1101196311b331a659597a730d90",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/players/manager.js": {
+    "reviewSha256": "bd35c6dec63f6c6a2dc5535a131127abffc95922b7805211d2f71239eec8e7a6",
+    "deployedSha256": "bd35c6dec63f6c6a2dc5535a131127abffc95922b7805211d2f71239eec8e7a6",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/players/performance.js": {
+    "reviewSha256": "f8da252d6e4647c4215c6712ce37684890a197a5f7c236b4a3df95a048267e91",
+    "deployedSha256": "f8da252d6e4647c4215c6712ce37684890a197a5f7c236b4a3df95a048267e91",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/players/performance.css": {
+    "reviewSha256": "dbf387b25370a1e160f798af1c27e5740c008135badabcab9b3902b2cd94e1ab",
+    "deployedSha256": "dbf387b25370a1e160f798af1c27e5740c008135badabcab9b3902b2cd94e1ab",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/widgets/definitions.js": {
+    "reviewSha256": "3ad77ca07473942855c2abaa9d34aadb0052d7c06518c8934e5331b8383d005e",
+    "deployedSha256": "3ad77ca07473942855c2abaa9d34aadb0052d7c06518c8934e5331b8383d005e",
+    "equivalentExceptTrailingNewline": true
+  },
+  "public/widgets/player-editor.js": {
+    "reviewSha256": "9c4b18abb585503b447d3921e0a2eed440d9492da094b58b3d24f9a7500653d9",
+    "deployedSha256": "9c4b18abb585503b447d3921e0a2eed440d9492da094b58b3d24f9a7500653d9",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/runtime.js": {
+    "reviewSha256": "c5224ef386adf89a07c4bbefa489c7c46e36b2d71c85c6b1f46c4df3c7306ff9",
+    "deployedSha256": "c5224ef386adf89a07c4bbefa489c7c46e36b2d71c85c6b1f46c4df3c7306ff9",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/hub.js": {
+    "reviewSha256": "d6d26433878614fa9cddc1c004f6a8c187179c4fcfc05992ae544b7fd150280c",
+    "deployedSha256": "d6d26433878614fa9cddc1c004f6a8c187179c4fcfc05992ae544b7fd150280c",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/index.html": {
+    "reviewSha256": "0a4846358bc8911fc562031a85b46430420f0b56092c5c8f36c671cb5371b5a1",
+    "deployedSha256": "0a4846358bc8911fc562031a85b46430420f0b56092c5c8f36c671cb5371b5a1",
+    "equivalentExceptTrailingNewline": true
+  },
+  "scripts/acceptance/notice.js": {
+    "reviewSha256": "e7be47df3cf206dd375c427f709e322f8dfeb78fe4707994e695c37c66a96149",
+    "deployedSha256": "e7be47df3cf206dd375c427f709e322f8dfeb78fe4707994e695c37c66a96149",
+    "equivalentExceptTrailingNewline": true
+  }
+}

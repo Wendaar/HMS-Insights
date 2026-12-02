@@ -6,7 +6,7 @@ export const id=n=>`${String(n).padStart(8,'0')}-1111-4111-8111-111111111111`;
 export const playerTestEnv={HMS_PHM_ORGANIZATION_ID:id(1),HMS_EUCHL_ORGANIZATION_ID:id(2),HMS_PHM_PORTAL_ADMIN_SECRET:'test-only',HMS_EUCHL_PORTAL_ADMIN_SECRET:'euchl-test'};
 export async function playerDatabase({includePlayerMigration=true}={}){
  const pg=new PGlite();for(const f of ['001_mvp.sql','002_media_context.sql','003_vercel_public_feed.sql','004_fractional_penalty_minutes.sql','005_extended_insights.sql','005_game_event_snapshot.sql'])await pg.exec(await readFile(new URL('../db/migrations/'+f,import.meta.url),'utf8'));
- if(includePlayerMigration)await pg.exec(await readFile(new URL('../db/migrations/010_player_intelligence.sql',import.meta.url),'utf8'));
+ if(includePlayerMigration)for(const name of ['010_player_intelligence.sql','011_player_performance.sql'])await pg.exec(await readFile(new URL('../db/migrations/'+name,import.meta.url),'utf8'));
  const sql={query:async(t,v=[])=>(await pg.query(t,v)).rows};return {pg,sql,repo:playerRepository({sql,env:playerTestEnv})};
 }
 export async function insertPlayerGame(pg,{game=100,org=1,team=20,season=10,player=50,goals=2,goalie=false,sparse=false,photo=null}={}){

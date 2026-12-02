@@ -7,6 +7,7 @@ import {officialPlayers,rankLeaders} from '../../public/widgets/statistics.js';
 import {pointRanks} from '../domain/player-rankings.js';
 import {readOfficialStatistics} from './broadcast-league.js';
 import {widgetContext} from './widgets.js';
+import {performanceModules,performanceVersion,calculatePerformance} from '../domain/player-performance.js';
 export class PlayerError extends Error{constructor(status,message){super(message);this.status=status;}}
 export function playerSecret(org,env){return env[`HMS_${org.code}_PORTAL_ADMIN_SECRET`]||env[`HMS_${org.code}_TOOLS_ADMIN_SECRET`]||env[`HMS_${org.code}_WEBHOOK_SECRET`]||(org.code==='PHM'?env.HMS_WEBHOOK_SECRET:null);}
 
@@ -50,7 +51,26 @@ export function createPlayerIntelligence(options={}){
  }
  return {
   repository,
-  async profile(org,input,{preview=false}={}){return (await resolve(org,input,preview)).profile;},
+  async profile(org,input,{preview=false}={}){const data=(await resolve(org,input,preview)).profile;if(input.modules&&!input._widget){const ids=String(input.modules).split(',');if(ids.length>10||new Set(ids).size!==ids.length||ids.some(id=>!['overview','rankings','breakdown','games',...performanceModules].includes(id)))throw new TypeError('Modules');data.modules=ids.map(id=>({id,state:'lazy'}));}return data;},
+  async modules(org,input,{preview=false}={}){
+   const {config,scope,profile,playerId}=await resolve(org,input,preview),ids=String(input.ids??'').split(',');
+   if(!ids.length||ids.length>7||new Set(ids).size!==ids.length||ids.some(id=>![...performanceModules,'rankings'].includes(id)||input._widget&&!input._widget.modules.includes(id)))throw new TypeError('Modules');
+   const window=Number(input.window??5),period=input.period??'seasons',minimum=Number(input.minimumGames??3),offset=Number(input.opponentOffset??0),limit=Number(input.opponentLimit??6);
+   if(![5,10,20].includes(window)||!['seasons','monthly','rolling'].includes(period)||!Number.isInteger(minimum)||minimum<3||minimum>20||!Number.isInteger(offset)||offset<0||offset>100||![6,12,20].includes(limit))throw new TypeError('Module parameters');
+   let cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);if(!cache){if(profile.coverage.observed)throw new PlayerError(503,'Modules are being prepared.');cache=calculatePerformance([],scope);}
+   const modules={};
+   for(const id of ids){
+    if(id==='rankings'){modules[id]=await this.rankings(org,input,{preview,_resolved:{config,scope,playerId}});continue;}
+    if(id==='form')modules[id]={...cache.form,windows:undefined,window,...cache.form.windows[window]};
+    else if(id==='development'){const metric=input.metric??cache.development.metrics[0];if(!cache.development.metrics.includes(metric))throw new TypeError('Development metric');modules[id]={metric,unit:metric==='gaa'?'goals-against-per-60-verified-minutes':metric==='savePercentage'?'percent-of-verified-attributed-shots':period==='rolling'?'per-recorded-game':'recorded-count-or-labelled-rate',metrics:cache.development.metrics,period,rollingWindow:5,basis:cache.development.basis,truncated:cache.development.truncated,series:cache.development[period].map(p=>({...p,ongoing:null,partial:true,metrics:undefined,value:p.metrics[metric]}))};}
+    else if(id==='opponents'){
+     const all=cache.opponents.items,qualified=all.filter(p=>p.qualifying>=minimum&&p.value!==null).sort((a,b)=>b.value-a.value||a.opponentId.localeCompare(b.opponentId)),best=qualified.slice(0,3),tough=qualified.slice().reverse().filter(p=>!best.some(b=>b.opponentId===p.opponentId)).slice(0,3),tied=p=>({...p,tied:qualified.filter(q=>q.value===p.value).length>1});
+     modules[id]={...cache.opponents,items:all.slice(offset,offset+limit).map(tied),favourites:best.map(tied),toughest:tough.map(tied),minimumGames:minimum,nextOffset:all.length>offset+limit?offset+limit:null,frequent:all.slice(0,3),teamResults:all.filter(p=>p.resultKnown>=minimum).sort((a,b)=>b.winPercentage-a.winPercentage||a.opponentId.localeCompare(b.opponentId)).slice(0,3)};
+    }else modules[id]=cache[id];
+   }
+   const result={schemaVersion:2,modelVersion:performanceVersion,generation:profile.generation,policyRevision:profile.policyRevision,scope,coverage:cache.coverage,modules};if(Buffer.byteLength(JSON.stringify(result))>60000)throw new PlayerError(503,'Module payload bound');return result;
+  },
+  async encounters(org,input,policy){return this.games(org,input,policy);},
   async search(org,input,{preview=false}={}){
    const config=orgConfig(org),q=String(input.q??'').trim();if(q.length<2||q.length>80)throw new TypeError('Enter at least two characters');
    const offset=Number(input.offset??0),limit=Number(input.limit??20);if(!Number.isInteger(offset)||offset<0||offset>1000||!Number.isInteger(limit)||limit<1||limit>50)throw new TypeError('Invalid page');
@@ -61,12 +81,14 @@ export function createPlayerIntelligence(options={}){
   async games(org,input,{preview=false}={}){
    const {config,scope,profile,playerId}=await resolve(org,input,preview),limit=Number(input.limit??20);
    if(!Number.isInteger(limit)||limit<1||limit>50)throw new TypeError('Invalid page');
-   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision]));
-   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null}),items=rows.slice(0,limit);
-   return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
+   const opponentId=input.opponentId?.toLowerCase();if(opponentId&&!isGameId(opponentId)||input._widget&&opponentId&&!input._widget.modules.includes('opponents')||input._widget&&input.recordId&&!input._widget.modules.includes('records'))throw new TypeError('Encounter context');
+   let recordMetric=null,recordValue=null;if(input.recordId){const keys={'max-goals':'goals','max-assists':'assists','max-points':'points','max-saves':'saves'};recordMetric=keys[input.recordId];if(!recordMetric)throw new TypeError('Record');const cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);recordValue=cache?.records.items.find(r=>r.id===input.recordId)?.value;if(recordValue===null||recordValue===undefined)throw new TypeError('Unavailable record');}
+   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null]));
+   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue}),items=rows.slice(0,limit);
+   return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
   },
-  async rankings(org,input,{preview=false}={}){
-   const {config,scope,playerId}=await resolve(org,input,preview);
+  async rankings(org,input,{preview=false,_resolved=null}={}){
+   const {config,scope,playerId}=_resolved??await resolve(org,input,preview);
    if(!scope.seasonId)return {schemaVersion:1,state:'unavailable',reason:'season-required',items:[]};
    let cached=await repository.rankings(config.id,officialRankKey(scope),scope.role,{playerId,teamId:scope.teamId});
    if(!cached){

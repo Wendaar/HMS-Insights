@@ -9,7 +9,7 @@ export function createPlayersHandler(options={}){
  return async(req,res)=>{
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');
   const q=req.query??{},action=q.action??'profile',fail=(code,error)=>res.status(code).json({error});
-  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings'],reads=['profile','search','games','rankings','contexts','breakdown'];
+  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters'];
   if(![...mutations,...reads].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}

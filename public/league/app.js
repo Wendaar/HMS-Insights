@@ -1,5 +1,5 @@
 import {mountWidgets,mountWidget} from '../widgets/renderers.js';
-import {portalWidgets,widgetRegistry,scopeKeys} from '../widgets/definitions.js';
+import {portalWidgets,widgetRegistry,scopeKeys,playerModuleIds} from '../widgets/definitions.js';
 import {mountWidgetEditor} from '../widgets/picker.js';
 import {themeVariables,seasonMedia,teamDivisions,directorySourceMessage,teamPhaseNames} from './presentation.js';
 import {insightsAccent} from './embed-code.js';
@@ -128,7 +128,7 @@ async function mountStandaloneWidget(container,match){
  const host=document.createElement('section');container.append(host);
  const scope=Object.fromEntries(scopeKeys.filter(k=>query.has(k)).map(k=>[k,query.get(k)==='null'?null:query.get(k)]));
  container.style.setProperty('--insights-accent',insightsAccent(org,query.get('accent')));if(type==='game-strip')for(const [key,value]of Object.entries(themeVariables(insightsAccent(org,query.get('accent')))))container.style.setProperty(key,value);document.title=widgetRegistry[type].name+' · '+org.toUpperCase();
- try{await mountWidget(host,{widgetType:type,widgetInstanceId:'standalone',scope,...(type==='leaders'?{metric:query.get('metric')??'points',limit:Number(query.get('limit')??5),allowPhaseSwitching:query.get('allowPhaseSwitching')==='true'}:{}),...(type==='player-profile'?{playerSelection:{mode:query.has('playerId')?'fixed':'search',...(query.has('playerId')?{playerId:query.get('playerId')}:{})},role:query.get('role')??'skater'}:{}),display:{mode:query.get('displayMode')??'auto',...Object.fromEntries(['showPlayerPhoto','showTeamLogo','showScopeBranding'].map(k=>[k,query.get(k)!=='false']))}},{org,lang,standalone:true,widgetInstanceId:query.get('widgetInstanceId')});}catch(e){errorBox(host,e,()=>mountStandaloneWidget(container,match));}
+ try{await mountWidget(host,{widgetType:type,widgetInstanceId:'standalone',scope,...(type==='leaders'?{metric:query.get('metric')??'points',limit:Number(query.get('limit')??5),allowPhaseSwitching:query.get('allowPhaseSwitching')==='true'}:{}),...(type==='player-profile'?{modules:playerModuleIds,playerSelection:{mode:query.has('playerId')?'fixed':'search',...(query.has('playerId')?{playerId:query.get('playerId')}:{})},role:query.get('role')??'skater'}:{}),display:{mode:query.get('displayMode')??'auto',...Object.fromEntries(['showPlayerPhoto','showTeamLogo','showScopeBranding'].map(k=>[k,query.get(k)!=='false']))}},{org,lang,standalone:true,widgetInstanceId:query.get('widgetInstanceId')});}catch(e){errorBox(host,e,()=>mountStandaloneWidget(container,match));}
 }
 if(manager)mountManager();else{
  const widgetOrg=/^\/widgets\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/.exec(location.pathname),org=/^\/league\/([a-z0-9-]+)\/?$/.exec(location.pathname)?.[1];

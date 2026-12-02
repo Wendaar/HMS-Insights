@@ -47,6 +47,6 @@ export async function createPlayerPreview(){
   if(u.pathname.startsWith('/api/')||!(/\.(js|css|woff2|png|svg|webp)$/.test(u.pathname)||/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}$/i.test(u.pathname)||/^\/widgets\/[a-z0-9-]+\/[a-z0-9-]+$/.test(u.pathname)||/^\/league\/[a-z0-9-]+$/.test(u.pathname)||['/control/apps/player-profiles','/control/apps/public-portal'].includes(u.pathname))){res.writeHead(404);res.end('Isolated preview: this route is disabled.');return;}
   return fallback(req,res);
  });
- return {server,pg,repo,service,id,env,close:async()=>{await new Promise(r=>server.close(r));await pg.close();}};
+ return {server,pg,sql,repo,service,store,id,env,close:async()=>{await new Promise(r=>server.close(r));await pg.close();}};
 }
 if(process.argv.includes('--serve')){const preview=await createPlayerPreview();preview.server.listen(3021,'127.0.0.1',()=>console.log('Isolated Player Universe QA: http://127.0.0.1:3021/players/phm/'+id(50)+' · test code: test-only · synthetic data · no upstream access'));}
