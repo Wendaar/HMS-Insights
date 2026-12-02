@@ -1,0 +1,116 @@
+{
+  "reviewedAt": "2026-12-03",
+  "main": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+  "pullRequests": [
+    {
+      "number": 82,
+      "title": "Official Closing V1 — Site Builder administration and versioned results",
+      "base": "main",
+      "baseSha": "95e7b43b6c4c492fae62b643e34b1254a3191195",
+      "head": "feat/official-closing-v1",
+      "sha": "b61c6c3ad199b5c7e0ab924ae3cbf96e1f561c18",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/82"
+    },
+    {
+      "number": 87,
+      "title": "docs: HMS Player Universe V0 product architecture and data audit",
+      "base": "main",
+      "baseSha": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+      "head": "codex/player-universe-v0-audit",
+      "sha": "329285f2d7c15c5bfe37f16f67496640272b293c",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/87"
+    },
+    {
+      "number": 88,
+      "title": "feat: Player Universe V1 — Intelligence, Player Profile and Site Builder",
+      "base": "codex/player-universe-v0-audit",
+      "baseSha": "329285f2d7c15c5bfe37f16f67496640272b293c",
+      "head": "codex/player-universe-v1",
+      "sha": "1e4b96d75e3d3fd6ed6283f686d29a43a7d59131",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/88"
+    },
+    {
+      "number": 89,
+      "title": "Player Universe V2a: performance modules and isolated Preview acceptance",
+      "base": "codex/player-universe-v1",
+      "baseSha": "1e4b96d75e3d3fd6ed6283f686d29a43a7d59131",
+      "head": "codex/player-universe-v2a",
+      "sha": "e24f8e0761bb43ee81e70c940a9b3f20195c8b07",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/89"
+    },
+    {
+      "number": 90,
+      "title": "Player Universe: protected PHM real-data pilot",
+      "base": "codex/player-universe-v2a",
+      "baseSha": "e24f8e0761bb43ee81e70c940a9b3f20195c8b07",
+      "head": "codex/player-universe-real-pilot",
+      "sha": "651d16378427e274d9522d483fcbdf0ea7b5817a",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/90"
+    },
+    {
+      "number": 91,
+      "title": "Player Profile: apply visual feedback and shared sports UI rules",
+      "base": "codex/player-universe-real-pilot",
+      "baseSha": "651d16378427e274d9522d483fcbdf0ea7b5817a",
+      "head": "codex/player-profile-visual-feedback",
+      "sha": "261a2555b18c25474fc144a10b45c9178f7d7738",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/91"
+    },
+    {
+      "number": 92,
+      "title": "Player Universe: master roadmap and product design workflow",
+      "base": "codex/player-profile-visual-feedback",
+      "baseSha": "261a2555b18c25474fc144a10b45c9178f7d7738",
+      "head": "codex/player-universe-master-roadmap",
+      "sha": "e477cc69c28d3b90b8eabda2c24a8f9ed97aecba",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/92"
+    },
+    {
+      "number": 93,
+      "title": "Player Universe V2b: shared Hockey Analytics and isolated Preview",
+      "base": "codex/player-universe-master-roadmap",
+      "baseSha": "e477cc69c28d3b90b8eabda2c24a8f9ed97aecba",
+      "head": "codex/player-universe-v2b",
+      "sha": "997c8278f316e96cf5585627d71e90a1002f7abc",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/93"
+    },
+    {
+      "number": 94,
+      "title": "V2c.0: persistent player selection and native Players portal page",
+      "base": "codex/player-universe-v2b",
+      "baseSha": "997c8278f316e96cf5585627d71e90a1002f7abc",
+      "head": "codex/player-universe-v2c0-navigation",
+      "sha": "e632ed1255a3a8585cca687fb300d5fe96723404",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/94"
+    },
+    {
+      "number": 95,
+      "title": "V2c.1: Hall of Glory and prepared Achievement Engine",
+      "base": "codex/player-universe-v2c0-navigation",
+      "baseSha": "e632ed1255a3a8585cca687fb300d5fe96723404",
+      "head": "codex/player-universe-v2c1-achievements",
+      "sha": "9f74e2269adb95b417d898930c1fd4cb8d0deacf",
+      "state": "open",
+      "merged": false,
+      "url": "https://github.com/Wendaar/HMS-Insights/pull/95"
+    }
+  ]
+}
