@@ -4,7 +4,7 @@ Updated 2026-12-02. Current shared product ledger, read with [design/delivery pr
 
 ## Current decision and record semantics
 
-Current feedback corrections are **implemented, tested and hosted in isolated Preview in PR #91**. Owner acceptance of that feedback and the real-data pilot remains pending. **V2b is next, but must not be implemented until the owner supplies its dedicated functional specification, interactive prototype and desktop/mobile references.** No V2b visual design is to be invented.
+Current feedback corrections are **implemented, tested and hosted in isolated Preview in PR #91**. Owner acceptance of that feedback and the real-data pilot remains pending. **V2b H01–H06 implementation authorized on 2026-12-02 with the approved four-artifact package.** See [V2b acceptance and source gates](v2b/ACCEPTANCE.md). V2c remains unauthorized.
 
 Each feature row is a maintained record: **phase heading + evidence record supply planned phase, related PR, functional specification, visual reference, synthetic validation, real validation, owner acceptance and production readiness**. The row supplies description/intended behavior, implementation status and upstream dependencies; explicit row limits override inherited evidence. This inheritance applies to every row, not just the phase summary. Existing reusable HMS code is not proof of a delivered Player Universe module.
 
@@ -87,18 +87,18 @@ Evidence record: [pilot request](real-pilot/REQUEST.md), [sanitized pilot accept
 | D04 | Current feedback: common W/D/L, typography/date rules, G+A click tiles, metric/tier badges, milestone order, record icons, Starty, PIM/Stars/alignment. | **Completed #91**, 696 tests/30 hosted checks; actual fonts/colors, real click, region/mobile checked. | Owner acceptance pending. Single partial-history notice retained intentionally. No other applications retrofitted. |
 | D05 | Hosted performance/query plans/concurrent reads/cold observations/browser payload evidence. | Pilot: 800 warm reads + ten-reader burst, 1–2 SQL/zero HMS. Feedback: targeted smoke checks only. | Twenty independent hosted cold/DB-resume samples, physical-device/capacity/freshness gates still open (R05). |
 
-## V2b — Hockey Analytics (next, intake blocked)
+## V2b — Hockey Analytics (approved package, implementation in isolated Preview)
 
-Evidence record: functional **outline only** in [new request](workflow/REQUEST.md) and original audit; dedicated approved `v2b/CODEX-SPEC.md` absent. Visual: interactive prototype and desktop/mobile references absent. Related implementation PR: none. Synthetic/real validation: none for these Player Universe modules; reusable Game Center visuals/data are not module acceptance. Owner: roadmap direction only, no approved V2b design. Production: not ready. **Wait for the dedicated four artifacts; do not implement or invent the visual design.**
+Evidence record: [approved functional specification](v2b/CODEX-SPEC.md), [interactive reference](v2b/VISUAL-PROTOTYPE.html), [desktop](v2b/DESKTOP.png), [mobile](v2b/MOBILE.png), [original hashes](v2b/reference-hashes.json), [implementation acceptance](v2b/ACCEPTANCE.md). Owner approved the package and isolated Preview implementation on 2026-12-02; implementation acceptance remains pending. Stacked on PR #92 → #91 → #90 → #89 → #88 → #87. H01 geographic mode remains blocked by missing verified venue coordinates/cities; no real schematic geography. No production readiness claim.
 
 | ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
 | --- | --- | --- | --- |
-| H01 | My Hockey World: interactive geographic stadium map, arena markers labelled by games played and venue rankings. | Planned V2b; awaiting spec/design. | Verified venue IDs/coordinates, identity dedup/coverage and permitted map assets; no invented geocoding/residence or new paid provider. |
-| H02 | Venue GP/G/A/PT and team results, favourites by productivity/results, clickable venue details and game history. | Planned V2b. | Owned game–venue attribution, role metrics, defined samples/denominators; individual output separate from team results. |
-| H03 | Arena Explorer foundation: stable venue history/count contract reusable by achievements. | Planned V2b foundation; awards in T04. | Verified visit/appearance basis and correction/deletion replay; marker alone grants no award. |
-| H04 | Scoring DNA: hockey rink, historical origins, zone intensity/counts/percentages and EV/PPG/SHG filters. | Planned V2b; reuse Game Center/Game Report goal-location logic. | Actual HMS categories/orientation/coverage; normalize verified measured coordinates to a consistent attacking direction, keeping categorical zones distinct. No fake coordinates or shooting percentage from goals. |
-| H05 | Goal Target Map: front-facing net, colored zone intensity, counts/shares, selectable zones and appropriate goalie view. | Planned distinct visualization, not lost within rink origins. | Actual HMS net zones; goalie attribution where permitted; conceded-goal distribution alone is not SV%. |
-| H06 | Special Teams: PPG, SHG, EV and unknown scoring situations; visual breakdown, further verified metrics only. | Planned V2b; unrelated existing widgets do not complete this module. | Verified official/event basis and nonoverlapping counts; no invented PP assists, player opportunities/on-ice rates. |
+| H01 | My Hockey World: interactive geographic stadium map, arena markers labelled by games played and venue rankings. | Implemented list/schematic DEMO; real geographic mode blocked. | Verified venue IDs/coordinates, identity dedup/coverage and permitted map assets; no invented geocoding/residence or new paid provider. |
+| H02 | Venue GP/G/A/PT and team results, favourites by productivity/results, clickable venue details and game history. | Implemented; acceptance pending. | Owned game–venue attribution, role metrics, defined samples/denominators; individual output separate from team results. |
+| H03 | Arena Explorer foundation: stable venue history/count contract reusable by achievements. | Implemented canonical venue foundation; awards remain T04. | Verified visit/appearance basis and correction/deletion replay; marker alone grants no award. |
+| H04 | Scoring DNA: hockey rink, historical origins, zone intensity/counts/percentages and EV/PPG/SHG filters. | Implemented with shared Game Report geometry; acceptance pending. | Actual HMS categories/orientation/coverage; normalize verified measured coordinates to a consistent attacking direction, keeping categorical zones distinct. No fake coordinates or shooting percentage from goals. |
+| H05 | Goal Target Map: front-facing net, colored zone intensity, counts/shares, selectable zones and appropriate goalie view. | Implemented independent goal-net module; acceptance pending. | Actual HMS net zones; goalie attribution where permitted; conceded-goal distribution alone is not SV%. |
+| H06 | Special Teams: PPG, SHG, EV and unknown scoring situations; visual breakdown, further verified metrics only. | Implemented event-based breakdown; acceptance pending. | Verified official/event basis and nonoverlapping counts; no invented PP assists, player opportunities/on-ice rates. |
 
 ## V2c.1 — Achievements and Trophy Room
 
@@ -219,7 +219,7 @@ Every phase/change updates affected feature rows and evidence records in the sam
 Immediate handoff:
 
 1. Owner reviews #90 real pilot and #91 feedback; record acceptance/remaining corrections without starting another feature phase.
-2. Owner + ChatGPT supply dedicated V2b spec, working interactive prototype, desktop/mobile references, naming H01–H06 and decisions about unsupported inputs.
+2. Review V2b implementation against the supplied H01–H06 package; record explicit owner acceptance before V2c.1.
 3. Codex inspects them, maps reusable HMS zone/venue/situation evidence and unresolved fields, then implements only the approved bounded increment. Missing source parts stay blocked/nullable, not mock-filled.
 4. No production release/migration/merge, live Broadcast action or paid infrastructure without separate authorization.
 
