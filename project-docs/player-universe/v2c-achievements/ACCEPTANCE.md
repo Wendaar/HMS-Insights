@@ -1,5 +1,7 @@
 # V2c.1 — Hall of Glory & Achievement Engine
 
+Reviewable [PR #95](https://github.com/Wendaar/HMS-Insights/pull/95), implementation commit `12a6527cdf0bc3992bfc89fad1bdda20ef8fb580`.
+
 Owner-authorized T01–T05 implementation; product-owner acceptance **pending**. This branch is stacked on [PR #94](https://github.com/Wendaar/HMS-Insights/pull/94), `e632ed1255a3a8585cca687fb300d5fe96723404`, which is based on accepted [V2b #93](https://github.com/Wendaar/HMS-Insights/pull/93), `997c8278f316e96cf5585627d71e90a1002f7abc`. Both remain open/unmerged. Latest main was verified as `6cc6494ebd0a2bc354096c76993cd88ed21c8a77`; no branch was merged. The request authorizes continuing from navigation; it does not explicitly accept V2c.0, whose acceptance remains pending.
 
 ## Approved inputs and visual contract
