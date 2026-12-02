@@ -1,0 +1,492 @@
+{
+  "base": "https://hms-insights-preview-q0bwd95va-wendaar.vercel.app",
+  "checks": [
+    "bounded directory page",
+    "next directory page",
+    "directory context names",
+    "PHM Players page remains disabled",
+    "locked widget competition",
+    "hidden synthetic player remains hidden",
+    "native Players nav",
+    "named filters no UUID labels",
+    "search persists above selected player",
+    "second player without remounting picker",
+    "native shareable player URL",
+    "browser Back restores player",
+    "browser Forward restores player",
+    "direct URL opens selected player",
+    "no overflow 1280",
+    "search remains accessible while scrolling 1280",
+    "no overflow 768",
+    "search remains accessible while scrolling 768",
+    "no overflow 390",
+    "search remains accessible while scrolling 390",
+    "no overflow 360",
+    "search remains accessible while scrolling 360",
+    "competition filter preserved on selection",
+    "scoped visitor widget permanent search",
+    "configured competition remains locked",
+    "player context reset",
+    "fixed mode unchanged",
+    "dynamic context mode unchanged",
+    "iframe switches to second player",
+    "iframe no overflow",
+    "delayed old profile cannot replace new selection",
+    "at most two concurrent player reads",
+    "native page editor uses shared module settings",
+    "saved draft page preview",
+    "published module configuration authoritative",
+    "disabled page API closes warm access",
+    "page enabled again",
+    "navigation placement saved",
+    "60 concurrent prepared directory reads without HMS",
+    "no browser errors"
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "status": 200,
+      "ms": 353.08400000000256,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 357.66279999999824,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 354.51840000000084,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 385.48539999999775,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 379.9994999999981,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 445.3599000000031,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 549.9991000000009,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 296.8323999999993,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 454.77969999999914,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 268.7191000000021,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 556.8687000000064,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 287.97989999999845,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 284.3911999999982,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 284.41359999999986,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 290.12770000000455,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.39190000000235,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 324.5028999999995,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.0862000000052,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 288.67669999999634,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 271.255799999999,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 284.3458000000028,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 284.46340000000055,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 365.85669999999664,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 305.2842000000019,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 306.19490000000224,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 286.86799999999494,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 278.4772000000012,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 271.98129999999946,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 288.3961999999956,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 273.3119999999981,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 273.0404999999955,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 269.39949999999953,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 285.0054999999993,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 285.3775999999998,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 285.19130000000587,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 285.93769999999495,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 292.9024999999965,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 270.63560000000143,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 278.95350000000326,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 280.9572999999946,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 266.2262999999948,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 291.99439999999595,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 280.0279999999984,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 275.00450000000274,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 279.7921999999962,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 347.4293999999936,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 281.0955000000031,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 302.7644999999975,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 284.19660000000295,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.2299999999959,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 271.9792000000016,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.62890000000334,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.71310000000085,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 283.64360000000306,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 268.7788999999975,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 287.29150000000664,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 268.7296999999962,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 272.75189999999566,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 266.1762999999992,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    },
+    {
+      "status": 200,
+      "ms": 268.2091999999975,
+      "bytes": 437,
+      "queries": 2,
+      "upstream": 0
+    }
+  ],
+  "maxConcurrentPlayerReads": 2,
+  "passed": true,
+  "regression": {
+    "tests": 705,
+    "passed": 705
+  },
+  "factsUnchanged": true,
+  "publicationPoliciesUnchanged": true,
+  "PHMEUCHLPortalsUnchanged": true,
+  "existingUserV2AWidgetsUnchanged": true,
+  "productionUnchanged": true,
+  "sourceMatched": true,
+  "referenceArtifactsUnchanged": true,
+  "migrations": 0,
+  "protectionRetained": true,
+  "automationBypassesRevoked": 1,
+  "directoryReadSample": {
+    "n": 60,
+    "concurrency": 6,
+    "clientP95Ms": 445.3599000000031,
+    "maxBytes": 437,
+    "maxQueries": 2,
+    "upstream": 0
+  }
+}

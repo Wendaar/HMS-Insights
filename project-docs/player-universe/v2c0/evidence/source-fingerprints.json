@@ -1,0 +1,66 @@
+{
+  "public/players/directory.js": {
+    "reviewSha256": "bb1e8742cac4f012d61221bc523cbb6ff017fc2a739b7a51b7bb48b77b30ee1a",
+    "deployedSha256": "bb1e8742cac4f012d61221bc523cbb6ff017fc2a739b7a51b7bb48b77b30ee1a"
+  },
+  "public/players/directory.css": {
+    "reviewSha256": "e3d97f10c77eefc7f7a6b73454793bbdd38a719e850df43f1dab5d6ffd800870",
+    "deployedSha256": "e3d97f10c77eefc7f7a6b73454793bbdd38a719e850df43f1dab5d6ffd800870"
+  },
+  "public/players/profile.js": {
+    "reviewSha256": "a9e23bb753306a3350da3b6309d6ca8cc7d5c4272d7780ed242753ad080baccf",
+    "deployedSha256": "a9e23bb753306a3350da3b6309d6ca8cc7d5c4272d7780ed242753ad080baccf"
+  },
+  "public/league/app.js": {
+    "reviewSha256": "2048d062cbd964e6c0c38bad25b0214163f3e93dc94b94e34e66218d584919ff",
+    "deployedSha256": "2048d062cbd964e6c0c38bad25b0214163f3e93dc94b94e34e66218d584919ff"
+  },
+  "public/league/app.css": {
+    "reviewSha256": "59b0a34c4d379bbd18f57196f7a7e07e734db417f0d847212f90b300b4f52c26",
+    "deployedSha256": "59b0a34c4d379bbd18f57196f7a7e07e734db417f0d847212f90b300b4f52c26"
+  },
+  "public/league/players-page-editor.js": {
+    "reviewSha256": "0eb76a198f9e21ba466c5386b0dbf8eb80c489774b56e77572bf2298834cab26",
+    "deployedSha256": "0eb76a198f9e21ba466c5386b0dbf8eb80c489774b56e77572bf2298834cab26"
+  },
+  "public/widgets/definitions.js": {
+    "reviewSha256": "996d802b7a5689621e755d5b854fe23af091d2417f8c64fb3e6d06947088cda1",
+    "deployedSha256": "996d802b7a5689621e755d5b854fe23af091d2417f8c64fb3e6d06947088cda1"
+  },
+  "src/app/public-portal.js": {
+    "reviewSha256": "9c8bc44fdd6be46c2a528dce28e2c1c6d37ffd3725189649e7f275a87db9115f",
+    "deployedSha256": "9c8bc44fdd6be46c2a528dce28e2c1c6d37ffd3725189649e7f275a87db9115f"
+  },
+  "src/app/player-widget.js": {
+    "reviewSha256": "1ffb36b3442ecd486464b5e1053ce80a1273526937de35439fdd3389c01cb7ad",
+    "deployedSha256": "1ffb36b3442ecd486464b5e1053ce80a1273526937de35439fdd3389c01cb7ad"
+  },
+  "src/app/player-intelligence.js": {
+    "reviewSha256": "b0aa5cb6d8dd0665a134dfea28a2f496adf9cc46586bfb1dc3e33ef52dd40827",
+    "deployedSha256": "b0aa5cb6d8dd0665a134dfea28a2f496adf9cc46586bfb1dc3e33ef52dd40827"
+  },
+  "src/infrastructure/player-intelligence-repository.js": {
+    "reviewSha256": "8b73e6d5b84b29a32347f53767345ee674b29f068485eb338b42351aba510fbb",
+    "deployedSha256": "8b73e6d5b84b29a32347f53767345ee674b29f068485eb338b42351aba510fbb"
+  },
+  "src/web/players-handler.js": {
+    "reviewSha256": "15cdc3b9b6d2c33cbb20a4ed555eb6947561896ba0935acbd2e8e889a0b5619a",
+    "deployedSha256": "15cdc3b9b6d2c33cbb20a4ed555eb6947561896ba0935acbd2e8e889a0b5619a"
+  },
+  "src/web/public-portal-handler.js": {
+    "reviewSha256": "77014baac16a5b1876e5515d9c672888d851e5d526d7656c0835d09ea2d9695f",
+    "deployedSha256": "77014baac16a5b1876e5515d9c672888d851e5d526d7656c0835d09ea2d9695f"
+  },
+  "src/server.js": {
+    "reviewSha256": "f5c23216dfa03ef68c291f3767cb44ce2a2135a6eaa7d87cb6679949e72e9221",
+    "deployedSha256": "f5c23216dfa03ef68c291f3767cb44ce2a2135a6eaa7d87cb6679949e72e9221"
+  },
+  "scripts/acceptance/hub.js": {
+    "reviewSha256": "be60cab18cd3491bf4b5810bdd5f97887ed47a27a9a4b68b97d58f52dd1386a5",
+    "deployedSha256": "be60cab18cd3491bf4b5810bdd5f97887ed47a27a9a4b68b97d58f52dd1386a5"
+  },
+  "scripts/acceptance/index.html": {
+    "reviewSha256": "d23dad0f4ed0ab5c14324ad19f7f3b37a3a25b45923fc973b4019dc4594807d4",
+    "deployedSha256": "d23dad0f4ed0ab5c14324ad19f7f3b37a3a25b45923fc973b4019dc4594807d4"
+  }
+}

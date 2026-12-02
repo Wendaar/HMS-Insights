@@ -1,6 +1,6 @@
 # V2b Preview feedback polish — PR #93
 
-Focused owner-authorized refinement of H01/H02/H04/H05, with later authorization to supplement synthetic venue `Location` examples. This is not a new phase, V2c implementation, real-profile publication or production release. Owner acceptance remains pending. Original four V2b artifacts and initial implementation evidence remain unchanged; this record supersedes the earlier rectangular zone overlays and schematic DEMO positions.
+Focused owner-authorized refinement of H01/H02/H04/H05, with later authorization to supplement synthetic venue `Location` examples. This is not a new phase, V2c implementation, real-profile publication or production release. Owner accepted this V2b feedback revision on 2026-12-02 in the V2c.0 brief; production and real-source gates remain separate. Original four V2b artifacts and initial implementation evidence remain unchanged; this record supersedes the earlier rectangular zone overlays and schematic DEMO positions.
 
 ## Rendering and retained data semantics
 

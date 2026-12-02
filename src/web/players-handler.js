@@ -9,7 +9,7 @@ export function createPlayersHandler(options={}){
  return async(req,res)=>{
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');
   const q=req.query??{},action=q.action??'profile',fail=(code,error)=>res.status(code).json({error});
-  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters'];
+  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts'];
   if(![...mutations,...reads].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}
@@ -39,8 +39,8 @@ export function createPlayersHandler(options={}){
     return res.status(200).json(await service.refreshRankings(config.code,b));
    }
    const input=await resolvePlayerWidget(config,q,req,options);
-   const data=await service[action](config.code,input,{preview});
-   if(action==='profile'&&input._widget){data.contexts=data.contexts.filter(b=>['competitionId','seasonId','groupId','phaseId','teamId'].every(k=>!input._widget.scope[k]||b[k]===input._widget.scope[k]));data.lockedScope=input._widget.scope;data.modules=input._widget.modules.map(id=>({id,state:id==='rankings'&&!data.scope.seasonId?'unavailable':'lazy'}));}
+   const data=await service[action==='directory-contexts'?'directoryContexts':action](config.code,input,{preview:preview&&!input._directoryOnlyPublished});
+   if(action==='profile'&&input._widget){data.contexts=data.contexts.filter(b=>(!input._siteSeasonIds||input._siteSeasonIds.includes(b.seasonId))&&['competitionId','seasonId','groupId','phaseId','teamId'].every(k=>!input._widget.scope[k]||b[k]===input._widget.scope[k]));data.lockedScope=input._widget.scope;data.modules=input._widget.modules.map(id=>({id,state:id==='rankings'&&!data.scope.seasonId?'unavailable':'lazy'}));}
    return res.status(200).json(data);
   }catch(e){return fail(e instanceof PlayerError?e.status:e instanceof TypeError?400:503,e instanceof PlayerError?e.message:e instanceof TypeError?'Invalid player or context.':'Player data unavailable.');}
   finally{totalPending--;const count=(pending.get(config.id)??1)-1;if(count)pending.set(config.id,count);else pending.delete(config.id);}

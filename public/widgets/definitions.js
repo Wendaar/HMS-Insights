@@ -61,3 +61,6 @@ export function normalizeWidgets(input){
 }
 export function portalWidgets(config){return normalizeWidgets(config.widgets??(config.sections?.includes('insights')?[{widgetType:'insights',widgetInstanceId:'legacy-insights',placement:'home'}]:[]));}
 export function newWidget(widgetType){return normalizeWidget({widgetType,widgetInstanceId:crypto.randomUUID()});}
+
+// Native Players page shares profile module/scope normalization; never enabled by default.
+export function normalizePlayersPage(input={}){return normalizeWidget({...input,widgetType:'player-profile',widgetInstanceId:'portal-players-page',enabled:true,playerSelection:{mode:'search'}});}
