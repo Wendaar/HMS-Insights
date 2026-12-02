@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-01T23:20:18.072Z",
+  "identity": {
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "database": "hms_preview",
+    "user": "hms_preview_app",
+    "schema": "pu_v1_acceptance"
+  },
+  "migration": "011_player_performance.sql",
+  "sha256": "311f9151bac95ad9231a31d70e758b1eb3099614a4354218080a2a5ca4a1a336",
+  "fixtures": 24,
+  "v1ConfigurationsUnchanged": true,
+  "fixtureOrganization": "V2A",
+  "productionTouched": false
+}

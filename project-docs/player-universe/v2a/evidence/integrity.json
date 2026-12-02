@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-01T23:36:11.575Z",
+  "replayIdempotent": true,
+  "correctionInvalidates": true,
+  "correctionRestored": true,
+  "verifiedDeletion": true,
+  "deletedGameId": "bbbba5a1-2222-4222-8222-222222222222",
+  "fixturePlayerId": "bbbb000c-2222-4222-8222-222222222222"
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0001-2222-4222-8222-222222222222",
+    "name": "DEMO · Jan Novák",
+    "private": false,
+    "scenario": "97 recorded games · near milestones · multiple teams/seasons",
+    "url": "/players/phm/bbbb0001-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0002-2222-4222-8222-222222222222",
+    "name": "DEMO · Adam Rookie",
+    "private": false,
+    "scenario": "Rookie · two games · true zeros",
+    "url": "/players/phm/bbbb0002-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "goalie",
+    "playerId": "bbbb0003-2222-4222-8222-222222222222",
+    "name": "DEMO · Martin Keeper",
+    "private": false,
+    "scenario": "Goalie · explicitly verified synthetic appearances/shots/TOI",
+    "url": "/players/phm/bbbb0003-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0004-2222-4222-8222-222222222222",
+    "name": "DEMO · Alex Sparse",
+    "private": false,
+    "scenario": "Unknown scoring, penalty and result coverage",
+    "url": "/players/phm/bbbb0004-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0005-2222-4222-8222-222222222222",
+    "name": "DEMO · Filip Čistý",
+    "private": false,
+    "scenario": "Known clean-game streak",
+    "url": "/players/phm/bbbb0005-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0006-2222-4222-8222-222222222222",
+    "name": "DEMO · Petr Trestné Minuty",
+    "private": false,
+    "scenario": "Known penalty minutes · neutral labels",
+    "url": "/players/phm/bbbb0006-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "goalie",
+    "playerId": "bbbb0007-2222-4222-8222-222222222222",
+    "name": "DEMO · Brankář Bez Podkladů",
+    "private": false,
+    "scenario": "Goalie lineup observations · no verified appearances/shots",
+    "url": "/players/phm/bbbb0007-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0008-2222-4222-8222-222222222222",
+    "name": "DEMO · Malý Vzorek",
+    "private": false,
+    "scenario": "Only two encounters · insufficient opponent sample",
+    "url": "/players/phm/bbbb0008-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb0009-2222-4222-8222-222222222222",
+    "name": "DEMO · Přesný Milník",
+    "private": false,
+    "scenario": "Exact threshold rollover · 20 goals",
+    "url": "/players/phm/bbbb0009-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb000a-2222-4222-8222-222222222222",
+    "name": "DEMO · Další Hranice",
+    "private": false,
+    "scenario": "Metric beyond largest configured ladder",
+    "url": "/players/phm/bbbb000a-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb000b-2222-4222-8222-222222222222",
+    "name": "DEMO · Shodné Rekordy",
+    "private": false,
+    "scenario": "Tied records · bounded source pagination",
+    "url": "/players/phm/bbbb000b-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "phm",
+    "role": "skater",
+    "playerId": "bbbb000c-2222-4222-8222-222222222222",
+    "name": "DEMO · Publikace a Revokace",
+    "private": true,
+    "scenario": "Initially private · authorized publication and revocation",
+    "url": "/players/phm/bbbb000c-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0001-2222-4222-8222-222222222222",
+    "name": "DEMO · Jan Novák",
+    "private": false,
+    "scenario": "97 recorded games · near milestones · multiple teams/seasons",
+    "url": "/players/v2a/bbbb0001-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0002-2222-4222-8222-222222222222",
+    "name": "DEMO · Adam Rookie",
+    "private": false,
+    "scenario": "Rookie · two games · true zeros",
+    "url": "/players/v2a/bbbb0002-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "goalie",
+    "playerId": "bbbb0003-2222-4222-8222-222222222222",
+    "name": "DEMO · Martin Keeper",
+    "private": false,
+    "scenario": "Goalie · explicitly verified synthetic appearances/shots/TOI",
+    "url": "/players/v2a/bbbb0003-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0004-2222-4222-8222-222222222222",
+    "name": "DEMO · Alex Sparse",
+    "private": false,
+    "scenario": "Unknown scoring, penalty and result coverage",
+    "url": "/players/v2a/bbbb0004-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0005-2222-4222-8222-222222222222",
+    "name": "DEMO · Filip Čistý",
+    "private": false,
+    "scenario": "Known clean-game streak",
+    "url": "/players/v2a/bbbb0005-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0006-2222-4222-8222-222222222222",
+    "name": "DEMO · Petr Trestné Minuty",
+    "private": false,
+    "scenario": "Known penalty minutes · neutral labels",
+    "url": "/players/v2a/bbbb0006-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "goalie",
+    "playerId": "bbbb0007-2222-4222-8222-222222222222",
+    "name": "DEMO · Brankář Bez Podkladů",
+    "private": false,
+    "scenario": "Goalie lineup observations · no verified appearances/shots",
+    "url": "/players/v2a/bbbb0007-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0008-2222-4222-8222-222222222222",
+    "name": "DEMO · Malý Vzorek",
+    "private": false,
+    "scenario": "Only two encounters · insufficient opponent sample",
+    "url": "/players/v2a/bbbb0008-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb0009-2222-4222-8222-222222222222",
+    "name": "DEMO · Přesný Milník",
+    "private": false,
+    "scenario": "Exact threshold rollover · 20 goals",
+    "url": "/players/v2a/bbbb0009-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb000a-2222-4222-8222-222222222222",
+    "name": "DEMO · Další Hranice",
+    "private": false,
+    "scenario": "Metric beyond largest configured ladder",
+    "url": "/players/v2a/bbbb000a-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb000b-2222-4222-8222-222222222222",
+    "name": "DEMO · Shodné Rekordy",
+    "private": false,
+    "scenario": "Tied records · bounded source pagination",
+    "url": "/players/v2a/bbbb000b-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  },
+  {
+    "org": "v2a",
+    "role": "skater",
+    "playerId": "bbbb000c-2222-4222-8222-222222222222",
+    "name": "DEMO · Publikace a Revokace",
+    "private": true,
+    "scenario": "Initially private · authorized publication and revocation",
+    "url": "/players/v2a/bbbb000c-2222-4222-8222-222222222222?modules=overview,form,milestones,rankings,records,development,fair-play,opponents,breakdown,games"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "dpl_DT3S39AWrjhhitHGQysZdiH66bLz",
+  "url": "https://hms-insights-preview-h95xb00ls-wendaar.vercel.app",
+  "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+  "state": "READY",
+  "target": null,
+  "regions": [
+    "fra1"
+  ],
+  "functions": [
+    "__fn_team_awVceEr0sXBjtgN1GWiqcBkV-df37acdb8674c81e84ed989d9ac697d924__"
+  ],
+  "crons": []
+}

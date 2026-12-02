@@ -1,5 +1,6 @@
 import {neon} from '@neondatabase/serverless';
 import {aggregatePlayerFacts} from '../domain/player-intelligence.js';
+import {performanceContexts,performanceVersion} from '../domain/player-performance.js';
 export const playerNamespace=env=>env.VERCEL_ENV==='production'?'players':'players-preview';
 export function playerRepository({env=process.env,sql}={}){
  const db=()=>sql??neon(env.DATABASE_URL),query=async(t,v=[])=>db().query(t,v),namespace=playerNamespace(env);
@@ -12,15 +13,27 @@ export function playerRepository({env=process.env,sql}={}){
    if(input.revision===0)return this.publish(org,player,input);
    return (await query(`update player_intelligence_publications set public=$4,portrait_allowed=$5,revision=revision+1,updated_at=now() where namespace=$1 and organization_id=$2::uuid and player_id=$3::uuid and revision=$6 returning revision`,[namespace,org,player,input.public,input.portraitAllowed,input.revision]))[0]??null;
   },
-  async games(org,player,scope,{last,limit=20}={}){
+  async modules(org,player,key,generation){return (await query('select projection from player_intelligence_modules where organization_id=$1::uuid and player_id=$2::uuid and scope_key=$3 and generation=$4 and model_version=$5',[org,player,key,generation,performanceVersion]))[0]?.projection??null;},
+  async saveModules(org,player,generation,contexts){
+   if(contexts.length>32){const results=[];for(let i=0;i<contexts.length;i+=32)results.push(...await this.saveModules(org,player,generation,contexts.slice(i,i+32)));return results;}
+   if(Buffer.byteLength(JSON.stringify(contexts))>4000000)throw new RangeError('Module preparation payload bound');
+   return query(`insert into player_intelligence_modules(organization_id,player_id,scope_key,generation,model_version,projection)
+    select $1::uuid,$2::uuid,c->>'key',$3,$4,c->'projection' from jsonb_array_elements($5::jsonb) c
+    where exists(select 1 from player_intelligence_state where organization_id=$1::uuid and player_id=$2::uuid and generation=$3)
+    on conflict(organization_id,player_id,scope_key) do update set generation=excluded.generation,model_version=excluded.model_version,projection=excluded.projection,aggregated_at=now() where player_intelligence_modules.generation<=excluded.generation returning scope_key`,[org,player,generation,performanceVersion,JSON.stringify(contexts)]);
+  },
+  async games(org,player,scope,{last,limit=20,opponentId=null,recordMetric=null,recordValue=null}={}){
    const args=[org,player,scope.role],clauses=['organization_id=$1::uuid','player_id=$2::uuid','role=$3'];
    for(const k of ['competitionId','seasonId','groupId','phaseId','teamId'])if(scope[k]){args.push(scope[k]);clauses.push(k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())+`=$${args.length}::uuid`);}
+   if(opponentId){args.push(opponentId);clauses.push(`fact->>'opponentId'=$${args.length}`);}
+   if(recordMetric){const expressions={goals:"(fact->>'goals')::numeric",assists:"(fact->>'assists')::numeric",points:"(fact->>'goals')::numeric+(fact->>'assists')::numeric",saves:"(fact->>'saves')::numeric"};if(!expressions[recordMetric])throw new TypeError('Record metric');args.push(recordValue);clauses.push(`(${expressions[recordMetric]})=$${args.length}::numeric`);}
    if(last){args.push(last[0],last[1],last[2]);clauses.push(`(played_on,started_at,game_id)<($${args.length-2}::date,$${args.length-1}::timestamp,$${args.length}::uuid)`);}
    args.push(limit+1);return query(`select game_id,played_on::text,started_at::text,team_id,fact from player_intelligence_facts where ${clauses.join(' and ')} order by played_on desc,started_at desc,game_id desc limit $${args.length}`,args);
   },
   async drain(org,{limit=5}={}){
    const dirty=await query('select player_id,generation from player_intelligence_state where organization_id=$1::uuid and generation<>cached_generation and retry_after<=now() order by updated_at limit $2',[org,limit]);let saved=0;const failures=[];
-   for(const s of dirty){try{const rows=await query('select game_id,role,team_id,competition_id,season_id,group_id,phase_id,played_on::text,fact from player_intelligence_facts where organization_id=$1::uuid and player_id=$2::uuid order by played_on,game_id,role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
+   for(const s of dirty){try{const rows=await query('select game_id,role,team_id,competition_id,season_id,group_id,phase_id,played_on::text,started_at::text,fact from player_intelligence_facts where organization_id=$1::uuid and player_id=$2::uuid order by played_on,started_at,game_id,role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
+    await this.saveModules(org,s.player_id,s.generation,performanceContexts(rows));
     const updated=await query('update player_intelligence_state set projection=$4::jsonb,cached_generation=$3,aggregated_at=now() where organization_id=$1::uuid and player_id=$2::uuid and generation=$3 returning player_id',[org,s.player_id,s.generation,JSON.stringify(projection)]);saved+=updated.length;
    }catch(error){failures.push({playerId:s.player_id,reason:error instanceof RangeError?'history-bound':'aggregation-unavailable'});await query("update player_intelligence_state set retry_after=now()+interval '1 minute',attempts=attempts+1 where organization_id=$1::uuid and player_id=$2::uuid and generation=$3",[org,s.player_id,s.generation]);}}
    return {processed:dirty.length,saved,failures};

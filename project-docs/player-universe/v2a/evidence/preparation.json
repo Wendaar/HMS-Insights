@@ -1,0 +1,41 @@
+{
+  "environment": "Local Node CPU only; no database/network",
+  "results": [
+    {
+      "canonicalGames": 1,
+      "contexts": 20,
+      "preparationMs": 8.5824,
+      "storedBytes": 183877,
+      "maxContextBytes": 9443,
+      "maxMonthlyBins": 1,
+      "maxRollingBins": 1
+    },
+    {
+      "canonicalGames": 100,
+      "contexts": 20,
+      "preparationMs": 15.139599999999994,
+      "storedBytes": 637857,
+      "maxContextBytes": 32142,
+      "maxMonthlyBins": 4,
+      "maxRollingBins": 60
+    },
+    {
+      "canonicalGames": 1000,
+      "contexts": 20,
+      "preparationMs": 70.84410000000001,
+      "storedBytes": 777197,
+      "maxContextBytes": 39109,
+      "maxMonthlyBins": 33,
+      "maxRollingBins": 60
+    },
+    {
+      "canonicalGames": 20000,
+      "contexts": 84,
+      "preparationMs": 1208.268,
+      "storedBytes": 3810041,
+      "maxContextBytes": 46664,
+      "maxMonthlyBins": 60,
+      "maxRollingBins": 60
+    }
+  ]
+}

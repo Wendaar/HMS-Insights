@@ -6,7 +6,7 @@ import {createPlayersHandler} from '../src/web/players-handler.js';
 import {createPlayerIntelligence} from '../src/app/player-intelligence.js';
 import {aggregatePlayerFacts,profileProjection} from '../src/domain/player-intelligence.js';
 import {id,playerTestEnv,playerDatabase,insertPlayerGame} from '../scripts/player-test-support.mjs';
-test('profile instances persist selection/preset/order with strict V1-only module validation',()=>{
+test('profile instances persist selection/preset/order with strict profile module validation',()=>{
  const w=normalizeWidget({...newWidget('player-profile'),playerSelection:{mode:'fixed',playerId:id(50)},modules:['games','overview'],display:{mode:'compact'}});
  assert.deepEqual(normalizeWidget(JSON.parse(JSON.stringify(w))),w);assert.equal(w.range,'career');
  assert.throws(()=>normalizeWidget({...w,modules:['rating']}),TypeError);assert.throws(()=>normalizeWidget({...w,playerSelection:{mode:'fixed'}}),TypeError);
