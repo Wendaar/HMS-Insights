@@ -2,6 +2,8 @@
 
 Status: proposed backlog, **no implementation or release in V0**. [Product](PLAYER-UNIVERSE.md) · [Data audit](PLAYER-UNIVERSE-DATA-AUDIT.md) · [Architecture](PLAYER-UNIVERSE-ARCHITECTURE.md).
 
+Current phase assignments and implementation/acceptance status are maintained in the [master roadmap](../project-docs/player-universe/MASTER-ROADMAP.md). The table below is the original V0 planning record; it is preserved for traceability.
+
 ## Incremental delivery
 
 | Phase / independent increment | Dependencies | Exit evidence |
