@@ -1,6 +1,6 @@
 # V2b Hockey Analytics — isolated Preview acceptance
 
-Owner approved the original four-artifact package and H01–H06 implementation on 2026-12-02. Implementation acceptance is **pending**. This branch is stacked on [PR #92](https://github.com/Wendaar/HMS-Insights/pull/92), then #91/#90/#89/#88/#87; none is merged by this delivery. V2c is not authorized.
+Owner approved the original four-artifact package and H01–H06 implementation on 2026-12-02. Implementation acceptance is **pending**. Reviewable implementation: [PR #93](https://github.com/Wendaar/HMS-Insights/pull/93), runtime/evidence commit `908f6da9f15f0b74289ca7d5e0293064c19e5b2d`. This branch is stacked on [PR #92](https://github.com/Wendaar/HMS-Insights/pull/92), then #91/#90/#89/#88/#87; none is merged by this delivery. V2c is not authorized.
 
 ## References and visual comparison
 

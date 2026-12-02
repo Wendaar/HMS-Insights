@@ -89,7 +89,7 @@ Evidence record: [pilot request](real-pilot/REQUEST.md), [sanitized pilot accept
 
 ## V2b — Hockey Analytics (approved package, implementation in isolated Preview)
 
-Evidence record: [approved functional specification](v2b/CODEX-SPEC.md), [interactive reference](v2b/VISUAL-PROTOTYPE.html), [desktop](v2b/DESKTOP.png), [mobile](v2b/MOBILE.png), [original hashes](v2b/reference-hashes.json), [implementation acceptance](v2b/ACCEPTANCE.md). Owner approved the package and isolated Preview implementation on 2026-12-02; implementation acceptance remains pending. Stacked on PR #92 → #91 → #90 → #89 → #88 → #87. H01 geographic mode remains blocked by missing verified venue coordinates/cities; no real schematic geography. No production readiness claim.
+Evidence record: [approved functional specification](v2b/CODEX-SPEC.md), [interactive reference](v2b/VISUAL-PROTOTYPE.html), [desktop](v2b/DESKTOP.png), [mobile](v2b/MOBILE.png), [original hashes](v2b/reference-hashes.json), [implementation acceptance](v2b/ACCEPTANCE.md). Related implementation: [PR #93](https://github.com/Wendaar/HMS-Insights/pull/93). Owner approved the package and isolated Preview implementation on 2026-12-02; implementation acceptance remains pending. Stacked on PR #92 → #91 → #90 → #89 → #88 → #87. H01 geographic mode remains blocked by missing verified venue coordinates/cities; no real schematic geography. No production readiness claim.
 
 | ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
 | --- | --- | --- | --- |
