@@ -29,7 +29,7 @@ GitHub metadata checked 2026-12-02: #87–#91 and #82 are open, unmerged and mer
 | [#89](https://github.com/Wendaar/HMS-Insights/pull/89) | `codex/player-universe-v2a` → #88 | Six performance modules; visual direction accepted; synthetic/hosted validation. |
 | [#90](https://github.com/Wendaar/HMS-Insights/pull/90) | `codex/player-universe-real-pilot` → #89 | Limited protected PHM pilot; owner acceptance pending. |
 | [#91](https://github.com/Wendaar/HMS-Insights/pull/91) | `codex/player-profile-visual-feedback` → #90 | Requested visual corrections and shared UI conventions; tested, owner acceptance pending. |
-| Current documentation change | `codex/player-universe-master-roadmap` → #91 | This ledger/workflow only; no runtime, migration or deployment. |
+| [#92](https://github.com/Wendaar/HMS-Insights/pull/92) | `codex/player-universe-master-roadmap` → #91 | This ledger/workflow only; no runtime, migration or deployment. |
 | [#82](https://github.com/Wendaar/HMS-Insights/pull/82) | `feat/official-closing-v1` → main | Separate Official Closing work; future awards contract dependency, not an integrated profile awards ledger. |
 
 Latest implementation commit: `261a2555b18c25474fc144a10b45c9178f7d7738` (#91). [Protected pilot directory](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/_acceptance/real-pilot.html), [DEMO hub](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/), [management](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/player-profiles?org=phm), [Site Builder](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/public-portal?org=phm). Existing Vercel Authentication and privately delivered organization Preview codes apply. Never put codes in Git or URLs.
