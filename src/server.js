@@ -97,10 +97,10 @@ export const server = createServer(async (request, response) => {
     if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>16000){response.writeHead(413);response.end();return;}}request.body=body;}
     await playersHandler(request,{setHeader:(k,v)=>response.setHeader(k,v),status(c){response.statusCode=c;return this;},json(body){response.setHeader('content-type','application/json; charset=utf-8');response.end(JSON.stringify(body));}});return;
   }
-  const playerAsset=/^\/players\/(index.html|app.js|profile.js|profile.css|manager.js|performance.js|performance.css|hockey.js|hockey.css|directory.js|directory.css)$/.exec(url.pathname),playerPage=/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}\/?$/i.test(url.pathname)||url.pathname==='/control/apps/player-profiles';
+  const playerAsset=/^\/players\/(index.html|app.js|profile.js|profile.css|manager.js|performance.js|performance.css|hockey.js|hockey.css|directory.js|directory.css|achievement-catalog.js|achievements.js|achievements.css|hall.svg)$/.exec(url.pathname),playerPage=/^\/players\/[a-z0-9-]+\/[a-f0-9-]{36}\/?$/i.test(url.pathname)||url.pathname==='/control/apps/player-profiles';
   if(playerAsset||playerPage){
     if(!['GET','HEAD'].includes(request.method)){response.writeHead(405,{allow:'GET, HEAD'});response.end();return;}
-    const file=playerAsset?.[1]??'index.html';response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript');
+    const file=playerAsset?.[1]??'index.html';response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'text/javascript');
     response.setHeader('cache-control','no-store');response.setHeader('x-content-type-options','nosniff');response.setHeader('referrer-policy','no-referrer');
     response.setHeader('content-security-policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors "+(url.pathname.startsWith('/control')?"'none'":'*'));
     response.end(request.method==='HEAD'?undefined:await readFile(join(publicDirectory,'players',file)));return;
@@ -113,7 +113,7 @@ export const server = createServer(async (request, response) => {
   if(/^\/photo-picker\/(picker.js|model.js|broadcast.js|style.css)$/.test(url.pathname)){response.setHeader('content-type',url.pathname.endsWith('.css')?'text/css':'text/javascript');response.end(await readFile(join(publicDirectory,url.pathname.slice(1))));return;}
   if(['/photo-archive','/photo-archive/','/control/apps/photo-archive'].includes(url.pathname) || /^\/photo-archive\/(index.html|app.js|review-model.js|catalog-model.js|style.css)$/.test(url.pathname)){
     const file=/\.(html|js|css)$/.test(url.pathname)?url.pathname.split('/').pop():'index.html';
-    response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':'text/javascript');response.setHeader('x-robots-tag','noindex, nofollow');response.setHeader('referrer-policy','no-referrer');
+    response.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'text/javascript');response.setHeader('x-robots-tag','noindex, nofollow');response.setHeader('referrer-policy','no-referrer');
     response.end(await readFile(join(publicDirectory,'photo-archive',file)));return;
   }
   if(url.pathname==='/api/virtual-camera'||url.pathname==='/api/game-summary'&&url.searchParams.get('view')==='virtual-camera'){

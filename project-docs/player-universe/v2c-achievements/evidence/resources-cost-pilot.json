@@ -1,0 +1,160 @@
+{
+  "checkedAt": "2026-12-02T22:09:44.945Z",
+  "hosted": {
+    "storage": [
+      {
+        "relname": "player_achievement_jobs",
+        "bytes": "32768"
+      },
+      {
+        "relname": "player_achievement_occurrences",
+        "bytes": "516096"
+      },
+      {
+        "relname": "player_achievement_projections",
+        "bytes": "1441792"
+      }
+    ],
+    "connections": {
+      "max_connections": "901",
+      "active": 1,
+      "idle": 2,
+      "visible_app_connections": 3
+    },
+    "plans": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Index Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "player_achievement_projections_pkey",
+              "Relation Name": "player_achievement_projections",
+              "Alias": "a",
+              "Startup Cost": 0.27,
+              "Total Cost": 8.29,
+              "Plan Rows": 1,
+              "Plan Width": 928,
+              "Actual Startup Time": 0.011,
+              "Actual Total Time": 0.011,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Index Cond": "((organization_id = 'bbbb0384-2222-4222-8222-222222222222'::uuid) AND (player_id = 'cccc0001-3333-4333-8333-333333333333'::uuid) AND (scope_key = '{\"range\":\"career\",\"role\":\"skater\"}'::text))",
+              "Rows Removed by Index Recheck": 0,
+              "Index Searches": 1,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 31,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.129,
+            "Triggers": [],
+            "Execution Time": 0.029
+          }
+        ]
+      }
+    ],
+    "resourcePlan": {
+      "name": "hms-insights-preview-db",
+      "id": "store_aDY57twQaDqb7h2v",
+      "plan": "launch_v3",
+      "projects": []
+    },
+    "neonCUUtilization": "Not available through app read-only database role; no billing/admin key copied",
+    "vercelBilledCpuAndMemory": "Not available as per-feature billing counters; server-timing/client latency are measured separately"
+  },
+  "separateNodeProcessPersistence": {
+    "passed": true,
+    "scopeRows": 6000,
+    "readsOnly": true,
+    "localStorage": [
+      {
+        "relname": "player_achievement_jobs",
+        "bytes": 172032
+      },
+      {
+        "relname": "player_achievement_occurrences",
+        "bytes": 2760704
+      },
+      {
+        "relname": "player_achievement_projections",
+        "bytes": 19677184
+      }
+    ]
+  },
+  "protectedPilot": {
+    "players": 463,
+    "canonicalRows": 1541,
+    "computedScopeDryRuns": 5900,
+    "hmsCalls": 0,
+    "publicationChanges": 0,
+    "privateRowsExported": 0,
+    "officialAwardAssignments": "unavailable; not inferred",
+    "coverage": "existing limited canonical pilot only; not full careers"
+  },
+  "estimatedCost": {
+    "label": "Illustrative incremental scenario, not measured invoice or guaranteed capacity",
+    "model": "1500 prepared Hall/category reads; profile identity/assets/preparation separate",
+    "assumptions": {
+      "vercelRegion": "fra1",
+      "activeCpuSecondsPerRead": [
+        0.005,
+        0.025
+      ],
+      "memoryGB": 2,
+      "unsharedElapsedSecondsPerRead": [
+        0.3,
+        1
+      ],
+      "neonCU": [
+        0.25,
+        2
+      ],
+      "neonActiveAndIdleMinutes": 6
+    },
+    "ratesAsOf": "2026-12-02",
+    "rates": {
+      "vercelCpuPerHour": 0.184,
+      "vercelMemoryGBHour": 0.0152,
+      "vercelInvocationsPerMillion": 0.6,
+      "neonLaunchCUHour": 0.106,
+      "neonStorageGBMonth": 0.35
+    },
+    "estimatedUSD": {
+      "vercelServing": [
+        0.0051,
+        0.0155
+      ],
+      "neonCompute": [
+        0.00265,
+        0.0212
+      ]
+    },
+    "exclusions": "credits, existing base plan/idle compute, historical backfill, assets/egress, retries, extra profile/detail reads, taxes; managed integration terms may differ",
+    "sources": [
+      "https://vercel.com/docs/functions/usage-and-pricing",
+      "https://neon.com/pricing"
+    ]
+  }
+}

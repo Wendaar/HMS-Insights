@@ -1,0 +1,187 @@
+{
+  "environment": "disposable local PGlite PostgreSQL + actual API dispatcher via in-process request driver, not Neon/Vercel or TCP capacity",
+  "transportNote": "Windows localhost TCP burst refused connections; local workload therefore exercises actual API and SQL directly, not a network proxy. Hosted HTTP is measured separately.",
+  "preparation": {
+    "players": 500,
+    "gameCount": 1,
+    "batches": 101,
+    "ms": 8862.0176,
+    "queries": 1402,
+    "writes": 802,
+    "logicalTransactions": 1402,
+    "cpuMicros": {
+      "user": 9078000,
+      "system": 156000
+    },
+    "scopeRows": 6000,
+    "evidenceRows": 2000,
+    "noop": {
+      "queries": 2,
+      "writeStatements": 2,
+      "affectedBusinessRows": 0
+    }
+  },
+  "persistenceAfterRestart": true,
+  "plans": [
+    {
+      "QUERY PLAN": [
+        {
+          "Plan": {
+            "Node Type": "Index Scan",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "player_achievement_projections_pkey",
+            "Relation Name": "player_achievement_projections",
+            "Alias": "player_achievement_projections",
+            "Startup Cost": 0.41,
+            "Total Cost": 8.43,
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Actual Startup Time": 0.024,
+            "Actual Total Time": 0.04,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Index Cond": "((organization_id = '00000001-1111-4111-8111-111111111111'::uuid) AND (player_id = '00000050-1111-4111-8111-111111111111'::uuid) AND (scope_key = '{\"range\":\"career\",\"role\":\"skater\"}'::text))",
+            "Rows Removed by Index Recheck": 0,
+            "Index Searches": 1,
+            "Shared Hit Blocks": 4,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.171,
+          "Triggers": [],
+          "Execution Time": 0.096
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "name": "500 distinct, Hall plus 2 interactions, 1500 requests paced over 60 seconds",
+      "requests": 1500,
+      "statuses": {
+        "200": 1500
+      },
+      "p50": 1.8093000000008033,
+      "p95": 2.750500000001921,
+      "p99": 3.201500000002852,
+      "maxBytes": 7723,
+      "elapsedMs": 59975.4543,
+      "sqlStatements": 4000,
+      "logicalTransactions": 4000,
+      "businessWriteStatements": 0,
+      "rowsReturned": 4000,
+      "cpuMicros": {
+        "user": 2063000,
+        "system": 110000
+      },
+      "rssBefore": 483639296,
+      "rssAfter": 473903104,
+      "maxPendingPgQueries": 1,
+      "hmsCalls": 0,
+      "githubRuntimeCalls": 0
+    },
+    {
+      "name": "500 simultaneous distinct arrivals, single-process guard stress",
+      "requests": 500,
+      "statuses": {
+        "200": 12,
+        "429": 488
+      },
+      "p50": 1.0357000000076368,
+      "p95": 1.306800000005751,
+      "p99": 8.950400000001537,
+      "maxBytes": 7723,
+      "elapsedMs": 11.56689999999071,
+      "sqlStatements": 24,
+      "logicalTransactions": 24,
+      "businessWriteStatements": 0,
+      "rowsReturned": 24,
+      "cpuMicros": {
+        "user": 15000,
+        "system": 0
+      },
+      "rssBefore": 473903104,
+      "rssAfter": 473903104,
+      "maxPendingPgQueries": 12,
+      "hmsCalls": 0,
+      "githubRuntimeCalls": 0
+    },
+    {
+      "name": "500 simultaneous hot-player arrivals, single-process guard stress",
+      "requests": 500,
+      "statuses": {
+        "200": 12,
+        "429": 488
+      },
+      "p50": 0.5033000000112224,
+      "p95": 0.8445999999967171,
+      "p99": 6.743900000001304,
+      "maxBytes": 7723,
+      "elapsedMs": 9.252699999997276,
+      "sqlStatements": 24,
+      "logicalTransactions": 24,
+      "businessWriteStatements": 0,
+      "rowsReturned": 24,
+      "cpuMicros": {
+        "user": 16000,
+        "system": 0
+      },
+      "rssBefore": 473903104,
+      "rssAfter": 473903104,
+      "maxPendingPgQueries": 12,
+      "hmsCalls": 0,
+      "githubRuntimeCalls": 0
+    }
+  ],
+  "unpreparedReads": {
+    "status": 200,
+    "businessWrites": 0,
+    "workScheduled": false,
+    "backlogRemains": 1
+  },
+  "resourceUsage": {
+    "userCPUTime": 14796000,
+    "systemCPUTime": 1656000,
+    "maxRSS": 1056720,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 0,
+    "majorPageFault": 777518,
+    "swappedOut": 0,
+    "fsRead": 3239,
+    "fsWrite": 4323,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 0,
+    "involuntaryContextSwitches": 0
+  },
+  "cost": {
+    "newServices": 0,
+    "localExternalBillableRequests": 0,
+    "estimate": "Hosted serving estimate for 1500 Hall/category reads: 1500 Vercel invocations, 3000 logical SELECTs / schema-isolated transactions (plus detail evidence SELECTs on demand). No monetary price asserted without verified current account pricing."
+  }
+}

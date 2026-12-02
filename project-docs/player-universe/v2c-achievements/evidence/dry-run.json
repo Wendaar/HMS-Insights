@@ -1,0 +1,14 @@
+{
+  "inventory": {
+    "players": 18,
+    "facts": 400,
+    "pending": 18
+  },
+  "historyRequests": 0,
+  "scopeLimitPerPlayer": 256,
+  "batchPlayers": 5,
+  "estimatedPreparationLogicalQueries": 39,
+  "estimatedPreparationTransactions": 39,
+  "migration": "013_player_achievements.sql",
+  "sourceQueriesPerBatch": 1
+}

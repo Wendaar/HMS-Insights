@@ -1,0 +1,66 @@
+{
+  "public/players/achievement-catalog.js": {
+    "reviewSha256": "629542566378b76bd90abecf13bbcce68beb535048df8269081fb8dc6988542b",
+    "deployedSha256": "629542566378b76bd90abecf13bbcce68beb535048df8269081fb8dc6988542b"
+  },
+  "public/players/achievements.js": {
+    "reviewSha256": "a5f838b953f7263e34979e2549cfddbb9af64dc734ad48302fa27f6a6d60733f",
+    "deployedSha256": "a5f838b953f7263e34979e2549cfddbb9af64dc734ad48302fa27f6a6d60733f"
+  },
+  "public/players/achievements.css": {
+    "reviewSha256": "031527ba280d4aa8c6068c428ace40e12e2f7f21b422a8bd9263bad7773a9442",
+    "deployedSha256": "031527ba280d4aa8c6068c428ace40e12e2f7f21b422a8bd9263bad7773a9442"
+  },
+  "public/players/hall.svg": {
+    "reviewSha256": "056c404d641428e9e6005b905aa7f646394b074c4dabee47c8bd584e5a134e10",
+    "deployedSha256": "056c404d641428e9e6005b905aa7f646394b074c4dabee47c8bd584e5a134e10"
+  },
+  "public/players/profile.js": {
+    "reviewSha256": "b6c14870ee1ee215daafa2b69ae1e8cede8a37e302d6236c5ee6c5802ea8a484",
+    "deployedSha256": "b6c14870ee1ee215daafa2b69ae1e8cede8a37e302d6236c5ee6c5802ea8a484"
+  },
+  "public/players/directory.js": {
+    "reviewSha256": "4870c58e2a8e82eadf54841d54a96e3d9ef5a9ed8cb401da950ebebe15c474ef",
+    "deployedSha256": "4870c58e2a8e82eadf54841d54a96e3d9ef5a9ed8cb401da950ebebe15c474ef"
+  },
+  "public/widgets/definitions.js": {
+    "reviewSha256": "0dfd79aa3d3fa1bd1f457c3cfcc0adbf7f7ebb2b03561d04fe812724e286f47c",
+    "deployedSha256": "0dfd79aa3d3fa1bd1f457c3cfcc0adbf7f7ebb2b03561d04fe812724e286f47c"
+  },
+  "public/widgets/player-editor.js": {
+    "reviewSha256": "ca1b0945515585b5b633bfe02db011bea7221ebab92f19ce09796a50020ac248",
+    "deployedSha256": "ca1b0945515585b5b633bfe02db011bea7221ebab92f19ce09796a50020ac248"
+  },
+  "public/league/app.js": {
+    "reviewSha256": "f25cfc000a0cdd0cee5050f47323d45cfabc1f4f3d0bce0be1872fedc72c9b2f",
+    "deployedSha256": "f25cfc000a0cdd0cee5050f47323d45cfabc1f4f3d0bce0be1872fedc72c9b2f"
+  },
+  "src/domain/player-achievements.js": {
+    "reviewSha256": "65e9dfd6762987839101b914422b2e342f265af25fef0b403c372c75584aad24",
+    "deployedSha256": "65e9dfd6762987839101b914422b2e342f265af25fef0b403c372c75584aad24"
+  },
+  "src/domain/player-award-source.js": {
+    "reviewSha256": "ba2f6b9a6dc6f815d7931ce42cedfc0de5f1cccd8b6bc7e371a82a786b7c9044",
+    "deployedSha256": "ba2f6b9a6dc6f815d7931ce42cedfc0de5f1cccd8b6bc7e371a82a786b7c9044"
+  },
+  "src/infrastructure/player-achievements-repository.js": {
+    "reviewSha256": "5c55390e1fa1e533f5bfe4b4a8cc76cf3e17c17f4158cea8a04e4e940c60718e",
+    "deployedSha256": "5c55390e1fa1e533f5bfe4b4a8cc76cf3e17c17f4158cea8a04e4e940c60718e"
+  },
+  "src/app/player-achievements.js": {
+    "reviewSha256": "14e7c9e95ea6cb053e65e10c0d3a63c282f84566bddee0e1ad6be461fac089e3",
+    "deployedSha256": "14e7c9e95ea6cb053e65e10c0d3a63c282f84566bddee0e1ad6be461fac089e3"
+  },
+  "src/app/player-intelligence.js": {
+    "reviewSha256": "f896c7ffedcda60c666f9c85ee2c8bab9bde0ee050a284450eab7cd0a51780dc",
+    "deployedSha256": "f896c7ffedcda60c666f9c85ee2c8bab9bde0ee050a284450eab7cd0a51780dc"
+  },
+  "src/web/players-handler.js": {
+    "reviewSha256": "0f7b8927197ffccad22d74b56ba7f44cc1334e39a7886bc7f926812e8fde0f0a",
+    "deployedSha256": "0f7b8927197ffccad22d74b56ba7f44cc1334e39a7886bc7f926812e8fde0f0a"
+  },
+  "src/server.js": {
+    "reviewSha256": "ffe1d21e82715d1d1c7c3146c760dfeddb38c649cf3d794236bf3d6d98adada2",
+    "deployedSha256": "ffe1d21e82715d1d1c7c3146c760dfeddb38c649cf3d794236bf3d6d98adada2"
+  }
+}
