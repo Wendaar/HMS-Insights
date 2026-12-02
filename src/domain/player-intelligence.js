@@ -1,6 +1,6 @@
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const playerModelVersion='player-intelligence-v1';
+export const playerModelVersion='player-intelligence-v1.1';
 export const dimensions=['competitionId','seasonId','groupId','phaseId','teamId'];
 const text=v=>typeof v==='string'?v.slice(0,200):'';
 export const validCount=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
@@ -26,6 +26,8 @@ export function aggregatePlayerFacts(rows){
   b.games++;if((row.role==='skater'?['goals','assists']:['saves','ga']).every(k=>validCount(f[k])!==null))b.usable=(b.usable??0)+1;const date=String(row.played_on instanceof Date?row.played_on.toISOString():row.played_on).slice(0,10);
   b.firstDate=!b.firstDate||date<b.firstDate?date:b.firstDate;b.lastDate=!b.lastDate||date>b.lastDate?date:b.lastDate;
   for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga']){const value=validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
+  const evidence=f.evidence;
+  if(['verified-source','synthetic-acceptance'].includes(evidence?.source)&&evidence.starsVerified===true&&typeof evidence.stars==='number'&&validCount(evidence.stars)!==null){b.counts.stars=(b.counts.stars??0)+evidence.stars;b.known.stars=(b.known.stars??0)+1;}
   // Latest observed identity, never an assertion of current registration.
   if(!identity||date>=identity.observedOn)identity={name:text(f.name)||identity?.name||'',portraitUrl:sportingImage(f.portraitUrl)??identity?.portraitUrl??null,number:validCount(f.number),position:['F','D'].includes(f.position)?f.position:row.role==='goalie'?'G':null,observedOn:date,team:text(f.team),teamId:row.team_id,teamLogoUrl:sportingImage(f.teamLogoUrl),color:b.color,teamBasis:'last-recorded'};
   if(!b.identity||date>=b.identity.observedOn)b.identity={name:text(f.name)||identity?.name||'',portraitUrl:sportingImage(f.portraitUrl)??b.identity?.portraitUrl??identity?.portraitUrl??null,number:validCount(f.number),position:['F','D'].includes(f.position)?f.position:row.role==='goalie'?'G':null,observedOn:date,team:text(f.team),teamId:row.team_id,teamLogoUrl:sportingImage(f.teamLogoUrl),color:b.color,teamBasis:'last-recorded'};
@@ -37,6 +39,7 @@ const metric=(value,known,total,basis='recorded-events')=>({value:known?value:nu
 export function playerOverview(buckets,role){
  const total=buckets.reduce((s,b)=>s+b.games,0),result={appearances:metric(total,total,total,'recorded-lineups')};
  for(const k of role==='skater'?['goals','assists','pim']:['saves','ga'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total);
+ for(const k of role==='skater'?['stars']:['pim','stars'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,k==='stars'?'verified-game-stars':'recorded-events');
  if(role==='skater')result.points=result.goals.value!==null&&result.assists.value!==null?{...result.goals,value:result.goals.value+result.assists.value,state:result.goals.state==='known'&&result.assists.state==='known'?'known':'partial'}:metric(null,0,total);
  else for(const k of ['verifiedAppearances','shotsFaced','savePercentage','gaa','timeOnIce'])result[k]=metric(null,0,total,k==='savePercentage'?'actual-attributed-shots':'unverified');
  return result;

@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-02T11:01:40.752Z",
+  "base": "https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app",
+  "checks": [
+    "real profile ready on v1.1 cube",
+    "season PIM and Stars reconcile with verified canonical source",
+    "private real profile stays unpublished",
+    "synthetic golden G/A/P unchanged",
+    "bounded shared reads without HMS",
+    "all six milestones expanded in requested order",
+    "milestone tiers show actual attained GP75",
+    "record icons differentiate goals, points and streak",
+    "WIN consistent Team Comparison color in tiles and log",
+    "DRAW consistent Team Comparison color in tiles and log",
+    "LOSS consistent Team Comparison color in tiles and log",
+    "large points plus G+A with no visible W/D/L",
+    "synthetic reports have no fake links",
+    "regional compact dates",
+    "one partial coverage notice instead of every card kicker",
+    "PIM and Stars columns aligned right",
+    "shared display font loaded",
+    "card heading actually uses the shared face",
+    "768 no horizontal overflow",
+    "390 no horizontal overflow",
+    "360 no horizontal overflow",
+    "last20 interaction preserved",
+    "development controls preserved",
+    "real report tile is the entire clickable surface",
+    "tile opens actual game report",
+    "English UI keeps PHM Czech region",
+    "goalie unknown fields and badges render",
+    "accepted portal drafts/publications unchanged",
+    "production state unchanged",
+    "no browser exceptions"
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "ms": 492.9308999999994,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 267.1259000000009,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 273.8151000000016,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 268.189699999999,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 394.71630000000005,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 414.53440000000046,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 269.28449999999975,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 272.97899999999936,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 383.8069999999989,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    },
+    {
+      "ms": 293.16779999999926,
+      "queries": 2,
+      "bytes": 15802,
+      "upstream": 0
+    }
+  ],
+  "passed": true,
+  "tests": {
+    "passed": 696,
+    "failed": 0
+  },
+  "protectionRetained": true,
+  "usedTaskBypassesRevoked": 3,
+  "preparation": {
+    "model": "player-intelligence-v1.1",
+    "ms": 208235,
+    "prepared": 477,
+    "canonicalUnchanged": true,
+    "policiesUnchanged": true,
+    "configurationsUnchanged": true,
+    "sourceHmsCalls": 0
+  },
+  "fingerprints": {
+    "public/hms-sport-ui.js": {
+      "sha256": "98321119ac0d5cd05a8adfdd9166d1e7eb442245f294ca9d249fc34500a140f7"
+    },
+    "public/hms-sport-ui.css": {
+      "sha256": "b22a6e93a6c900ac89ae156c4b2fd48b70c3ad82c700f8c236d7fef9c1b414db"
+    },
+    "public/players/profile.js": {
+      "sha256": "d486a9db31ed47192291bdd09e913c59c92233ac653461cff6e91822fc7488bb"
+    },
+    "public/players/profile.css": {
+      "sha256": "8ebb9c57db658b5876eb80033c830fadf42408c1565142bb4be6f0830bace8f8"
+    },
+    "public/players/performance.js": {
+      "sha256": "6cfdaa989fe36b557b733c39243593cddcee87706bad9be96313e1bb4f220ca7"
+    },
+    "public/players/performance.css": {
+      "sha256": "4c241cad2cf996a3d7912e5581fb323ee5527e856681e193161ca52f3b4019a4"
+    },
+    "src/domain/player-intelligence.js": {
+      "sha256": "d2ef10a71cdb86fca8ec80ad756310491978008f3654f2a56ffebd5f249f7eaf"
+    },
+    "src/server.js": {
+      "sha256": "e7ed81b29c488f84d7e6c4978a4e4a890e10b8f1ce27dadcdd023d53871be313"
+    }
+  },
+  "privateScreenshots": "Actual player screenshots are task-local only; public PNGs are synthetic DEMO."
+}
