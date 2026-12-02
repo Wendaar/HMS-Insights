@@ -1,5 +1,7 @@
 # V2c.1 polish and production readiness — review delivery
 
+[PR #96](https://github.com/Wendaar/HMS-Insights/pull/96), based on #95. Implementation commit `16572f6061fc55161c853ca9e2a1f3384eb21e16`.
+
 2026-12-03. Owner rejected the previous final-artwork quality and requested this focused revision. Functional architecture is retained; revised visual acceptance is pending. No next-phase work. This PR depends on #95, which depends on #94/#93 and the earlier stack. [Dependency snapshot](evidence/dependencies.json).
 
 ## Review links and access
