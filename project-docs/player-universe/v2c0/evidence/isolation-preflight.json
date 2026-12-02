@@ -1,0 +1,204 @@
+{
+  "at": "2026-12-02T15:41:53.956Z",
+  "project": {
+    "id": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "name": "hms-insights-preview",
+    "protection": {
+      "deploymentType": "all_except_custom_domains"
+    },
+    "gitLinked": false,
+    "scheduledCrons": 0
+  },
+  "database": {
+    "db": "hms_preview",
+    "username": "hms_preview_app",
+    "schema": "public",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolbypassrls": false,
+    "admin_member": false,
+    "default_connect": false,
+    "schema_create": true
+  },
+  "guard": {
+    "enforced": true,
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "host": "ep-ancient-tree-bbl53ck0.c-15.us-east-1.aws.neon.tech",
+    "database": "hms_preview",
+    "user": "hms_preview_app"
+  },
+  "previewEnvironmentKeys": [
+    "DATABASE_URL",
+    "HMS_BNHLH_OPERATIONS_SECRET",
+    "HMS_BNHLH_PORTAL_ADMIN_SECRET",
+    "HMS_BNHLH_TOOLS_ADMIN_SECRET",
+    "HMS_EUCHL_OPERATIONS_SECRET",
+    "HMS_EUCHL_ORGANIZATION_ID",
+    "HMS_EUCHL_PORTAL_ADMIN_SECRET",
+    "HMS_EUCHL_TOOLS_ADMIN_SECRET",
+    "HMS_PHM_OPERATIONS_SECRET",
+    "HMS_PHM_ORGANIZATION_ID",
+    "HMS_PHM_PORTAL_ADMIN_SECRET",
+    "HMS_PHM_TOOLS_ADMIN_SECRET",
+    "HMS_PLAYER_ACCEPTANCE",
+    "HMS_PLAYER_ACCEPTANCE_SCHEMA",
+    "HMS_PREVIEW_DATABASE_HOST",
+    "HMS_PREVIEW_DATABASE_NAME",
+    "HMS_PREVIEW_DATABASE_USER",
+    "HMS_PREVIEW_PROJECT_ID",
+    "HMS_STUDIO_ORGANIZATIONS",
+    "HMS_V2A_ORGANIZATION_ID",
+    "HMS_V2A_PORTAL_ADMIN_SECRET",
+    "HMS_YHG_OPERATIONS_SECRET",
+    "HMS_YHG_PORTAL_ADMIN_SECRET",
+    "HMS_YHG_TOOLS_ADMIN_SECRET"
+  ],
+  "tables": [
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "acceptance_migrations"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "acceptance_public_directories"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "detected_priklepy"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "games"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "goalie_game_stats"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "hms_reminder_attempts"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "hms_reminder_jobs"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "hms_reminder_settings"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "hms_tool_instances"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_game_stats"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_facts"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_game_owners"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_modules"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_organizations"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_publications"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_ranking_items"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_rankings"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "player_intelligence_state"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "pregame_rankings"
+    },
+    {
+      "schemaname": "pu_v1_acceptance",
+      "tablename": "team_game_stats"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "broadcast_channels_preview"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "broadcast_libraries_preview"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "detected_priklepy"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "games"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "goalie_game_stats"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hero_camera_sessions_preview"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hms_reminder_attempts"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hms_reminder_jobs"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hms_reminder_settings"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "hms_tool_instances"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "player_game_stats"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "pregame_rankings"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "team_game_stats"
+    }
+  ],
+  "productionBefore": {
+    "deployment": "dpl_4WWsX3hcZxcPvSVxiZwjeiNMuEMM",
+    "sha": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+    "projectUpdatedAt": 1795895543498,
+    "crons": "fd91e4a17e28fb8b5514e2a452de2b53bada4d0307f7c475c35854494e3727c5",
+    "environment": "6b21777d5943465f498a907a4968a4bab99661a7b52f3973df1503265b33fb8a",
+    "domains": "ba05e573754dfbd7b5c773a56820328778a31e01e1323698f9322b7858e3314b",
+    "portals": {
+      "phm": "ca6b65de249d1b004d7ee63749d4301b4613f5561115b95a9da4c6d50d5d347a",
+      "euchl": "3040a8fb6e1de7dd0080705247b0ad7f9e06c11c2df92dc753f5ac7353360aa9",
+      "yhg": "5b75a8783662eacabf18bf2c731006400d6f57e7f7f821ebe0e7a97896b1afe9"
+    }
+  }
+}

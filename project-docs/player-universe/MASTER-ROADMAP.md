@@ -4,7 +4,7 @@ Updated 2026-12-02. Current shared product ledger, read with [design/delivery pr
 
 ## Current decision and record semantics
 
-Current feedback corrections are **implemented, tested and hosted in isolated Preview in PR #91**. Owner acceptance of that feedback and the real-data pilot remains pending. **V2b H01–H06 implementation authorized on 2026-12-02 with the approved four-artifact package.** See [V2b acceptance and source gates](v2b/ACCEPTANCE.md). V2c remains unauthorized.
+The owner accepted **V2b including the latest PR #93 feedback corrections** on 2026-12-02 (commit `997c8278f316e96cf5585627d71e90a1002f7abc`, isolated Preview only). **V2c.0 Players Page & Navigation is authorized** by its inline layout/reference brief; acceptance of this new increment is pending. V2c.1/V2c.2/V2d implementation remains gated by dedicated functional and visual packages. Production release and unresolved real-source gates are separate.
 
 Each feature row is a maintained record: **phase heading + evidence record supply planned phase, related PR, functional specification, visual reference, synthetic validation, real validation, owner acceptance and production readiness**. The row supplies description/intended behavior, implementation status and upstream dependencies; explicit row limits override inherited evidence. This inheritance applies to every row, not just the phase summary. Existing reusable HMS code is not proof of a delivered Player Universe module.
 
@@ -30,9 +30,10 @@ GitHub metadata checked 2026-12-02: #87–#91 and #82 are open, unmerged and mer
 | [#90](https://github.com/Wendaar/HMS-Insights/pull/90) | `codex/player-universe-real-pilot` → #89 | Limited protected PHM pilot; owner acceptance pending. |
 | [#91](https://github.com/Wendaar/HMS-Insights/pull/91) | `codex/player-profile-visual-feedback` → #90 | Requested visual corrections and shared UI conventions; tested, owner acceptance pending. |
 | [#92](https://github.com/Wendaar/HMS-Insights/pull/92) | `codex/player-universe-master-roadmap` → #91 | This ledger/workflow only; no runtime, migration or deployment. |
+| [#93](https://github.com/Wendaar/HMS-Insights/pull/93) | `codex/player-universe-v2b` → #92 | V2b and feedback accepted in isolated Preview on 2026-12-02; real geography/source and production gates retained. |
 | [#82](https://github.com/Wendaar/HMS-Insights/pull/82) | `feat/official-closing-v1` → main | Separate Official Closing work; future awards contract dependency, not an integrated profile awards ledger. |
 
-Latest implementation commit: `261a2555b18c25474fc144a10b45c9178f7d7738` (#91). [Protected pilot directory](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/_acceptance/real-pilot.html), [DEMO hub](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/), [management](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/player-profiles?org=phm), [Site Builder](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/public-portal?org=phm). Existing Vercel Authentication and privately delivered organization Preview codes apply. Never put codes in Git or URLs.
+Historical #91 delivery commit: `261a2555b18c25474fc144a10b45c9178f7d7738`. Current navigation delivery and Preview links: [V2c.0](v2c0/ACCEPTANCE.md). [Protected pilot directory](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/_acceptance/real-pilot.html), [DEMO hub](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/), [management](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/player-profiles?org=phm), [Site Builder](https://hms-insights-preview-gfaoy1idj-wendaar.vercel.app/control/apps/public-portal?org=phm). Existing Vercel Authentication and privately delivered organization Preview codes apply. Never put codes in Git or URLs.
 
 ## V0 — Product Architecture
 
@@ -89,20 +90,29 @@ Evidence record: [pilot request](real-pilot/REQUEST.md), [sanitized pilot accept
 
 ## V2b — Hockey Analytics (approved package, implementation in isolated Preview)
 
-Evidence record: [approved functional specification](v2b/CODEX-SPEC.md), [interactive reference](v2b/VISUAL-PROTOTYPE.html), [desktop](v2b/DESKTOP.png), [mobile](v2b/MOBILE.png), [original hashes](v2b/reference-hashes.json), [implementation acceptance](v2b/ACCEPTANCE.md). Latest [focused visual polish and approved DEMO Location evidence](v2b/polish/ACCEPTANCE.md). Related implementation: [PR #93](https://github.com/Wendaar/HMS-Insights/pull/93). Owner approved the package and isolated Preview implementation on 2026-12-02; implementation acceptance remains pending. Stacked on PR #92 → #91 → #90 → #89 → #88 → #87. H01 geographic mode remains blocked by missing verified venue coordinates/cities; no real schematic geography. No production readiness claim.
+Evidence record: [approved functional specification](v2b/CODEX-SPEC.md), [interactive reference](v2b/VISUAL-PROTOTYPE.html), [desktop](v2b/DESKTOP.png), [mobile](v2b/MOBILE.png), [original hashes](v2b/reference-hashes.json), [implementation acceptance](v2b/ACCEPTANCE.md). Latest [focused visual polish and approved DEMO Location evidence](v2b/polish/ACCEPTANCE.md). Related implementation: [PR #93](https://github.com/Wendaar/HMS-Insights/pull/93). Owner accepted V2b including the latest #93 feedback on 2026-12-02; production and real-source gates remain separate. Stacked on PR #92 → #91 → #90 → #89 → #88 → #87. H01 geographic mode remains blocked by missing verified venue coordinates/cities; no real schematic geography. No production readiness claim.
 
 | ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
 | --- | --- | --- | --- |
 | H01 | My Hockey World: interactive geographic stadium map, arena markers labelled by games played and venue rankings. | Verified-coordinate DEMO preview and mapped/unmapped list; real geographic mode blocked. | Verified venue IDs/coordinates, identity dedup/coverage and permitted map assets; no invented geocoding/residence or new paid provider. |
-| H02 | Venue GP/G/A/PT and team results, favourites by productivity/results, clickable venue details and game history. | Implemented; acceptance pending. | Owned game–venue attribution, role metrics, defined samples/denominators; individual output separate from team results. |
+| H02 | Venue GP/G/A/PT and team results, favourites by productivity/results, clickable venue details and game history. | Accepted in V2b isolated Preview. | Owned game–venue attribution, role metrics, defined samples/denominators; individual output separate from team results. |
 | H03 | Arena Explorer foundation: stable venue history/count contract reusable by achievements. | Implemented canonical venue foundation; awards remain T04. | Verified visit/appearance basis and correction/deletion replay; marker alone grants no award. |
-| H04 | Scoring DNA: hockey rink, historical origins, zone intensity/counts/percentages and EV/PPG/SHG filters. | Implemented with shared Game Report geometry; acceptance pending. | Actual HMS categories/orientation/coverage; normalize verified measured coordinates to a consistent attacking direction, keeping categorical zones distinct. No fake coordinates or shooting percentage from goals. |
-| H05 | Goal Target Map: front-facing net, colored zone intensity, counts/shares, selectable zones and appropriate goalie view. | Implemented independent goal-net module; acceptance pending. | Actual HMS net zones; goalie attribution where permitted; conceded-goal distribution alone is not SV%. |
-| H06 | Special Teams: PPG, SHG, EV and unknown scoring situations; visual breakdown, further verified metrics only. | Implemented event-based breakdown; acceptance pending. | Verified official/event basis and nonoverlapping counts; no invented PP assists, player opportunities/on-ice rates. |
+| H04 | Scoring DNA: hockey rink, historical origins, zone intensity/counts/percentages and EV/PPG/SHG filters. | Implemented with shared Game Report geometry; accepted in V2b Preview. | Actual HMS categories/orientation/coverage; normalize verified measured coordinates to a consistent attacking direction, keeping categorical zones distinct. No fake coordinates or shooting percentage from goals. |
+| H05 | Goal Target Map: front-facing net, colored zone intensity, counts/shares, selectable zones and appropriate goalie view. | Implemented independent goal-net module; accepted in V2b Preview. | Actual HMS net zones; goalie attribution where permitted; conceded-goal distribution alone is not SV%. |
+| H06 | Special Teams: PPG, SHG, EV and unknown scoring situations; visual breakdown, further verified metrics only. | Implemented event-based breakdown; accepted in V2b Preview. | Verified official/event basis and nonoverlapping counts; no invented PP assists, player opportunities/on-ice rates. |
+
+## V2c.0 — Players Page & Navigation
+
+Evidence: [functional/navigation contract and acceptance](v2c0/ACCEPTANCE.md), owner-supplied inline desktop layout and existing accepted Profile/Picker/HMS sports UI references. Based on latest accepted #93 branch. Implemented navigation increment; owner acceptance pending. No new analytics/database/migration, and no Trophy Room or collectible implementation.
+
+| ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
+| --- | --- | --- | --- |
+| N01 | Persistent visitor player selection above a shared profile in desktop/mobile/iframe widgets; preserve scope and cancel stale work. | Implemented; isolated Preview acceptance pending. | Published identities, existing widget authority, bounded search/context metadata, no fixed/context regression. |
+| N02 | Native Players / Hráči Site Builder page with named filters, directory/media policy, shared profile, permalink/history and configurable navigation/scope/modules. | Implemented opt-in page; existing portals stay disabled. | Existing portal save/preview/publish and organization scope; public players only. No second database or duplicated analytics. |
 
 ## V2c.1 — Achievements and Trophy Room
 
-Evidence record: outline [new request](workflow/REQUEST.md), original Trophy Room inventory/audit; dedicated spec/visual package pending. Related PR: none. Synthetic/real validation: none for integrated Trophy Room. Owner: direction only. Production: not ready. Existing counters/rules are reusable dependencies, not an awards ledger.
+Evidence record: outline [new request](workflow/REQUEST.md), original Trophy Room inventory/audit; dedicated spec/visual package pending. Related PR: none. Synthetic/real validation: none for integrated Trophy Room. Owner: direction only. Production: not ready. Existing counters/rules are reusable dependencies, not an awards ledger. This phase must investigate HMS Awards and integrate its verified organization/player/game award contracts when the dedicated functional and visual package is approved. No Awards integration is part of V2c.0.
 
 | ID | Description / intended behavior | Implementation status | Upstream dependencies / limits |
 | --- | --- | --- | --- |
@@ -219,8 +229,8 @@ Every phase/change updates affected feature rows and evidence records in the sam
 Immediate handoff:
 
 1. Owner reviews #90 real pilot and #91 feedback; record acceptance/remaining corrections without starting another feature phase.
-2. Review V2b implementation against the supplied H01–H06 package; record explicit owner acceptance before V2c.1.
+2. V2b is accepted. Review V2c.0 navigation next; V2c.1 and later phases still require their dedicated approved packages.
 3. Codex inspects them, maps reusable HMS zone/venue/situation evidence and unresolved fields, then implements only the approved bounded increment. Missing source parts stay blocked/nullable, not mock-filled.
 4. No production release/migration/merge, live Broadcast action or paid infrastructure without separate authorization.
 
-Documentation validation for this change: 69 unique feature IDs, 19 original-module mappings and 54 local reference links checked; original source copies and V2a reference hashes unchanged. No application tests rerun for this documentation-only change; #91 evidence remains 696 tests / 30 hosted checks. No new runtime or deployment is claimed.
+V2c.0 retains all 69 original feature IDs and adds N01/N02 (71 total). Validation: 705 regression tests and 40 hosted checks; screenshots, isolation checks and limitations are recorded in [V2c.0 acceptance](v2c0/ACCEPTANCE.md). Original V2b reference artifacts remain unchanged. Production release and owner acceptance of V2c.0 are pending.

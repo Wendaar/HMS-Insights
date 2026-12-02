@@ -57,7 +57,8 @@ export function createPublicPortalHandler(options={}){
     return res.status(200).json({org:{code:org.code,slug:org.slug,name:org.name},path,config:publicConfig,seasons,season,branding,publishedAt:instance.publishedAt,preview});
    }
    let data={};
-   if(section==='extras')data={html:config.extras};
+   if(section==='players')data={native:'players'};
+   else if(section==='extras')data={html:config.extras};
    else if(['teams','venues','system'].includes(section)){
     const directory=await(options.portalDirectory??portalDirectory)(org.code,season.seasonId,options);
     data=section==='teams'?{teams:directory.teams,groups:directory.groups,teamCount:directory.membershipComplete===false?null:directory.teamCount??directory.teams.length,membershipComplete:directory.membershipComplete,source:directory.source}:section==='venues'?{venues:directory.venues,source:directory.venuesSource??directory.source}:{groups:directory.groups,membershipComplete:directory.membershipComplete,source:directory.source};
