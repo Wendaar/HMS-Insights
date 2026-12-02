@@ -1,0 +1,54 @@
+{
+  "identity": {
+    "db": "hms_preview",
+    "username": "hms_preview_app",
+    "schema": "pu_v1_acceptance"
+  },
+  "migration": "012_player_hockey.sql",
+  "hash": "fc44482f547a66461c43858330931b1772a8a9b8b8f029a2da0017369802ed0c",
+  "model": "player-performance-v2b.1",
+  "prepared": 483,
+  "ms": 292405,
+  "sourceReads": 0,
+  "existingFactsUnchanged": true,
+  "existingPoliciesUnchanged": true,
+  "allSavedConfigurationsUnchanged": true,
+  "syntheticProfiles": [
+    {
+      "playerId": "cccc0001-3333-4333-8333-333333333333",
+      "name": "DEMO · Jan Hockey World",
+      "scenario": "veteran",
+      "org": "v2a"
+    },
+    {
+      "playerId": "cccc0002-3333-4333-8333-333333333333",
+      "name": "DEMO · Alex Missing Evidence",
+      "scenario": "sparse",
+      "org": "v2a"
+    },
+    {
+      "playerId": "cccc0003-3333-4333-8333-333333333333",
+      "name": "DEMO · Robin Zero Goals",
+      "scenario": "zero",
+      "org": "v2a"
+    },
+    {
+      "playerId": "cccc0004-3333-4333-8333-333333333333",
+      "name": "DEMO · Martin Attributed Keeper",
+      "scenario": "goalie",
+      "org": "v2a"
+    },
+    {
+      "playerId": "cccc0005-3333-4333-8333-333333333333",
+      "name": "DEMO · Keeper Without Attribution",
+      "scenario": "goalie-unknown",
+      "org": "v2a"
+    },
+    {
+      "playerId": "cccc0006-3333-4333-8333-333333333333",
+      "name": "DEMO · Multi Role",
+      "scenario": "role-switch",
+      "org": "v2a"
+    }
+  ]
+}

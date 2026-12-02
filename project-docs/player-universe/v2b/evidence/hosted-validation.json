@@ -1,0 +1,211 @@
+{
+  "base": "https://hms-insights-preview-18ulx1k2q-wendaar.vercel.app",
+  "checks": [
+    "canonical 128 GP / 79 goals hosted projection",
+    "situation reconciliation",
+    "venue history is bounded",
+    "foreign org rejected",
+    "fixed player authority",
+    "disabled widget cannot enable modules",
+    "hosted evidence case 2",
+    "hosted evidence case 3",
+    "hosted evidence case 4",
+    "hosted evidence case 5",
+    "profile plus one batched module read",
+    "pin and list synchronized",
+    "keyboard arena selection",
+    "maps share situation filter",
+    "target keyboard selection",
+    "map filtering and selection perform zero reads",
+    "productivity eligibility and minimum selector",
+    "team success ranking",
+    "venue cursor pagination 20 + 20",
+    "team context switching",
+    "no page overflow 1280",
+    "filter controls stay inside panel 1280",
+    "no page overflow 768",
+    "filter controls stay inside panel 768",
+    "no page overflow 390",
+    "filter controls stay inside panel 390",
+    "no page overflow 360",
+    "filter controls stay inside panel 360",
+    "Czech localization",
+    "browser role/data state 2",
+    "browser role/data state 3",
+    "browser role/data state 4",
+    "browser role/data state 5",
+    "browser role/data state 6",
+    "actual role switch",
+    "fixed standalone widget",
+    "visitor search widget",
+    "dynamic context widget",
+    "compact real iframe no overflow",
+    "builder exposes 14 independently configurable modules",
+    "builder save preview publication",
+    "management protected hockey preview",
+    "hosted revocation closes warm modules",
+    "authorized synthetic publication restored",
+    "protected real pilot uses safe geography fallback",
+    "real pilot stays private",
+    "prepared real module read has no upstream",
+    "150 concurrent warm reads succeed without HMS",
+    "warm p95 <=500ms and <=60KB",
+    "browser errors absent"
+  ],
+  "errors": [],
+  "performance": {
+    "firstObservation": {
+      "status": 200,
+      "bytes": 9135,
+      "clientMs": 1389.6489000000001,
+      "queries": 2,
+      "upstream": 0,
+      "cold": "true",
+      "instance": "ad333be2",
+      "serverMs": 398
+    },
+    "warm": {
+      "reads": 150,
+      "concurrency": 6,
+      "serverP50Ms": 200.5,
+      "serverP95Ms": 384.7,
+      "clientP95Ms": 463.2675999999992,
+      "maxBytes": 9135,
+      "maxQueries": 2,
+      "upstream": 0
+    }
+  },
+  "layout": [
+    {
+      "width": 1280,
+      "boxes": [
+        {
+          "id": "hockey-world",
+          "x": 51.1875,
+          "y": -232.796875,
+          "width": 1177.625
+        },
+        {
+          "id": "scoring-dna",
+          "x": 51.1875,
+          "y": 561.078125,
+          "width": 580.8125
+        },
+        {
+          "id": "goal-target",
+          "x": 648,
+          "y": 561.078125,
+          "width": 580.8125
+        },
+        {
+          "id": "special-teams",
+          "x": 51.1875,
+          "y": 1458.484375,
+          "width": 1177.625
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "boxes": [
+        {
+          "id": "hockey-world",
+          "x": 51.1875,
+          "y": -232.796875,
+          "width": 665.625
+        },
+        {
+          "id": "scoring-dna",
+          "x": 51.1875,
+          "y": 1032.59375,
+          "width": 324.8125
+        },
+        {
+          "id": "goal-target",
+          "x": 392,
+          "y": 1032.59375,
+          "width": 324.8125
+        },
+        {
+          "id": "special-teams",
+          "x": 51.1875,
+          "y": 1845.6875,
+          "width": 665.625
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "boxes": [
+        {
+          "id": "hockey-world",
+          "x": 16,
+          "y": -307.984375,
+          "width": 358
+        },
+        {
+          "id": "scoring-dna",
+          "x": 16,
+          "y": 770.65625,
+          "width": 358
+        },
+        {
+          "id": "goal-target",
+          "x": 16,
+          "y": 1566.671875,
+          "width": 358
+        },
+        {
+          "id": "special-teams",
+          "x": 16,
+          "y": 2379.609375,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "boxes": [
+        {
+          "id": "hockey-world",
+          "x": 16,
+          "y": -307.984375,
+          "width": 328
+        },
+        {
+          "id": "scoring-dna",
+          "x": 16,
+          "y": 767.65625,
+          "width": 328
+        },
+        {
+          "id": "goal-target",
+          "x": 16,
+          "y": 1560.671875,
+          "width": 328
+        },
+        {
+          "id": "special-teams",
+          "x": 16,
+          "y": 2369.046875,
+          "width": 328
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "referenceArtifactsUnchanged": true,
+  "fullRegression": {
+    "tests": 700,
+    "passed": 700,
+    "failed": 0
+  },
+  "protectionRetained": true,
+  "automationBypassesRevoked": 5,
+  "existingCanonicalFactsUnchanged": true,
+  "existingPublicationPoliciesUnchanged": true,
+  "existingPHMEUCHLConfigurationsUnchanged": true,
+  "existingV2AWidgetsUnchanged": true,
+  "productionUnchanged": true,
+  "sourceMatched": true
+}

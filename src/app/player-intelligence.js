@@ -51,10 +51,10 @@ export function createPlayerIntelligence(options={}){
  }
  return {
   repository,
-  async profile(org,input,{preview=false}={}){const data=(await resolve(org,input,preview)).profile;if(input.modules&&!input._widget){const ids=String(input.modules).split(',');if(ids.length>10||new Set(ids).size!==ids.length||ids.some(id=>!['overview','rankings','breakdown','games',...performanceModules].includes(id)))throw new TypeError('Modules');data.modules=ids.map(id=>({id,state:'lazy'}));}return data;},
+  async profile(org,input,{preview=false}={}){const data=(await resolve(org,input,preview)).profile;if(input.modules&&!input._widget){const ids=String(input.modules).split(',');if(ids.length>14||new Set(ids).size!==ids.length||ids.some(id=>!['overview','rankings','breakdown','games',...performanceModules].includes(id)))throw new TypeError('Modules');data.modules=ids.map(id=>({id,state:'lazy'}));}return data;},
   async modules(org,input,{preview=false}={}){
    const {config,scope,profile,playerId}=await resolve(org,input,preview),ids=String(input.ids??'').split(',');
-   if(!ids.length||ids.length>7||new Set(ids).size!==ids.length||ids.some(id=>![...performanceModules,'rankings'].includes(id)||input._widget&&!input._widget.modules.includes(id)))throw new TypeError('Modules');
+   if(!ids.length||ids.length>11||new Set(ids).size!==ids.length||ids.some(id=>![...performanceModules,'rankings'].includes(id)||input._widget&&!input._widget.modules.includes(id)))throw new TypeError('Modules');
    const window=Number(input.window??5),period=input.period??'seasons',minimum=Number(input.minimumGames??3),offset=Number(input.opponentOffset??0),limit=Number(input.opponentLimit??6);
    if(![5,10,20].includes(window)||!['seasons','monthly','rolling'].includes(period)||!Number.isInteger(minimum)||minimum<3||minimum>20||!Number.isInteger(offset)||offset<0||offset>100||![6,12,20].includes(limit))throw new TypeError('Module parameters');
    let cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);if(!cache){if(profile.coverage.observed)throw new PlayerError(503,'Modules are being prepared.');cache=calculatePerformance([],scope);}
@@ -81,10 +81,11 @@ export function createPlayerIntelligence(options={}){
   async games(org,input,{preview=false}={}){
    const {config,scope,profile,playerId}=await resolve(org,input,preview),limit=Number(input.limit??20);
    if(!Number.isInteger(limit)||limit<1||limit>50)throw new TypeError('Invalid page');
+   const venueId=input.venueId?.toLowerCase();if(venueId&&(!isGameId(venueId)||input._widget&&!input._widget.modules.includes('hockey-world')))throw new TypeError('Venue context');
    const opponentId=input.opponentId?.toLowerCase();if(opponentId&&!isGameId(opponentId)||input._widget&&opponentId&&!input._widget.modules.includes('opponents')||input._widget&&input.recordId&&!input._widget.modules.includes('records'))throw new TypeError('Encounter context');
    let recordMetric=null,recordValue=null;if(input.recordId){const keys={'max-goals':'goals','max-assists':'assists','max-points':'points','max-saves':'saves'};recordMetric=keys[input.recordId];if(!recordMetric)throw new TypeError('Record');const cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);recordValue=cache?.records.items.find(r=>r.id===input.recordId)?.value;if(recordValue===null||recordValue===undefined)throw new TypeError('Unavailable record');}
-   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null]));
-   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue}),items=rows.slice(0,limit);
+   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null,venueId??null]));
+   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit);
    return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
   },
   async rankings(org,input,{preview=false,_resolved=null}={}){

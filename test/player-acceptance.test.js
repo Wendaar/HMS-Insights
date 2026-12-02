@@ -35,7 +35,7 @@ test('Player Intelligence 010 and pending Official Closing 009 coexist in both a
  const closing=await readFile(new URL('./fixtures/official-closing-009.sql',import.meta.url),'utf8'),player=await readFile(new URL('../db/migrations/010_player_intelligence.sql',import.meta.url),'utf8'),tool=await readFile(new URL('../db/migrations/006_tool_instances.sql',import.meta.url),'utf8');
  for(const order of [[closing,player],[player,closing]]){
   const {pg,repo}=await playerDatabase({includePlayerMigration:false});try{
-   await pg.exec(tool);for(const source of order)await pg.exec(source);await pg.exec(await readFile(new URL('../db/migrations/011_player_performance.sql',import.meta.url),'utf8'));await insertPlayerGame(pg);await repo.drain(id(1));assert.ok((await repo.state(id(1),id(50))).projection.identity);
+   await pg.exec(tool);for(const source of order)await pg.exec(source);await pg.exec(await readFile(new URL('../db/migrations/011_player_performance.sql',import.meta.url),'utf8'));await pg.exec(await readFile(new URL('../db/migrations/012_player_hockey.sql',import.meta.url),'utf8'));await insertPlayerGame(pg);await repo.drain(id(1));assert.ok((await repo.state(id(1),id(50))).projection.identity);
    await pg.query("insert into hms_tool_instances(tool,organization,slug,draft) values('official-closing-preview','PHM','compat',$1)",[JSON.stringify({versions:[{version:1}]})]);
    await assert.rejects(pg.query("delete from hms_tool_instances where tool='official-closing-preview'"),/immutable/);
    await pg.exec(player);assert.ok((await repo.state(id(1),id(50))).projection.identity);

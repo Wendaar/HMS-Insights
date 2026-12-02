@@ -1,8 +1,9 @@
+import {calculateHockey,hockeyModules} from './player-hockey.js';
 import {playerScope,scopeKey,dimensions,validCount} from './player-intelligence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const performanceVersion='player-performance-v2a.1';
-export const performanceModules=['form','milestones','records','development','fair-play','opponents'];
+export const performanceVersion='player-performance-v2b.2';
+export const performanceModules=[...hockeyModules,'form','milestones','records','development','fair-play','opponents'];
 export const metricLadders={appearances:[5,10,15,20,25,30,40,50,75,100,125,150,200,250,300,400,500,750,1000],goals:[1,5,10,15,20,25,30,40,50,75,100,150,200],assists:[1,5,10,20,30,40,50,75,100,150],points:[1,5,10,20,25,30,40,50,75,100,150,200,250],wins:[1,5,10,15,20,25,30,40,50,75,100],stars:[1,3,5,10,15,20,25,50],saves:[25,50,100,200,300,400,500,750,1000],shutouts:[1,3,5,10,15,20],clean:[5,10,15,20,25,30,50]};
 export function nextMilestone(value,metric){
  if(value===null)return null;const ladder=metricLadders[metric];if(!ladder||!Number.isFinite(value)||value<0)throw new TypeError('Invalid milestone');
@@ -46,7 +47,7 @@ export function calculatePerformance(rows,scope){
  for(const [id,streak]of goalie?[['win-streak',eligibleWins],['clean-streak',cleanStreak]]:[['point-streak',pointStreak],['win-streak',winStreak],['clean-streak',cleanStreak],['goal-streak',goalStreak]])records.push({id,value:games.length&&!(id==='clean-streak'&&!penaltyKnown.length)&&!(id==='win-streak'&&!known(games,'wins').length)&&!(id==='point-streak'&&!known(games,'points').length)&&!(id==='goal-streak'&&!known(games,'goals').length)?streak.best:null,firstGameId:streak.firstGameId,lastGameId:streak.lastGameId,games:games.filter(g=>[streak.firstGameId,streak.lastGameId].includes(g.gameId)).map(gameDTO)});
  for(const key of goalie?['shutouts']:['points','goals']){const totals=group(games,g=>g.seasonId).map(([seasonId,a])=>({seasonId,season:a.at(-1).season,value:metricValue(a,key),partial:true})).filter(s=>s.value!==null).sort((a,b)=>b.value-a.value||a.seasonId.localeCompare(b.seasonId)),value=totals[0]?.value??null;records.push({id:'season-'+key,value,seasons:totals.filter(s=>s.value===value).slice(0,3),partial:true});}
  const order=goalie?['max-saves','best-save-percentage','win-streak','season-shutouts','clean-streak']:['max-goals','max-points','point-streak','season-points','win-streak','clean-streak','max-assists','goal-streak','season-goals'];records.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
- return {ruleVersion:performanceVersion,scope,coverage:{complete:false,observed:games.length,expected:null},form,milestones:{items:milestones,recorded:true},development,'fair-play':fairPlay,opponents:{items:opponents.slice(0,100),truncated:opponents.length>100,minimumGames:3,metric:goalie?'savePercentage':'ppg',denominator:'known-individual-output; team W% uses known W+D+L'},records:{items:records,recorded:true}};
+ return {...calculateHockey(rows,scope),ruleVersion:performanceVersion,scope,coverage:{complete:false,observed:games.length,expected:null},form,milestones:{items:milestones,recorded:true},development,'fair-play':fairPlay,opponents:{items:opponents.slice(0,100),truncated:opponents.length>100,minimumGames:3,metric:goalie?'savePercentage':'ppg',denominator:'known-individual-output; team W% uses known W+D+L'},records:{items:records,recorded:true}};
 }
 // Background-only. Materialize valid owned scope combinations; requests never scan history.
 export function performanceContexts(rows){

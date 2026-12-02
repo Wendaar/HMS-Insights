@@ -1,5 +1,5 @@
 // Serializable definitions shared by the builder, public renderer and server.
-export const playerModuleIds=['overview','form','milestones','rankings','records','development','fair-play','opponents','breakdown','games'];
+export const playerModuleIds=['overview','form','milestones','rankings','records','development','fair-play','opponents','hockey-world','scoring-dna','goal-target','special-teams','breakdown','games'];
 export const scopeKeys=['organisationId','seasonId','competitionId','groupId','phaseId','teamId'];
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
 export const metrics={
@@ -42,7 +42,7 @@ export function normalizeWidget(input){
   result.playerSelection={mode:selection.mode,...(selection.playerId?{playerId:selection.playerId.toLowerCase()}:{})};
   result.range=input.range??'career';if(!['career','season'].includes(result.range))throw new TypeError('Profile range');
   result.role=input.role??'skater';if(!['skater','goalie'].includes(result.role))throw new TypeError('Profile role');
-  const modules=input.modules??['overview','breakdown','rankings','games'];if(!Array.isArray(modules)||modules.length>10||new Set(modules).size!==modules.length||!modules.every(m=>playerModuleIds.includes(m)))throw new TypeError('Profile modules');result.modules=[...modules];
+  const modules=input.modules??['overview','breakdown','rankings','games'];if(!Array.isArray(modules)||modules.length>14||new Set(modules).size!==modules.length||!modules.every(m=>playerModuleIds.includes(m)))throw new TypeError('Profile modules');result.modules=[...modules];
  }
  if(input.widgetType==='insights'&&Object.keys(scope).some(k=>k!=='organisationId'&&scope[k]))throw new TypeError('Insights supports organisation scope only');
  if(input.widgetType==='leaders'){
