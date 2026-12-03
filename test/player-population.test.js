@@ -1,6 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
 import {preparePlayerPopulation} from '../src/app/player-population.js';import {refreshImportedPlayers} from '../src/app/player-incremental.js';
 import {playerDatabase,playerTestEnv,id,insertPlayerGame} from '../scripts/player-test-support.mjs';import {toolSchema} from '../src/infrastructure/tool-instances.js';import {createPlayersHandler} from '../src/web/players-handler.js';import {playerOwnerSessionCookie} from '../src/security/player-owner-session.js';import {createPregameRankingsHandler} from '../src/web/pregame-rankings-handler.js';
+import {ownerDirectoryInstance} from '../public/players/directory.js';
+import {playerModuleIds} from '../public/widgets/definitions.js';
+test('owner directory supplies the complete renderer contract without locking search to skaters',()=>{
+ const instance=ownerDirectoryInstance(playerModuleIds);assert.equal(instance.playerSelection.mode,'search');assert.ok(instance.display.mode);assert.ok(instance.scope);assert.deepEqual(instance.modules,playerModuleIds);assert.equal(instance.role,undefined);
+});
 test('bounded population preparation resumes its durable checkpoint, prepares skaters without publishing and converges',async()=>{
  const {pg,sql}=await playerDatabase();try{await pg.exec(toolSchema);await pg.exec(await readFile(new URL('../db/migrations/013_player_achievements.sql',import.meta.url),'utf8'));for(let i=0;i<6;i++)await insertPlayerGame(pg,{game:100+i,player:50+i});
  const options={env:playerTestEnv,sql},input={seasonId:id(10)};
