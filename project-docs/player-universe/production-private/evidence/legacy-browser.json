@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-03T12:55:14.287Z",
+  "checks": [
+    {
+      "route": "/game-center/f62d0f88-98ca-11f1-8bdf-ef2495d048f3",
+      "rendered": true,
+      "evidence": "PUK PAK PIVO 7 / Hokejové Tréninky.CZ 9; roster, period totals and source coverage rendered"
+    },
+    {
+      "route": "/widgets/leaders/phm",
+      "rendered": true,
+      "evidence": "Five actual PHM Stars entries, official HMS statistics"
+    },
+    {
+      "route": "/widgets/insights/phm",
+      "rendered": true,
+      "evidence": "Eight current PHM insight cards and game-report links rendered"
+    },
+    {
+      "route": "/team-comparison/phm?seasonId=e6134160-47cf-11f1-a223-bfdfbdd3a64b&groupId=1d7ac1f0-47d0-11f1-a223-bfdfbdd3a64b&phaseId=fe03ded0-869d-11f1-bdd5-8958b510b6a2&lang=cs",
+      "rendered": true,
+      "evidence": "PHM2026/27 actual team panels, skater/goalie statistics, W-D-L form, rankings and matchup rendered; initial unrelated tournament had no data"
+    },
+    {
+      "route": "/broadcast/v2.html?org=phm",
+      "rendered": true,
+      "evidence": "Director shell and actual scheduled-game picker loaded; no channel/program/save actions executed"
+    },
+    {
+      "route": "/studio/phm",
+      "rendered": true,
+      "evidence": "Live HMS game list; yesterday HC Fotr vs HC Soldiers B loaded, Final Score template and PNG export control ready; no configuration saved or published"
+    }
+  ],
+  "publicationWrites": 0,
+  "obsChanges": 0,
+  "retainedPriorCoverage": "Existing accepted Team Compare, Broadcast V2 and Social Studio regression evidence retained; no production writes to test these tools"
+}

@@ -2,7 +2,29 @@
 
 Integrated [PR #97](https://github.com/Wendaar/HMS-Insights/pull/97) targets main and includes the #87–#96 ancestor stack. New private-mode implementation: `c12d08ca2346497457fcb3f18b1333a33083b389`.
 
-**GO for the final owner authorization checkpoint; production execution remains unauthorized.** No production merge, migration, environment change, deployment, preparation or publication was executed. This checkpoint replaces the previously proposed separate PHM Private Alpha strategy. There is no separate Alpha application, Vercel project, duplicate preparation database or new continuous job. Existing protected Preview remains available as previously delivered; its product/visual acceptance was not repeated.
+**Status: approved #97 production execution completed in owner-only mode; direct-link sign-in fix #98 awaits approval.** The original pre-execution checkpoint is retained below, with the actual execution record first. This checkpoint replaces the previously proposed separate PHM Private Alpha strategy. There is no separate Alpha application, Vercel project, duplicate preparation database or new continuous job. Existing protected Preview remains available as previously delivered; its product/visual acceptance was not repeated.
+
+## Authorized production execution · 2026-12-03
+
+The owner explicitly approved all six steps and caps in this checkpoint. **PR#97 is merged and deployed**, SHA`7a07c6b2d66b32d196cabe3b01af75c3c853d5f2`, deployment`dpl_2Co3VAc9NKihccJaXMw5o9anuF1J`, existing`hms-insights` project. Server owner mode/PHM allowlist/sensitive owner-only key are installed; public PU remains disabled, primary-project Preview PU is off. No new environment/project/database, public publication, invitation or scheduled synchronization. [Execution evidence](evidence/production-release.json).
+
+One existing-Neon manual snapshot was created at **2026-12-03 12:01:48UTC /13:01:48 Europe/Prague**, verified available for Restore, displayed size45.55MB, no schedule change. Existing six-hour PITR remains. Only010–013 committed with hash receipts and3s lock/30s statement budgets;008 and009/#82 excluded. Canonical counts before/after DDL unchanged:557 games,13,232 skater rows,1,032 goalie rows,1,114 team rows;8 new triggers,0 eager backfill. [Migration receipt](evidence/migration-receipt.json).
+
+Five approved real PHM skaters now have fresh base and achievement projections from107 already imported games/2,616 facts. **24 preparation POSTs,14.42s active/56.59s wall time, conservative207 SQL driver-call bound including measurement queries,9,142,272 bytes added by preparation** (9,715,712 bytes including schema). Zero historical HMS imports and0 public profiles. The SQL bound is not a measured pg_stat_statements total and excludes internal trigger statements. Read-only verification returned all five profiles (56–203ms client HTTP,5–14.6KB), owner's modules25.9KB/71ms, log5KB/55ms and achievements10.9KB/54ms. One preliminary module probe omitted required ids and returned400; corrected probe passed. [Actual Vercel metrics](evidence/actual-serving-prep-metrics.json):24POSTs/0 HTTP5xx/2.03s CPU/p95623ms/max358MB;6GETs/0 HTTP5xx/p9580ms in12:36–12:45UTC (includes that diagnostic400). Preparation p95 is not the visitor-read budget.
+
+Actual browser verification opened the owner's profile and Hall in the existing management route. Real Game Report, Leaders, Insights, PHM Team Compare, Broadcast game picker and Social Studio Final Score editor loaded. Existing published configuration hashes/domains and cron paths/schedules unchanged; Vercel automatically updated the cron target host to the new deployment. No OBS/program/configuration writes were used to test. Retain the prior accepted regression/export/iframe suite; no redundant full audit or load test. [Browser evidence](evidence/legacy-browser.json).
+
+Costs are estimates from measured usage, not provider-attributed billing: Vercel preparation approximately$0.00025; conservative Neon8CU plus5min idle upper estimate<$0.085; added database storage~$0.0032/month;45.55MB snapshot~$0.0041/month at published rates. Existing shared-service baseline/credits/managed terms/taxes differ. No paid plan or resource-limit change.
+
+**Remaining delivery gap:** released standalone profile URLs have no owner-code entry, although management can already display each profile privately. [Focused PR#98](https://github.com/Wendaar/HMS-Insights/pull/98) adds that entry without API/schema/publication changes; six targeted tests passed. It remains unmerged/undeployed pending explicit authorization beyond the frozen#97 checkpoint. The owner profile is open in Chrome via`/control/apps/player-profiles?org=phm`.
+
+### Preparing another real player
+
+Operator-controlled, not an unlocked broad-import button: obtain the exact official HMS player UUID and confirm PHM ownership; read its game IDs from existing canonical`games join player_game_stats` scoped to the verified PHM organization. Do not select by name alone. Review the bounded game list/budget, then send existing owner-authenticated POST`bootstrap` with at most5 explicit gameIds per call, POST`drain` with that player's playerIds array, then POST`prepare-achievements` with the same array. Reconcile source counts/fresh generations and storage/time caps before opening the player in management. Never publish, refresh awards/HMS history from a visitor read, or resume a broad backlog. A player already prepared only needs a read/search, not another bootstrap. Local operator receipts and secret custody stay outside Git.
+
+## Approved pre-execution checkpoint (historical record)
+
+The remaining sections retain the proposed sequence and baseline from before execution; the execution record above governs current status.
 
 ## Candidate and exact proposed release order
 
