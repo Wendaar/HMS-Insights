@@ -1,0 +1,30 @@
+# PHM internal production rollout
+
+Owner authorization: deploy approved Real Data Feedback #01 and prepare all eligible PHM players from existing canonical data. PR #99 is deployed as `e881fab4e48df1a0511effe4d57cc027ac6c4c84`. No new environment, paid service or schema migration. Public Player Universe remains disabled.
+
+The first production batch restored five prior profiles and prepared five additional people, including goalies: 6.03 seconds wall time, four API calls, conservative SQL upper bound150. The initial materialized population was748 identities/2,640 facts, all pending the new model version. These figures are not a complete PHM census. The owner separately approved campaign caps of20,000 SQL operations,15 active minutes,250MB processed and$0.25, with immediate stop on any cap or resource pressure.
+
+## Normal owner experience
+
+`/players/phm` reuses the native shared player directory and full profile renderer, with persistent search, named season/competition/team filters, URL state and back/forward. Individual `/players/phm/<uuid>` pages stay clean, shareable and private. The existing Control Center sign-in establishes the same eight-hour Secure/HttpOnly organization-bound owner session. Search does not import history or prepare a profile. No Site Builder publication/configuration is enabled or changed.
+
+## Operator workflow
+
+POST `/api/players?org=phm&action=population` requires the dedicated **owner bearer**; read-only browser cookies/shared admin credentials cannot execute it. Supported bodies:
+
+- `{operation:"inventory"}`: canonical season coverage, eligible/prepared/pending/unavailable counts and shared DB size/active/blocked-session observations. No writes or HMS calls.
+- `{operation:"bootstrap",seasonId:"<owned uuid>"}`: at most five existing finished games. Existing canonical refresh function performs changed-data-only updates. Private checkpoint in the existing `hms_tool_instances` namespace `player-preparation` persists the cursor with revision checks; no DDL/publication.
+- `{operation:"players",seasonId:"<owned uuid>"}`: select at most five dirty/missing-version identities from that season; prepare all their **already materialized** recorded contexts through existing Player Intelligence/Achievement Engine. Generations and expiring leases persist pending work across restarts. Changed projections only are rewritten. Failures/backoff remain explicit rather than repeatedly rebuilding the organization.
+- `{operation:"rankings",seasonId:"<owned uuid>",role:"skater|goalie"}`: existing verified official-ranking preparation, up to four source requests. No historical game retrieval. Unsupported eligibility stays unavailable.
+
+Each batch reports actual SQL query/transaction counts, serialized rows/parameters processed, SQL/wall timing and upstream count. The server stops a batch at100 SQL operations/20 seconds/20MB and refuses work above20 active DB sessions or a lock wait exceeding3 seconds. The operator runner additionally persists campaign totals **before** dispatching requests, reserves the worst case for interrupted requests, and enforces the approved total caps. These serialized-byte measurements are processed volume, not exact provider billing bytes; CPU/CU billing is reported separately from cost estimates.
+
+Current-season preparation comes first. Existing older canonical seasons are inventoried separately; no full-history HMS backfill is implied. Source coverage, goalie appearance/shot attribution and optional awards remain independently nullable. Prepared-only owner rankings retain a verified source-generation snapshot beyond the old five-minute cache TTL and show its as-of time; any canonical generation change invalidates it. Public behavior retains the original TTL.
+
+## Incremental operation and safety
+
+Existing finished-game imports/corrections already dirty affected generations and achievement jobs transactionally. The post-commit hook now selects only affected identities, retaining the existing at-most50 statistic updates and adding at-most50 achievement identities in five-player batches/15 seconds. Failures never fail the canonical import; dirty work persists. The existing daily pregame-ranking tick supplies a small residual five-player statistics/achievement drain and current-season official snapshots for both roles. Its schedule, original result, existing captures and publication behavior are unchanged; Player Universe failures are isolated. No module polling or new scheduled job.
+
+Operational rollback: retain deployment `dpl_JC46vN5dH9TPrqx12fkEyBNHaDTV` for pre-feedback rollback and the #99 deployment for rollback of this population workflow. Stop the operator runner first. Application rollback does not delete canonical data, checkpoints or prepared facts; model versions keep mismatches unavailable until explicitly re-prepared. Existing publication/domain/OBS settings and automations must not be edited. Public activation remains a separate authorization.
+
+Final achievement artwork/badge collections, premium Hall polish, Player Cards, Social Studio card integration, Broadcast Spotlight and advanced Player Intelligence remain deferred in the master roadmap. This release adds operational usability, not another feature phase.

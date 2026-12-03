@@ -84,15 +84,15 @@ export function createPlayerIntelligence(options={}){
    const result={schemaVersion:2,modelVersion:performanceVersion,generation:profile.generation,policyRevision:profile.policyRevision,scope,coverage:cache.coverage,modules};if(Buffer.byteLength(JSON.stringify(result))>60000)throw new PlayerError(503,'Module payload bound');return result;
   },
   async encounters(org,input,policy){return this.games(org,input,policy);},
-  async search(org,input,{preview=false}={}){
+  async search(org,input,{preview=false,owner=false}={}){
    const config=orgConfig(org),q=String(input.q??'').trim(),directory=input.directory==='1'&&input._widget?.playerSelection.mode==='search';if((q.length<2&&!(directory&&q.length===0))||q.length>80)throw new TypeError('Enter at least two characters');
    const offset=Number(input.offset??0),limit=Number(input.limit??20);if(!Number.isInteger(offset)||offset<0||offset>1000||!Number.isInteger(limit)||limit<1||limit>50)throw new TypeError('Invalid page');
    const scope=playerScope(input);if(!input.role)delete scope.role;
    const rows=await repository.search(config.id,q,{offset,limit,manage:preview,scope});
-   return {schemaVersion:1,items:rows.slice(0,limit).map(r=>({playerId:r.player_id,name:r.name,team:r.team,role:r.role,portraitUrl:r.portrait_allowed?sportingImage(r.portrait_url):null,teamLogoUrl:sportingImage(r.team_logo_url),number:validCount(r.number),position:['F','D','G'].includes(r.position)?r.position:null,...(preview?{published:r.public,revision:Number(r.revision)}:{})})),nextOffset:rows.length>limit&&offset+limit<=1000?offset+limit:null,truncated:rows.length>limit&&offset+limit>1000};
+   return {schemaVersion:1,items:rows.slice(0,limit).map(r=>({playerId:r.player_id,name:r.name,team:r.team,role:r.role,portraitUrl:(r.portrait_allowed||owner&&preview&&playerAccessMode(env)==='owner')?sportingImage(r.portrait_url):null,teamLogoUrl:sportingImage(r.team_logo_url),number:validCount(r.number),position:['F','D','G'].includes(r.position)?r.position:null,...(preview?{published:r.public,revision:Number(r.revision)}:{})})),nextOffset:rows.length>limit&&offset+limit<=1000?offset+limit:null,truncated:rows.length>limit&&offset+limit>1000};
   },
-  async directoryContexts(org,input){
-   if(input._widget?.playerSelection.mode!=='search')throw new TypeError('Directory context required');const config=orgConfig(org),offset=Number(input.offset??0),limit=Number(input.limit??100);if(!Number.isInteger(offset)||offset<0||offset>3000||!Number.isInteger(limit)||limit<1||limit>100)throw new TypeError('Directory bounds');const scope=playerScope(input);if(!input.role)delete scope.role;const rows=await repository.directoryContexts(config.id,scope,{offset,limit,seasonIds:input._siteSeasonIds??null});return {schemaVersion:1,items:rows.slice(0,limit),nextOffset:rows.length>limit&&offset+limit<=3000?offset+limit:null,truncated:rows.length>limit&&offset+limit>3000};
+  async directoryContexts(org,input,{preview=false,owner=false}={}){
+   if(input._widget?.playerSelection.mode!=='search')throw new TypeError('Directory context required');const config=orgConfig(org),offset=Number(input.offset??0),limit=Number(input.limit??100);if(!Number.isInteger(offset)||offset<0||offset>3000||!Number.isInteger(limit)||limit<1||limit>100)throw new TypeError('Directory bounds');const scope=playerScope(input);if(!input.role)delete scope.role;const rows=await repository.directoryContexts(config.id,scope,{offset,limit,seasonIds:input._siteSeasonIds??null,manage:owner&&preview&&playerAccessMode(env)==='owner'});return {schemaVersion:1,items:rows.slice(0,limit),nextOffset:rows.length>limit&&offset+limit<=3000?offset+limit:null,truncated:rows.length>limit&&offset+limit>3000};
   },
   async games(org,input,{preview=false}={}){
    const {config,scope,profile,playerId}=await resolve(org,input,preview),limit=Number(input.limit??20);
