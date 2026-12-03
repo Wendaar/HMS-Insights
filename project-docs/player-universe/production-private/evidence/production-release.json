@@ -1,0 +1,70 @@
+{
+  "authorizedByOwner": true,
+  "authorizedOn": "2026-12-03",
+  "mergedPR": 97,
+  "mergeSHA": "7a07c6b2d66b32d196cabe3b01af75c3c853d5f2",
+  "deployment": "dpl_2Co3VAc9NKihccJaXMw5o9anuF1J",
+  "existingProject": "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw",
+  "newInfrastructure": 0,
+  "publicPlayerUniverse": false,
+  "primaryProjectPreviewPlayerUniverse": "off",
+  "ownerSecret": "Sensitive production-only; local current-user DPAPI; no plaintext in Git/chat",
+  "migrationFiles": [
+    "010_player_intelligence.sql",
+    "011_player_performance.sql",
+    "012_player_hockey.sql",
+    "013_player_achievements.sql"
+  ],
+  "excluded": [
+    "008_game_day_reminders.sql",
+    "009_official_closing.sql",
+    "#82"
+  ],
+  "cohort": {
+    "preparedPlayers": 5,
+    "canonicalGames": 107,
+    "facts": 2616,
+    "basePrepared": true,
+    "achievementsPrepared": true,
+    "publicProfiles": 0,
+    "activePreparationMs": 14419.694200000005,
+    "wallPreparationMs": 56591,
+    "preparationApiCalls": 24,
+    "logicalSqlUpperBound": 207,
+    "sqlCounting": "Conservative driver-call bound from executed existing repository paths, plus two measurement queries; not a pg_stat_statements measurement. DB-internal trigger statements separate.",
+    "databaseBytesBeforeSchema": 21536768,
+    "databaseBytesAfterSchema": 22110208,
+    "databaseBytesAfterPreparation": 31252480,
+    "preparationAddedBytes": 9142272,
+    "upstreamHistoricalImports": 0
+  },
+  "backup": {
+    "verified": true,
+    "provider": "Existing Neon main",
+    "project": "rapid-hall-67565588",
+    "branch": "br-purple-wind-b9g5jvjg",
+    "snapshot": "main at 2026-12-03 12:01:48 UTC (manual)",
+    "recoveryTimestamp": "2026-12-03T12:01:48Z",
+    "uiConfirmed": "Snapshot was successfully created; 1 snapshot created; Restore available",
+    "pitRHours": 6,
+    "newProject": false,
+    "scheduleChanged": false,
+    "restoreExecuted": false,
+    "snapshotDisplayedSizeMB": 45.55,
+    "snapshotSizeVerifiedAt": "2026-12-03T12:58:26.113Z",
+    "estimatedSnapshotMonthlyUSD": 0.0040995
+  },
+  "remaining": "Standalone direct URLs lack owner credential entry in released #97; focused fix PR #98 prepared, six targeted tests passed; not merged or deployed without further owner approval.",
+  "cost": {
+    "vercelPreparationCPUSeconds": 2.03,
+    "vercelPreparationApproxUSD": 0.00025,
+    "neonConservativePreparationAndIdleUpperEstimateUSD": 0.08399699111111111,
+    "addedDatabaseStorageEstimateUSDPerMonth": 0.0031997951999999997,
+    "snapshotEstimateUSDPerMonth": 0.0040995,
+    "actualBillingIncrement": "Not yet provider-attributed; rates-based estimates, not an invoice. Neon shared CU-hours are not uniquely attributable to this operator run.",
+    "rateSources": [
+      "https://vercel.com/docs/functions/usage-and-pricing",
+      "https://github.com/neondatabase/website/blob/main/content/docs/introduction/plans.md"
+    ]
+  }
+}

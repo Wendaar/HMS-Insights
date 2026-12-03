@@ -1,0 +1,119 @@
+{
+  "query": {
+    "filter": "environment:production AND requestPath:\"/api/players\"",
+    "metrics": {
+      "invocations": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count"
+      },
+      "errors": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "filter": "httpStatus >= 500"
+      },
+      "cpuMs": {
+        "metric": "vercel.function_invocation.function_cpu_time_ms",
+        "aggregation": "sum"
+      },
+      "durationP95": {
+        "metric": "vercel.function_invocation.function_duration_ms",
+        "aggregation": "p95"
+      },
+      "peakMemoryMB": {
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max"
+      },
+      "transferBytes": {
+        "metric": "vercel.function_invocation.fot_total_bytes",
+        "aggregation": "sum"
+      }
+    },
+    "groupBy": [
+      "requestMethod"
+    ],
+    "outputs": [
+      "invocations",
+      "errors",
+      "cpuMs",
+      "durationP95",
+      "peakMemoryMB",
+      "transferBytes"
+    ],
+    "scope": {
+      "ownerId": "team_awVceEr0sXBjtgN1GWiqcBkV",
+      "projectIds": [
+        "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw"
+      ]
+    },
+    "timeRange": {
+      "start": "2026-12-03T12:36:00.000Z",
+      "end": "2026-12-03T12:45:00.000Z"
+    }
+  },
+  "summary": [
+    {
+      "requestMethod": "GET",
+      "invocations": 6,
+      "errors": 0,
+      "cpuMs": 100,
+      "durationP95": 80,
+      "peakMemoryMB": 352,
+      "transferBytes": 13591
+    },
+    {
+      "requestMethod": "POST",
+      "invocations": 24,
+      "errors": 0,
+      "cpuMs": 2030,
+      "durationP95": 623,
+      "peakMemoryMB": 358,
+      "transferBytes": 19312
+    }
+  ],
+  "data": [],
+  "queryId": "observability-api-dca61964-70fc-4ea6-b472-0c8df6867e55",
+  "meta": {
+    "outputs": {
+      "invocations": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "errors": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "cpuMs": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.function_cpu_time_ms",
+        "aggregation": "sum",
+        "unit": "milliseconds"
+      },
+      "durationP95": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.function_duration_ms",
+        "aggregation": "p95",
+        "unit": "milliseconds"
+      },
+      "peakMemoryMB": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max",
+        "unit": "megabytes"
+      },
+      "transferBytes": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.fot_total_bytes",
+        "aggregation": "sum",
+        "unit": "bytes"
+      }
+    },
+    "effectiveTimeRange": {
+      "start": "2026-12-03T12:36:00.000Z",
+      "end": "2026-12-03T12:45:00.000Z"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "010_player_intelligence.sql",
+    "sha256": "85e0a81329c0c7194a49ddf377feae788a23254649a81501e38d37e40570577f",
+    "committed": true,
+    "observedAt": "2026-12-03T12:06:40.453Z",
+    "evidence": "Neon: 32 COMMIT, 33 SELECT 1, no error; INSERT 557 ownership rows"
+  },
+  {
+    "file": "011_player_performance.sql",
+    "sha256": "b70f9ecf2a05807f5a926aa51960a7e37a638d798ef23c0be2d5ede9366fb93e",
+    "committed": true,
+    "observedAt": "2026-12-03T12:06:51.661Z",
+    "evidence": "Neon: 8 COMMIT, 9 SELECT 1; statements executed successfully"
+  },
+  {
+    "file": "012_player_hockey.sql",
+    "sha256": "74e7fad2672fe49f9a7ac5cd23fec6b71fbc90ec469279e8a63a0d46165b2a9e",
+    "committed": true,
+    "observedAt": "2026-12-03T12:07:06.627Z",
+    "evidence": "Neon: 8 COMMIT, 9 SELECT 1; statements executed successfully"
+  },
+  {
+    "file": "013_player_achievements.sql",
+    "sha256": "b63177841714230e95ac65cd57400a4a16dcc08505c0493f962c971abb0ba072",
+    "committed": true,
+    "observedAt": "2026-12-03T12:07:19.643Z",
+    "evidence": "Neon: 10 COMMIT, 11 SELECT 1; statements executed successfully; expected missing old trigger notice"
+  }
+]
