@@ -2,7 +2,7 @@ import {cleanPlayerParams,playerShareURL} from './player-url.js';
 import {playerRequest,mountPlayerProfile} from './profile.js';
 import {resolveWidgetContext,normalizePlayersPage} from '../widgets/definitions.js';
 export const ownerDirectoryInstance=modules=>({...normalizePlayersPage({modules}),role:undefined});
-export const playerDirectoryContextScope=(base,scope,fullCatalog)=>fullCatalog?{competitionId:scope.competitionId,seasonId:scope.seasonId,...base}:base;
+export const playerDirectoryContextScope=(base,scope,fullCatalog)=>fullCatalog?{competitionId:scope.competitionId,seasonId:scope.seasonId,teamId:undefined,groupId:undefined,phaseId:undefined,...base}:base;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function playerReadQueue(){let active=0;const waiting=[];const pump=()=>{while(active<2&&waiting.length){const job=waiting.shift();if(job.signal?.aborted){job.reject(new DOMException('Aborted','AbortError'));continue;}job.started=true;job.signal?.removeEventListener('abort',job.cancel);active++;Promise.resolve().then(job.task).then(job.resolve,job.reject).finally(()=>{active--;pump();});}};return (task,signal)=>new Promise((resolve,reject)=>{const job={task,signal,resolve,reject,started:false};job.cancel=()=>{if(!job.started){const i=waiting.indexOf(job);if(i>=0)waiting.splice(i,1);reject(new DOMException('Aborted','AbortError'));}};if(signal?.aborted)return job.cancel();signal?.addEventListener('abort',job.cancel,{once:true});waiting.push(job);pump();});}
 export function mountPlayerBrowser(container,options={}){
