@@ -1,0 +1,323 @@
+{
+  "at": "2026-12-01T22:24:15.909Z",
+  "base": "https://hms-insights-preview-9f6069gbm-wendaar.vercel.app",
+  "checks": [
+    "hosted profile",
+    "160 canonical appearances",
+    "partial coverage / no portrait",
+    "same UUID organization isolation",
+    "private direct profile hidden",
+    "unknown organization rejected",
+    "first game log page 20",
+    "keyset log next page no duplicates",
+    "foreign cursor rejected",
+    "no cron/import surface",
+    "Site Builder authorized",
+    "foreign organization management code rejected",
+    "ten concurrent hosted readers",
+    "real public official rankings available",
+    "initial career request budget",
+    "desktop profile rendered",
+    "context switch and English",
+    "mobile has no horizontal overflow",
+    "goalie model rendered",
+    "public sample official rankings rendered",
+    "standalone fixed widget",
+    "visitor search widget",
+    "dynamic page context widget",
+    "actual iframe embed",
+    "builder profile editors available",
+    "builder save preview publish",
+    "management official rankings refresh from verified public membership",
+    "authorized profile publication",
+    "publication revocation immediate",
+    "revoked profile unavailable through published widget",
+    "revoked profile absent from visitor search",
+    "no browser exceptions",
+    "production metadata domains schedules and public configs unchanged"
+  ],
+  "initialProfileDataRequests": 2,
+  "browserErrors": [],
+  "performance": {
+    "first": {
+      "status": 200,
+      "bytes": 6123,
+      "ms": 1117.9247999999998,
+      "timing": "app;dur=129.1, db;dur=112.7",
+      "queries": 1,
+      "batches": 1,
+      "upstream": 0,
+      "cold": "true",
+      "instance": "e6b54bdd"
+    },
+    "concurrent": [
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 200.0056000000004,
+        "timing": "app;dur=98.3, db;dur=97.7",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 358.35919999999896,
+        "timing": "app;dur=114.2, db;dur=112.7",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 288.34410000000025,
+        "timing": "app;dur=96.4, db;dur=95.8",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 261.89400000000023,
+        "timing": "app;dur=95.8, db;dur=95.3",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 353.5100000000002,
+        "timing": "app;dur=124.8, db;dur=124.4",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 365.4374000000007,
+        "timing": "app;dur=102.7, db;dur=102.4",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 364.8852999999999,
+        "timing": "app;dur=111.5, db;dur=111.2",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 305.5636999999988,
+        "timing": "app;dur=95.5, db;dur=95.1",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 271.78859999999986,
+        "timing": "app;dur=95.6, db;dur=95.1",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      },
+      {
+        "status": 200,
+        "bytes": 6123,
+        "ms": 318.4936999999991,
+        "timing": "app;dur=95.9, db;dur=95.4",
+        "queries": 1,
+        "batches": 1,
+        "upstream": 0,
+        "cold": "false",
+        "instance": "e6b54bdd"
+      }
+    ],
+    "profile": {
+      "n": 200,
+      "p50Ms": 166.90710000000036,
+      "p95Ms": 213.54449999999997,
+      "serverP50Ms": 96,
+      "serverP95Ms": 98.5,
+      "maxBytes": 6123,
+      "maxQueries": 1,
+      "maxBatches": 1,
+      "upstream": 0,
+      "instances": [
+        "49e54810",
+        "7eee7ef3"
+      ],
+      "measuredDeployment": "https://hms-insights-preview-9f6069gbm-wendaar.vercel.app"
+    },
+    "games": {
+      "n": 200,
+      "p50Ms": 261.1420999999973,
+      "p95Ms": 319.5506999999998,
+      "serverP50Ms": 190.9,
+      "serverP95Ms": 193.3,
+      "maxBytes": 5658,
+      "maxQueries": 2,
+      "maxBatches": 2,
+      "upstream": 0,
+      "instances": [
+        "7eee7ef3"
+      ],
+      "measuredDeployment": "https://hms-insights-preview-9f6069gbm-wendaar.vercel.app"
+    },
+    "rankings": {
+      "n": 200,
+      "p50Ms": 166.41359999999986,
+      "p95Ms": 245.59619999999995,
+      "serverP50Ms": 95,
+      "serverP95Ms": 96.1,
+      "maxBytes": 79,
+      "maxQueries": 1,
+      "maxBatches": 1,
+      "upstream": 0,
+      "instances": [
+        "7eee7ef3"
+      ],
+      "measuredDeployment": "https://hms-insights-preview-9f6069gbm-wendaar.vercel.app"
+    },
+    "officialRankings": {
+      "n": 200,
+      "p50Ms": 263.1341000000011,
+      "p95Ms": 337.39860000000044,
+      "serverP95Ms": 191.7,
+      "maxBytes": 1374,
+      "maxQueries": 2,
+      "upstream": 0
+    },
+    "mobile": {
+      "lcpMs": 652,
+      "network": "4 Mbps down / 1 Mbps up / 80ms RTT; shared assets cache warm; no CPU throttling"
+    }
+  },
+  "firstHostedColdObservation": {
+    "status": 200,
+    "bytes": 6123,
+    "ms": 1150.4848999999995,
+    "timing": "app;dur=118.1, db;dur=99.0",
+    "queries": 1,
+    "batches": 1,
+    "upstream": 0,
+    "cold": "true",
+    "instance": "49e54810"
+  },
+  "firstMeasurementDeployment": "https://hms-insights-preview-ajhecm02r-wendaar.vercel.app",
+  "officialRankingSample": {
+    "schemaVersion": 1,
+    "state": "known",
+    "source": "HMS official table",
+    "asOf": "2026-12-01T22:24:20.698Z",
+    "minGames": 1,
+    "ruleVersion": "shared-rankings-v1",
+    "truncated": false,
+    "scope": {
+      "range": "season",
+      "role": "skater",
+      "seasonId": "e6134160-47cf-11f1-a223-bfdfbdd3a64b"
+    },
+    "items": [
+      {
+        "rank": 557,
+        "team": "HC Soldiers",
+        "basis": "official-player-team",
+        "value": 0,
+        "metric": "stars",
+        "teamId": "5bfbdb8f-c522-4a45-a78d-29ebf3c70085",
+        "playerId": "c9f99bc0-2cda-439f-bc0d-59382b9e32e0",
+        "population": 1657,
+        "contextTeamId": null
+      },
+      {
+        "rank": 557,
+        "team": "Prague Pigeons",
+        "basis": "official-player-team",
+        "value": 0,
+        "metric": "stars",
+        "teamId": "7f408b69-f0d5-40ee-84f5-8cabea1efd12",
+        "playerId": "c9f99bc0-2cda-439f-bc0d-59382b9e32e0",
+        "population": 1657,
+        "contextTeamId": null
+      },
+      {
+        "rank": 557,
+        "team": "Berkut Praha",
+        "basis": "official-player-team",
+        "value": 0,
+        "metric": "stars",
+        "teamId": "baed154a-5e0f-4c57-bd3e-9a4d02fe7072",
+        "playerId": "c9f99bc0-2cda-439f-bc0d-59382b9e32e0",
+        "population": 1657,
+        "contextTeamId": null
+      },
+      {
+        "rank": 557,
+        "team": "HC Kosti",
+        "basis": "official-player-team",
+        "value": 0,
+        "metric": "stars",
+        "teamId": "ddef06e1-1a37-460a-9b1f-5eaf753dbc87",
+        "playerId": "c9f99bc0-2cda-439f-bc0d-59382b9e32e0",
+        "population": 1657,
+        "contextTeamId": null
+      },
+      {
+        "rank": 53,
+        "team": null,
+        "basis": "official-person-totals",
+        "value": 19,
+        "metric": "points",
+        "teamId": null,
+        "playerId": "c9f99bc0-2cda-439f-bc0d-59382b9e32e0",
+        "population": 1212,
+        "contextTeamId": null
+      }
+    ]
+  },
+  "productionUnchanged": true,
+  "automationBypassesRevoked": true,
+  "extraUnusedTaskBypassesRevoked": 1,
+  "unauthenticatedStatus": 302,
+  "fullRegression": {
+    "tests": 678,
+    "passed": 678,
+    "failed": 0
+  },
+  "limitations": [
+    "Observed hosted cold starts are not twenty independent platform/DB-resume samples.",
+    "Warm measurements span acceptance deployments; serving paths unchanged; calendar-date correction affects only background aggregation.",
+    "Public PHM history is two reports; real EUCHL history and portrait grants are absent.",
+    "Synthetic profiles have no official ranking."
+  ]
+}

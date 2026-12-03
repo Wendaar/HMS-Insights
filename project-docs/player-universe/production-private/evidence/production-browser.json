@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-02T23:50:24.358Z",
+  "productionReadOnly": true,
+  "cases": [
+    {
+      "path": "/widgets/leaders/phm?seasonId=e6134160-47cf-11f1-a223-bfdfbdd3a64b&competitionId=c7c0bb15-5d29-415d-851e-5d777c6cc621&metric=stars",
+      "status": 200,
+      "domMs": 1393.2122,
+      "bodyChars": 23,
+      "framePolicy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors *"
+    },
+    {
+      "path": "/team-comparison/?org=phm",
+      "status": 200,
+      "domMs": 1180.494,
+      "bodyChars": 1151,
+      "framePolicy": null
+    },
+    {
+      "path": "/widgets/insights/phm",
+      "status": 200,
+      "domMs": 1223.2885,
+      "bodyChars": 1544,
+      "framePolicy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors *"
+    },
+    {
+      "path": "/game-center/f62d0f88-98ca-11f1-8bdf-ef2495d048f3",
+      "status": 200,
+      "domMs": 1541.7956999999997,
+      "bodyChars": 6091,
+      "framePolicy": "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' https://prod-hms-wootera.s3.eu-central-1.amazonaws.com https://hockeymanagementsystem.s3.amazonaws.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    }
+  ],
+  "errors": [],
+  "iframe": {
+    "loaded": true,
+    "width": 390
+  }
+}

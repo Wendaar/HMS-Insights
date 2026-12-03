@@ -1,0 +1,12 @@
+{
+  "kind": "superseded-preview-observation",
+  "date": "2026-12-02",
+  "base": "https://hms-insights-preview-3jztcmqqt-wendaar.vercel.app",
+  "concurrency": 25,
+  "statuses": { "200": 23, "429": 2 },
+  "clientP95Ms": 565.5775,
+  "upstreamCalls": 0,
+  "stoppedBefore50": true,
+  "provenance": "Aggregate captured by the task's hosted test tool output before the final suite replaced the task-local sample file. No unrecorded distribution or timestamp is reconstructed.",
+  "interpretation": "Inherited per-instance organization backpressure was observed. Later warm/scaled Preview samples may pass 50 readers; neither result establishes 500-concurrent production capacity. Keep existing guard, soft-launch and quota/monitoring gates; no hosted 500 burst was authorized."
+}

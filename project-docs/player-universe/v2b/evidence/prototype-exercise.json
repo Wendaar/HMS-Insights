@@ -1,0 +1,30 @@
+{
+  "errors": [],
+  "widths": [
+    {
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "overflow": false
+    }
+  ],
+  "selectors": [
+    "player:all",
+    "scope:all",
+    "language:all",
+    "arena",
+    "history",
+    "shared-PP",
+    "target"
+  ]
+}

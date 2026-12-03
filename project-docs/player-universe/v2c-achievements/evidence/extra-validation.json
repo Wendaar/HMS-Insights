@@ -1,0 +1,30 @@
+{
+  "base": "https://hms-insights-preview-42z2152rq-wendaar.vercel.app",
+  "checks": [
+    "Hall context selectors stay accessible",
+    "season-only scope prepared",
+    "context switch does not celebrate historical badges",
+    "season-team scope prepared",
+    "share URL carries selected season and team",
+    "shared context survives reload",
+    "language switch retains Hall context",
+    "Overview context switch resets personal team",
+    "goalie Hall usable",
+    "goalie no fabricated goalie/skater category",
+    "goalie-unknown Hall usable",
+    "goalie-unknown no fabricated goalie/skater category",
+    "sparse Hall usable",
+    "sparse no fabricated goalie/skater category",
+    "rookie Hall usable",
+    "rookie no fabricated goalie/skater category",
+    "dynamic-context Hall uses page player",
+    "configured competition remains locked in Hall",
+    "disabled tab makes no achievement request",
+    "disabled published feature rejects direct API",
+    "feature publication restores Hall",
+    "reduced motion disables badge animation",
+    "no browser errors"
+  ],
+  "errors": [],
+  "passed": true
+}

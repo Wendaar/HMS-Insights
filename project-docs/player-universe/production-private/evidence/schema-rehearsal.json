@@ -1,0 +1,69 @@
+{
+  "environment": "Existing local PGlite test harness; no remote database or project created",
+  "passed": true,
+  "files": [
+    "006_tool_instances.sql",
+    "007_pregame_rankings.sql",
+    "010_player_intelligence.sql",
+    "011_player_performance.sql",
+    "012_player_hockey.sql",
+    "013_player_achievements.sql"
+  ],
+  "hashes": {
+    "006_tool_instances.sql": "9b5fb0d67eb8699c77c39c57a1e2fed6db73a95bbcd202fd1cdce056288c8697",
+    "007_pregame_rankings.sql": "374f2721bc2cdef839bebf6a3322c87e6c9e20463e1ec122a73e6ae974f3fa53",
+    "010_player_intelligence.sql": "85e0a81329c0c7194a49ddf377feae788a23254649a81501e38d37e40570577f",
+    "011_player_performance.sql": "b70f9ecf2a05807f5a926aa51960a7e37a638d798ef23c0be2d5ede9366fb93e",
+    "012_player_hockey.sql": "74e7fad2672fe49f9a7ac5cd23fec6b71fbc90ec469279e8a63a0d46165b2a9e",
+    "013_player_achievements.sql": "b63177841714230e95ac65cd57400a4a16dcc08505c0493f962c971abb0ba072"
+  },
+  "hashAlgorithm": "SHA-256 of UTF-8 SQL with LF line endings",
+  "canonicalUnchanged": true,
+  "noEagerBackfill": true,
+  "canonicalDeleteRollbackPreserved": true,
+  "triggers": [
+    {
+      "tgname": "player_achievement_editorial_changed",
+      "tgdeferrable": false,
+      "tginitdeferred": false
+    },
+    {
+      "tgname": "player_intelligence_child_changed",
+      "tgdeferrable": true,
+      "tginitdeferred": true
+    },
+    {
+      "tgname": "player_intelligence_child_changed",
+      "tgdeferrable": true,
+      "tginitdeferred": true
+    },
+    {
+      "tgname": "player_intelligence_child_changed",
+      "tgdeferrable": true,
+      "tginitdeferred": true
+    },
+    {
+      "tgname": "player_intelligence_fact_dirty",
+      "tgdeferrable": false,
+      "tginitdeferred": false
+    },
+    {
+      "tgname": "player_intelligence_game_changed",
+      "tgdeferrable": true,
+      "tginitdeferred": true
+    },
+    {
+      "tgname": "player_intelligence_hockey_changed",
+      "tgdeferrable": false,
+      "tginitdeferred": false
+    },
+    {
+      "tgname": "player_intelligence_owner",
+      "tgdeferrable": false,
+      "tginitdeferred": false
+    }
+  ],
+  "productionWrites": 0,
+  "closing009": "Excluded; #82 separate, no dependency",
+  "limitations": "Not a production snapshot restore or a production storage/lock-time measurement"
+}

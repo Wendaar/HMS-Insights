@@ -1,0 +1,35 @@
+# Capacity, backpressure and cost decision
+
+No aggressive hosted load was run in this revision. Existing PR #95 evidence remains immutable in `../evidence/`. The isolated500 model is a **paced local simulation**, not production burst proof: 500 synthetic players/1 shared synthetic game, 1,500 requests over60 seconds, actual dispatcher/SQL via in-process driver; Windows TCP burst was unavailable. Abrupt500 same/distinct player arrivals produced12 successes and488 HTTP429 under the inherited guard. Prior hosted ramps10/25/50 returned200 but do not certify hundreds arriving immediately. No claim of production500 readiness.
+
+## Current safeguards and gaps
+
+| Area | Verified implementation | Before wider launch |
+| --- | --- | --- |
+| Serving admission | `players-handler.js`:12 active/org,24/process, immediate429 + Retry-After:1, counter release in finally. Shared across actions; process-local, not global tenant quota. | Keep protections. Measure instance scaling, mixed org contention and DB headroom; distinguish429 from correctness failures. |
+| Browser fanout | Shared two-slot player queue; bounded pages, abort stale queued/in-flight requests; modules use prepared data, categories reuse Hall batch. | No cross-tab/distributed dedup guarantee. Existing per-render/module reuse is not a shared response cache. |
+| Retries | Client currently throws429; it does not consume Retry-After or jitter/retry automatically. Prep jobs do exponential+jitter retry, stop after5 and explicit resume. | Before wider beta, test GET-only max2 retries, honor bounded Retry-After +random250–1000ms, total wait<=5s, cancel on player/scope change, never retry401/404/POST. Recommendation only; not silently installed here. Retain manual retry. |
+| Database | Neon HTTP queries, not a local unbounded pg connection pool; Preview wrapper one transaction/logical query + SET LOCAL. Prior max_connections901 with3 visible app sessions is a point observation, not available app quota. | Get actual shared project/role/compute/pool limits from operator dashboard; reserve existing app capacity and cap prep worker1. Cold autosuspend/network adds latency. |
+| Prepared response | Public GET SELECT-only, version/generation/publication checked; no-store. Hall normally2 logicalSELECTs; detail3; payload<=60KB. | Never cache policy-blind JSON in CDN. If adding prepared immutable body cache, key org/person/scope/generations/rule; check current publication/config authority on every serve, bound memory and purge on invalidation. Do not invent a revocation-safe TTL without measuring. |
+| Static assets | Shipped local JS/CSS/fonts/SVG; Vercel static delivery. Unfingerprinted assets do not have a new custom year-long immutable header in this revision. | Use build/content-hashed URLs before long immutable caching. Verify ETag/cache headers per asset; never apply public caching to management/protected/JSON. |
+
+## Evidence and budget interpretation
+
+PR #95: prepared Hall uses two logicalSELECTs/transactions (four physical SQL including schema setup); indexed occurrence detail adds one. Its paced1,500 requests used4,000 logicalSELECTs/transactions, no business writes/HMS/GitHub requests. Hosted ramps had clientp95~608–822ms and serverp95~281–354ms, separate from cold-instance samples. Persistent separate-process storage and indexed lookup plan passed. Local500 preparation measured1,402 logicalqueries,802 write-containing statements,6,000 scope rows and2,000 evidence rows in~8.86s; not a hosted duration forecast. Resource evidence includes actual table bytes and process CPU; billed Vercel CPU/memory, Neon CU-hours and attributed transfer were **not available** through the app role. Latency is not billed CPU.
+
+Reviewed official rates 2026-12-03: Frankfurt Vercel activeCPU $0.184/hour and memory $0.0152/GB-hour, invocation example $0.60/million; billing depends on shared instance lifetime/concurrency. [Vercel documentation](https://vercel.com/docs/functions/usage-and-pricing). Neon public Launch rates $0.106/CU-hour and $0.35/GB-month; the existing managed `launch_v3` integration may have different effective terms. [Neon pricing](https://neon.com/pricing). No new plan/service was created.
+
+Illustrative serving-only scenario retained from PR #95:1,500 reads ×5–25ms activeCPU,2GB ×0.3–1s unshared elapsed/read → Vercel ~$0.0051–0.0155. Neon0.25–2CU for6min → ~$0.00265–0.0212. These are assumptions, not invoices/capacity guarantees; exclude base plan, credits, idle compute, assets/egress, retries, identity/profile/detail requests and taxes.
+
+For the [verified408-person preparation](PRODUCTION-PLAN.md), assume2–8min wall time,2GB shared worker memory,5–30s activeCPU total,~82 invocations: illustrative Vercel ~$0.0013–0.0056; Neon0.25–2CU for2–8min ~$0.0009–0.0283;88–220MB storage allowance ~$0.031–0.077/month at public Launch storage rate. These estimates exclude imports/base drain/rankings/transfer/idle/base fees and are not an approved spend. Local657ms calculation must not be used as hosted billing evidence. Whole-league cost remains unknown until authorized census and measured pilot. For actual costs, operator exports time-bounded Vercel route invocations/activeCPU/provisioned-memory/transfer and Neon compute/autosuspend/storage/transfer; subtract shared baseline, identify retries and retain dashboard plan/rate snapshot. Do not copy billing/admin keys into Preview.
+
+## Safe future load stages (approval required)
+
+Owner/operator must first approve request count, duration, region, concurrent users, dollar/compute cap and monitoring owner. No scheduled run is created by this document.
+
+1. Isolated correctness: one cold read,10 sequential warm reads, current SQL plan and policy-revocation test. No public prep/upstream allowed.
+2. Small closed cohort:5 then10 concurrent visitors; include profile, Hall, one detail, switching/abort. Wait/review between stages, record429 and retry amplification.
+3. If stable:25 then50 bounded arrivals over60s. Record actual Vercel instance count/CPU/memory, DB transactions/connections/CU, payload transfer, backlog and existing-app health.
+4. Only with renewed explicit quota/budget:100→250→500 distinct arrivals, specify paced and abrupt scenarios separately. Do not erase429s by reporting only successes; require approved bounded client retry recovery and publish total time-to-usable-profile.
+
+Stop immediately for cross-org/private exposure, writes/upstream on visitor read, stale generation/revocation failure, resource cap reached, existing-app regression or unreconciled canonical changes. Stop the next stage on any5xx,429>1%, successful serverp95>500ms, clientp95>2s, payload>60KB, DB connections above the operator-reserved cap or Neon sustainedCPU>70%. One cold-start sample may exceed warm budget; report separately, never average away. Adjust thresholds only with explicit evidence/approval. Roll back exposure via the scoped controls in the production plan; preserve canonical data. Burst readiness and production GO remain unproven.

@@ -299,7 +299,7 @@ export function normalizeHmsGame(gameEventsResponse, lineupResponse, gameDetailR
   normalized.eventSnapshot = buildEventSnapshot(normalized, groupedEvents, players, penaltyMinutes);
   normalized.eventSnapshot.branding=hmsMediaContext({Phase:phase,Group:group,Season:season,Competition:competition,Organization:gameResponse.Organization,Venue:gameResponse.Venue??lineupResponse.Venue});
   normalized.eventSnapshot.faceoffs = faceoffSnapshot(gameEventsResponse, gameDetailResponse, publicMetadata, normalized, players);
-  normalized.eventSnapshot.roster=[...players.values()].map(p=>({id:p.playerId,teamId:p.teamId,isGoalie:p.isGoalie,...(p.position?{position:p.position}:{})}));
+  normalized.eventSnapshot.roster=[...players.values()].map(p=>({id:p.playerId,teamId:p.teamId,isGoalie:p.isGoalie,name:p.playerName,number:p.number,imageUrl:p.playerImageUrl,...(p.position?{position:p.position}:{})}));
   normalized.eventSnapshot.jerseyColors={home:jerseyColor(gameResponse.homeJerseyColor),away:jerseyColor(gameResponse.awayJerseyColor)};
   normalized.eventSnapshot.media = { albumUrl: flickrAlbum(gameResponse.flickrAlbum)
     ?? (publicMetadata?.gameId?.toLowerCase()===gameId.toLowerCase()?flickrAlbum(publicMetadata.flickrAlbum):null) };

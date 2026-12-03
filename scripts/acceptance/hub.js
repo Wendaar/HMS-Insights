@@ -1,0 +1,5 @@
+import {mountWidget} from '/widgets/renderers.js';
+const manifest=await(await fetch('/_acceptance/profiles.json')).json();
+const list=document.querySelector('#profiles');for(const p of manifest.filter(p=>!p.private)){const a=document.createElement('a');a.href=p.url;a.textContent=`${p.org.toUpperCase()} · ${p.name} — ${p.scenario}`;list.append(a);}
+const select=document.querySelector('#player');for(const p of manifest.filter(p=>p.org==='v2a'&&!p.private)){select.add(new Option(p.name,p.playerId));}
+document.querySelector('#context').onclick=async e=>{e.target.disabled=true;try{const r=await fetch('/api/portal?org=v2a&action=public');if(!r.ok)throw Error();const d=await r.json(),widget=d.config.widgets.find(w=>w.widgetInstanceId==='v2c0-context');if(!widget)throw Error();await mountWidget(document.querySelector('#dynamic'),{...widget,role:manifest.find(p=>p.org==='v2a'&&p.playerId===select.value)?.role??widget.role},{org:'v2a',lang:'en',pageContext:{playerId:select.value}});}catch{document.querySelector('#dynamic').textContent='Context widget unavailable. Retry with the button / Náhled není dostupný. Zkuste tlačítko znovu.';}finally{e.target.disabled=false;}};

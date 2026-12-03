@@ -13,7 +13,7 @@ export function createPublicPortalHandler(options={}){
   if(!actions.includes(action))return fail(400,'Neznámá operace.');
   const method=['save','publish','pause'].includes(action)?'POST':'GET';
   if(req.method!==method){res.setHeader('allow',method);return fail(405,'Nepovolená metoda.');}
-  if(action==='organizations')return res.status(200).json({organizations:publicOrganizations(env)});
+  if(action==='organizations')return res.status(200).json({organizations:publicOrganizations(env).map(o=>({...o,...(env.HMS_PLAYER_ACCEPTANCE==='1'&&env.VERCEL_ENV==='preview'&&['PHM','EUCHL','V2A'].includes(o.code)?{fixtureDataAvailable:true}:{})}))});
   let org;try{org=organizationEntry(q.org,env);}catch{return fail(404,'Neznámá organizace.');}
   const secret=env[`HMS_${org.code}_PORTAL_ADMIN_SECRET`]||env[`HMS_${org.code}_TOOLS_ADMIN_SECRET`]||env[`HMS_${org.code}_WEBHOOK_SECRET`]||(org.code==='PHM'?env.HMS_WEBHOOK_SECRET:null);
   if(['catalog','widget-catalog','manage','save','publish','pause','preview','preview-data'].includes(action)){
@@ -57,7 +57,8 @@ export function createPublicPortalHandler(options={}){
     return res.status(200).json({org:{code:org.code,slug:org.slug,name:org.name},path,config:publicConfig,seasons,season,branding,publishedAt:instance.publishedAt,preview});
    }
    let data={};
-   if(section==='extras')data={html:config.extras};
+   if(section==='players')data={native:'players'};
+   else if(section==='extras')data={html:config.extras};
    else if(['teams','venues','system'].includes(section)){
     const directory=await(options.portalDirectory??portalDirectory)(org.code,season.seasonId,options);
     data=section==='teams'?{teams:directory.teams,groups:directory.groups,teamCount:directory.membershipComplete===false?null:directory.teamCount??directory.teams.length,membershipComplete:directory.membershipComplete,source:directory.source}:section==='venues'?{venues:directory.venues,source:directory.venuesSource??directory.source}:{groups:directory.groups,membershipComplete:directory.membershipComplete,source:directory.source};

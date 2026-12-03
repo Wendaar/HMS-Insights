@@ -1,0 +1,30 @@
+{
+  "database": "hms_preview",
+  "role": "hms_preview_app",
+  "results": [
+    {
+      "order": [
+        "009",
+        "010",
+        "011",
+        "012"
+      ],
+      "allStatementsExecuted": true,
+      "rolledBack": true,
+      "schemaRemoved": true
+    },
+    {
+      "order": [
+        "010",
+        "009",
+        "011",
+        "012"
+      ],
+      "allStatementsExecuted": true,
+      "rolledBack": true,
+      "schemaRemoved": true
+    }
+  ],
+  "productionTouched": false,
+  "activeAcceptanceSchemaTouched": false
+}

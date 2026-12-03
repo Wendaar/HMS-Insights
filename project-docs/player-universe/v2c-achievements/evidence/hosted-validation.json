@@ -1,0 +1,928 @@
+{
+  "base": "https://hms-insights-preview-42z2152rq-wendaar.vercel.app",
+  "checks": [
+    "prepared Hall batch",
+    "bounded payload",
+    "synthetic official assignments deduplicated",
+    "HMS awards unavailable rather than false zero",
+    "published synthetic editorial selection distinct",
+    "original V2c0 widget not silently enabled",
+    "hidden player remains hidden",
+    "foreign organization rejected",
+    "detail bounded",
+    "source families remain distinct",
+    "six category gateways",
+    "persistent player search",
+    "dedicated Hall hides overview",
+    "featured badges maximum four",
+    "no celebration on first visit",
+    "local hall artwork loaded",
+    "no overflow 1280",
+    "no overflow 768",
+    "featured shelf stays one mobile row 390",
+    "no overflow 390",
+    "featured shelf stays one mobile row 360",
+    "no overflow 360",
+    "internal category clubs",
+    "internal category awards",
+    "internal category allstars",
+    "internal category games",
+    "internal category special",
+    "internal category next",
+    "attained tier shown",
+    "60 tier retained",
+    "dismissible demo celebration",
+    "celebration dismissed",
+    "shareable detail URL",
+    "browser Back restores detail",
+    "Overview restored",
+    "fixed widget Hall works",
+    "search widget Hall works",
+    "actual narrow iframe Hall",
+    "Site Builder achievement opt-in saved",
+    "Site Builder families configurable",
+    "hosted ramp 10 zero upstream",
+    "hosted ramp 25 zero upstream",
+    "hosted ramp 50 zero upstream",
+    "no browser errors"
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "concurrency": 10,
+      "results": [
+        {
+          "status": 200,
+          "ms": 604.6398999999983,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=280.6, db;dur=280.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 615.5247999999992,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=277.3, db;dur=276.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 526.0987999999998,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=247.5, db;dur=247.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 528.2510999999977,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=235.9, db;dur=235.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 527.9716000000008,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=223.3, db;dur=222.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 503.88170000000173,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=279.9, db;dur=279.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 510.8423999999977,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=272.7, db;dur=272.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 514.7177999999985,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=267.2, db;dur=266.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 518.9269000000022,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=255.7, db;dur=255.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 607.0096000000012,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=263.6, db;dur=262.1",
+          "upstream": 0
+        }
+      ]
+    },
+    {
+      "concurrency": 25,
+      "results": [
+        {
+          "status": 200,
+          "ms": 574.970699999998,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=346.5, db;dur=345.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 452.82410000000164,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=289.3, db;dur=285.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 503.6836000000003,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=285.7, db;dur=284.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 520.4308000000019,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=285.3, db;dur=284.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 499.39820000000327,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=288.6, db;dur=283.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 527.1761000000006,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=346.7, db;dur=345.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 438.46740000000136,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=196.7, db;dur=196.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 443.7332999999999,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=194.8, db;dur=194.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 526.4868999999999,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=276.1, db;dur=275.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 443.5652999999984,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=194.9, db;dur=194.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 788.3054999999986,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=277.6, db;dur=276.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 584.8415999999997,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=197.0, db;dur=196.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 824.6415000000015,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=194.9, db;dur=193.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 572.0049999999974,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=195.5, db;dur=194.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 785.569099999997,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=272.5, db;dur=271.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 795.5889000000025,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=277.2, db;dur=276.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 582.6232000000018,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=217.5, db;dur=216.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 821.6827000000012,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=195.4, db;dur=194.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 813.8773000000001,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=192.9, db;dur=192.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 807.1989999999969,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=195.1, db;dur=194.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 568.0751999999993,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=205.1, db;dur=204.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 562.4821999999986,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=197.1, db;dur=195.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 811.9762999999984,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=200.5, db;dur=199.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 582.3802999999971,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=194.5, db;dur=194.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 818.0469999999987,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=192.7, db;dur=191.4",
+          "upstream": 0
+        }
+      ]
+    },
+    {
+      "concurrency": 50,
+      "results": [
+        {
+          "status": 200,
+          "ms": 483.03180000000066,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=285.3, db;dur=281.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 523.1165000000001,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=300.1, db;dur=299.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 575.5017999999982,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=358.4, db;dur=357.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 482.42589999999836,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=283.3, db;dur=282.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 507.40300000000207,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=289.8, db;dur=284.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 454.8120000000017,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=283.2, db;dur=279.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 482.82280000000173,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=281.7, db;dur=276.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 507.19720000000234,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=281.1, db;dur=280.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 487.608400000001,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=283.5, db;dur=279.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 476.8961999999992,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=280.6, db;dur=279.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 410.16460000000006,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=194.5, db;dur=193.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 557.6677999999993,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=341.2, db;dur=340.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 585.8914000000004,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=345.0, db;dur=344.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 373.0175999999992,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=195.2, db;dur=194.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 591.9333000000006,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=354.0, db;dur=353.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 492.0308999999979,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=285.0, db;dur=280.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 410.0517,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=193.3, db;dur=192.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 497.97739999999976,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=280.9, db;dur=279.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 563.4716000000008,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=336.4, db;dur=335.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 585.5298999999977,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=338.5, db;dur=337.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 487.3569000000025,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "true",
+          "serverTiming": "app;dur=283.7, db;dur=279.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 563.3037000000004,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=327.1, db;dur=326.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 497.7092999999986,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=284.7, db;dur=283.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 591.4085000000014,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=370.8, db;dur=370.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 580.3114999999998,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=337.1, db;dur=336.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 591.6798999999992,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=230.5, db;dur=229.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 598.944099999997,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=254.2, db;dur=253.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 597.7794000000031,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=233.4, db;dur=232.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 597.9875999999967,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=220.9, db;dur=220.1",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 597.8846000000012,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=210.8, db;dur=209.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 597.2581999999966,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=213.4, db;dur=212.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 589.0299000000014,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=224.3, db;dur=223.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 554.7415999999976,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=192.4, db;dur=191.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 596.0974000000024,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=211.3, db;dur=210.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 571.1051000000007,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=202.0, db;dur=201.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 595.704700000002,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=239.2, db;dur=238.0",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 595.4300000000003,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=227.2, db;dur=226.4",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 580.6575999999986,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=192.4, db;dur=191.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 606.8401000000013,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=243.3, db;dur=242.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 569.4696999999978,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=202.6, db;dur=201.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 594.2078000000001,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=224.6, db;dur=223.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 605.4275000000016,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=255.3, db;dur=254.5",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 592.9628999999986,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=216.1, db;dur=215.2",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 604.9841000000015,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=272.9, db;dur=271.3",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 609.3786,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=282.2, db;dur=280.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 621.3918999999987,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=221.9, db;dur=220.9",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 604.1343000000015,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=241.9, db;dur=240.8",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 603.7291000000005,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=245.0, db;dur=243.7",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 608.3617999999988,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=264.4, db;dur=262.6",
+          "upstream": 0
+        },
+        {
+          "status": 200,
+          "ms": 608.1682000000001,
+          "bytes": 10859,
+          "queries": 2,
+          "batches": 2,
+          "cold": "false",
+          "serverTiming": "app;dur=238.7, db;dur=237.5",
+          "upstream": 0
+        }
+      ]
+    }
+  ],
+  "initialRead": {
+    "status": 200,
+    "ms": 913.6134000000011,
+    "bytes": 10859,
+    "queries": 2,
+    "batches": 2,
+    "cold": "true",
+    "serverTiming": "app;dur=206.1, db;dur=202.0",
+    "upstream": 0
+  },
+  "passed": true
+}

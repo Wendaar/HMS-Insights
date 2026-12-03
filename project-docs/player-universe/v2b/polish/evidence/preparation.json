@@ -1,0 +1,14 @@
+{
+  "model": "player-performance-v2b.2",
+  "queued": 483,
+  "prepared": 483,
+  "ms": 243662,
+  "sourceReads": 0,
+  "migrations": 0,
+  "canonicalFactsUnchanged": true,
+  "publicationPoliciesUnchanged": true,
+  "siteConfigurationsUnchanged": true,
+  "logos": {
+    "games_with_venue_logo": 0
+  }
+}

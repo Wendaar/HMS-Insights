@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-02T23:41:32.382Z",
+  "project": {
+    "id": "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw",
+    "name": "hms-insights",
+    "productionId": "dpl_4WWsX3hcZxcPvSVxiZwjeiNMuEMM",
+    "sha": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+    "crons": [
+      {
+        "host": "hms-insights-34cpgyo9r-wendaar.vercel.app",
+        "path": "/api/cron/pregame-rankings",
+        "schedule": "0 23 * * *"
+      },
+      {
+        "host": "hms-insights-34cpgyo9r-wendaar.vercel.app",
+        "path": "/api/cron/reminders",
+        "schedule": "15 6 * * *"
+      }
+    ]
+  },
+  "productionWriteCalls": 0,
+  "databaseAvailability": "Vercel sensitive environment value unavailable through authorized read API; DB census/metrics not performed"
+}

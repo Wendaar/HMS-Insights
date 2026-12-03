@@ -1,0 +1,73 @@
+{
+  "verifiedAtLocal": "2026-12-03 approximately 10:40 Europe/Prague",
+  "method": "Existing owner browser SSO -> Vercel Neon Query, Read-only enabled; actual PostgreSQL transaction_read_only=on. No DB credentials exported.",
+  "resource": {
+    "vercelProject": "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw",
+    "store": "store_Euwk0jwGOQteJUMm",
+    "name": "hms-insights-db",
+    "neonProject": "rapid-hall-67565588",
+    "branch": "br-purple-wind-b9g5jvjg",
+    "branchName": "main",
+    "commit": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+    "endpoint": "ep-solitary-frost-b9o3y9p6",
+    "database": "neondb",
+    "role": "neondb_owner",
+    "schema": "public"
+  },
+  "canonical": {
+    "databaseBytes": 21479424,
+    "phmGames": 335,
+    "phmSeasons": 2,
+    "phmSkaterIdentities": 1130,
+    "phmGoalieIdentities": 106,
+    "migrationLedger": "none",
+    "playerIntelligenceTables": 0
+  },
+  "cohort": {
+    "players": 5,
+    "observedContributions": 164,
+    "games": 107,
+    "totalCanonicalSkaterRows": 2405,
+    "totalCanonicalGoalieRows": 211,
+    "goalCollections": 107,
+    "penaltyCollections": 107,
+    "dateRange": [
+      "2026-09-01",
+      "2026-12-02"
+    ],
+    "ownerTeams": 2,
+    "upstreamImportsRequired": 0
+  },
+  "restore": {
+    "observedHistoryHours": 6,
+    "earliestAtObservation": "2026-12-03 04:40 Europe/Prague",
+    "manualSnapshots": 0,
+    "scheduleConfigured": false,
+    "restoreExecuted": false
+  },
+  "resources": {
+    "plan": "launch_v3",
+    "computeMinCU": 0.25,
+    "computeMaxCU": 8,
+    "scaleToZeroMinutes": 5,
+    "computePeriodHoursShown": 11,
+    "maxConnections": 901,
+    "activeSessionsAtRead": 1,
+    "poolerMaxClients": 10000,
+    "poolerMaxWaitSeconds": 0,
+    "ramPoint": {
+      "at": "2026-12-03 10:38:35 Europe/Prague",
+      "allocatedGB": 1.07,
+      "usedMB": 380.18,
+      "cachedMB": 349.74
+    },
+    "cpuPoint": {
+      "at": "2026-12-03 10:35:35 Europe/Prague",
+      "allocatedVCPU": 0.25,
+      "usedVCPU": 0.02
+    },
+    "notes": "Point observations, not launch capacity proof. Metrics export requires plan upgrade; no upgrade performed."
+  },
+  "domainWrites": 0,
+  "productionChanges": 0
+}

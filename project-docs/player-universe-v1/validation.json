@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-01",
+  "fullRegression": {
+    "tests": 674,
+    "passed": 674,
+    "failed": 0,
+    "node": "v24.22.3"
+  },
+  "browser": {
+    "passed": true,
+    "errors": [],
+    "initialDataRequests": 2,
+    "scenarios": [
+      "career",
+      "season",
+      "transfer",
+      "pagination",
+      "goalie",
+      "sparse",
+      "missing photo",
+      "foreign org",
+      "CS/EN",
+      "360px",
+      "390px",
+      "desktop",
+      "widget standalone",
+      "builder save/preview/publish",
+      "explicit publication/revocation"
+    ],
+    "realPublicReports": true,
+    "mobileLcpMs": 604,
+    "mobileNetwork": "4 Mbps down / 1 Mbps up / 80ms RTT; browser cache warm; no CPU throttling"
+  },
+  "performance": {
+    "environment": "local Windows Node/PGlite; cold restores a persistent cache in 20 separate Node processes; no Neon/network/platform cold-start claim",
+    "cases": [
+      {
+        "games": 1,
+        "warmProfile": {
+          "p50": 2.5187999999998283,
+          "p95": 4.944899999999961,
+          "max": 6.01279999999997
+        },
+        "warmLog": {
+          "p50": 7.509800000000041,
+          "p95": 9.574800000000096,
+          "max": 10.912399999999934
+        },
+        "sqlQueries": 600,
+        "profileReads": 200,
+        "logReads": 200,
+        "upstreamReads": 0,
+        "aggregationMs": 0.34120000000007167
+      },
+      {
+        "games": 100,
+        "warmProfile": {
+          "p50": 1.932299999999941,
+          "p95": 3.391300000000001,
+          "max": 4.220199999999977
+        },
+        "warmLog": {
+          "p50": 7.013899999999921,
+          "p95": 8.714300000000094,
+          "max": 9.809399999999869
+        },
+        "sqlQueries": 600,
+        "profileReads": 200,
+        "logReads": 200,
+        "upstreamReads": 0,
+        "aggregationMs": 4.066900000000032
+      },
+      {
+        "games": 1000,
+        "warmProfile": {
+          "p50": 1.8070000000002437,
+          "p95": 3.096599999999853,
+          "max": 3.792500000000018
+        },
+        "warmLog": {
+          "p50": 8.028099999999995,
+          "p95": 10.169300000000021,
+          "max": 10.938200000000052
+        },
+        "sqlQueries": 600,
+        "profileReads": 200,
+        "logReads": 200,
+        "upstreamReads": 0,
+        "aggregationMs": 19.040600000000268
+      }
+    ],
+    "coldProcess": {
+      "p50": 799.6779999999999,
+      "p95": 1050.8402999999998,
+      "max": 1050.8402999999998
+    },
+    "coldDatabaseAndFirstRead": {
+      "p50": 463.5714,
+      "p95": 715.7336,
+      "max": 715.7336
+    },
+    "officialPopulation": {
+      "rows": 20000,
+      "prepareMs": 2418.1885999999977,
+      "warm": {
+        "p50": 6.266999999999825,
+        "p95": 8.998999999999796,
+        "max": 11.32810000000245
+      },
+      "reads": 200,
+      "sqlQueries": 400,
+      "initialUpstreamReads": 1,
+      "warmUpstreamReads": 0
+    }
+  },
+  "publicEvidence": {
+    "readAt": "2026-12-01T17:01:11.745Z",
+    "basis": "two known public PHM reports and public published portal catalogs; not a full database/season census",
+    "games": [
+      {
+        "gameId": "f6321894-98ca-11f1-8bdf-ef2495d048f3",
+        "date": "2026-10-18",
+        "players": 23,
+        "goalies": 2,
+        "portraits": 23,
+        "provenance": {
+          "source": "HMS",
+          "updatedAt": "2026-10-27T16:30:03.548+00:00",
+          "score": "stored-hms-result",
+          "statistics": "recorded-events",
+          "eventCoverage": "matches-result",
+          "timelineAvailable": true,
+          "scoreWasOverridden": false
+        }
+      },
+      {
+        "gameId": "f6312e3a-98ca-11f1-8bdf-ef2495d048f3",
+        "date": "2026-09-17",
+        "players": 23,
+        "goalies": 2,
+        "portraits": 21,
+        "provenance": {
+          "source": "HMS",
+          "updatedAt": "2026-10-27T16:23:58.242+00:00",
+          "score": "stored-hms-result",
+          "statistics": "recorded-events",
+          "eventCoverage": "matches-result",
+          "timelineAvailable": true,
+          "scoreWasOverridden": false
+        }
+      }
+    ],
+    "catalogs": [
+      {
+        "org": "phm",
+        "status": 200,
+        "seasons": [
+          {
+            "seasonId": "e6134160-47cf-11f1-a223-bfdfbdd3a64b",
+            "competitionId": "c7c0bb15-5d29-415d-851e-5d777c6cc621",
+            "name": "PHM Cup · 2026-2027"
+          }
+        ]
+      },
+      {
+        "org": "euchl",
+        "status": 200,
+        "seasons": [
+          {
+            "seasonId": "4b913940-c4fb-11f1-8ad4-9967cdc84598",
+            "competitionId": "5ca3de60-c4f9-11f1-8ad4-9967cdc84598",
+            "name": "European Union College Hockey League · 2026-2027"
+          }
+        ]
+      }
+    ]
+  }
+}

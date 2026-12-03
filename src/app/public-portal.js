@@ -1,4 +1,4 @@
-import {portalWidgets} from '../../public/widgets/definitions.js';
+import {portalWidgets,normalizePlayersPage} from '../../public/widgets/definitions.js';
 import {neon} from '@neondatabase/serverless';
 import {organizationConfig} from './organizations.js';
 import {isGameId} from '../domain/game-summary.js';
@@ -8,7 +8,7 @@ import {fetchOrganization,fetchGameDetail,hmsConfigFromEnv} from '../hms/client.
 import {loadPortalHmsCatalog} from './portal-hms-catalog.js';
 import {loadPortalHmsDirectory} from './portal-hms-directory.js';
 
-export const portalSections=['home','venues','rules','system','teams','standings','statistics','goalies','disciplinaries','games','insights','comparison','extras'];
+export const portalSections=['home','venues','rules','system','teams','standings','statistics','goalies','disciplinaries','games','insights','comparison','extras','players'];
 const text=(v,max=160)=>typeof v==='string'?v.trim().slice(0,max):'';
 const id=v=>isGameId(v)?v.toLowerCase():null;
 const color=v=>/^#[a-f0-9]{6}$/i.test(v??'')?v:null;
@@ -24,7 +24,7 @@ export function portalSettings(input){
  if(!/^#[a-f0-9]{6}$/i.test(input.color??''))throw new TypeError('color');
  if(input.logoUrl&&!safePortalUrl(input.logoUrl))throw new TypeError('logo');
  if(typeof input.extras!=='string'||input.extras.length>30000)throw new TypeError('extras');
- return {title:input.title.trim(),description:text(input.description,600),color:input.color,logoUrl:safePortalUrl(input.logoUrl),seasonIds,defaultSeasonId:id(input.defaultSeasonId),sections:input.sections,lang:input.lang==='en'?'en':'cs',extras:input.extras,widgets:portalWidgets(input)};
+ return {title:input.title.trim(),description:text(input.description,600),color:input.color,logoUrl:safePortalUrl(input.logoUrl),seasonIds,defaultSeasonId:id(input.defaultSeasonId),sections:input.sections,lang:input.lang==='en'?'en':'cs',extras:input.extras,widgets:portalWidgets(input),...(input.playersPage||input.sections.includes('players')?{playersPage:normalizePlayersPage(input.playersPage??{})}:{})};
 }
 export async function portalCatalog(org,options={}){
  const config=organizationConfig(org,options.env??process.env);
@@ -75,7 +75,7 @@ export async function validatePortalSeasons(org,settings,options={}){
  const catalog=await(options.portalCatalog??portalCatalog)(org,options);
  if(!settings.seasonIds.every(s=>catalog.items.some(i=>i.seasonId===s)))throw new TypeError('foreign season');
  const organization=organizationConfig(org,options.env??process.env);
- for(const widget of settings.widgets??[]){
+ for(const widget of [...(settings.widgets??[]),...(settings.playersPage?[settings.playersPage]:[])]){
   const scope=widget.scope??{};
   if(scope.organisationId&&scope.organisationId!==organization.id.toLowerCase())throw new TypeError('foreign widget organisation');
   if(scope.seasonId&&!settings.seasonIds.includes(scope.seasonId))throw new TypeError('unpublished widget season');

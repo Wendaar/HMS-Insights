@@ -1,0 +1,374 @@
+{
+  "at": "2026-12-02T23:43:28.795Z",
+  "base": "https://public.heromanagementsystem.com",
+  "probes": [
+    {
+      "path": "/api/portal?org=phm&action=public",
+      "status": 200,
+      "ms": 1076.8922,
+      "bytes": 3539,
+      "contentType": "application/json; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "358efd178ad5802642925792a73652e9b20dfbefe550238d6fa768bb3805156b"
+    },
+    {
+      "path": "/api/portal?org=euchl&action=public",
+      "status": 200,
+      "ms": 286.9451999999999,
+      "bytes": 2732,
+      "contentType": "application/json; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "00e8ff2e2bdd13fd006a80f10f14197c5ea7774733f2573ae4868a1696d7e86a"
+    },
+    {
+      "path": "/api/portal?org=yhg&action=public",
+      "status": 200,
+      "ms": 318.4868999999999,
+      "bytes": 2643,
+      "contentType": "application/json; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "be5eaee898fa84cddab4060ff4cc7cc52b7dba612134754d4b70c189bfb30b0a"
+    },
+    {
+      "path": "/widgets/index.html",
+      "status": 404,
+      "ms": 31.171499999999924,
+      "bytes": 79,
+      "contentType": "text/plain; charset=utf-8",
+      "frame": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'self'; frame-ancestors *",
+      "hash": "fb188a2e6aa41e2075cf3524aa98a43f1bd211aa992502891ec5d9590f92b789"
+    },
+    {
+      "path": "/team-comparison/?org=phm",
+      "status": 200,
+      "ms": 276.19769999999994,
+      "bytes": 4423,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "ba81f59d19e95e65da1a669fb0c570cdef87dfd7b23afc624ae073ff77e94d60"
+    },
+    {
+      "path": "/team-comparison/app.js",
+      "status": 200,
+      "ms": 40.03820000000019,
+      "bytes": 21517,
+      "contentType": "application/javascript; charset=utf-8",
+      "frame": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' blob: https://prod-hms-wootera.s3.eu-central-1.amazonaws.com https://hockeymanagementsystem.s3.amazonaws.com; base-uri 'none'; form-action 'self'; frame-ancestors *",
+      "hash": "f8cddb7bbacbdbb23b2f9f2ff879c8959665e0aafdc56cb686e3d831056e6cb0"
+    },
+    {
+      "path": "/games/?org=phm",
+      "status": 200,
+      "ms": 241.57369999999992,
+      "bytes": 2878,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "7305278165805d37657c149e827faefbccd6d948105a0da665fd9e16cb42a631"
+    },
+    {
+      "path": "/game-report-media.js",
+      "status": 200,
+      "ms": 27.559999999999945,
+      "bytes": 1264,
+      "contentType": "application/javascript; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "3de5f47b11c83b9858e1aa7863a22cd5bf099f9410c3102d3f677f1b77002ed5"
+    },
+    {
+      "path": "/broadcast/v2.html?org=phm",
+      "status": 200,
+      "ms": 158.69309999999996,
+      "bytes": 476,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "04e7107f04d224d870bd4e22545a75bbfc893e3dec291d95e9e268ee79f742b3"
+    },
+    {
+      "path": "/studio/phm",
+      "status": 200,
+      "ms": 55.589300000000094,
+      "bytes": 7681,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "94f7f80c3215b65624f6a09116fc9b477fc9c6d1574650620ed7a21f1829498e"
+    },
+    {
+      "path": "/insights/phm",
+      "status": 404,
+      "ms": 24.27260000000024,
+      "bytes": 79,
+      "contentType": "text/plain; charset=utf-8",
+      "frame": null,
+      "csp": null,
+      "hash": "7927efebb46fdb916ec448587d4360c97e011bdef01ade13882e6669a9aa525f"
+    },
+    {
+      "path": "/control",
+      "status": 200,
+      "ms": 27.2833999999998,
+      "bytes": 5980,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' https:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "hash": "ff703a4d196eb00bbb82962462bcfc15f5ea1def6e826ee656e79406bf8453c6"
+    },
+    {
+      "path": "/league/phm",
+      "status": 200,
+      "ms": 36.57699999999977,
+      "bytes": 811,
+      "contentType": "text/html; charset=utf-8",
+      "frame": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' https:; frame-src 'self' https://prod.hms.wootera.net; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "hash": "5ea02337d10decb0dcd158f9da811d796ce34b6ebafff7a7e22a8660be8cc442"
+    }
+  ],
+  "configs": [
+    {
+      "org": "phm",
+      "hash": "ca6b65de249d1b004d7ee63749d4301b4613f5561115b95a9da4c6d50d5d347a",
+      "sections": [
+        "home",
+        "venues",
+        "rules",
+        "system",
+        "teams",
+        "standings",
+        "statistics",
+        "goalies",
+        "disciplinaries",
+        "games",
+        "insights",
+        "comparison",
+        "extras"
+      ],
+      "widgets": [
+        {
+          "widgetInstanceId": "legacy-insights",
+          "widgetType": "insights",
+          "enabled": true,
+          "placement": "home",
+          "scope": {},
+          "layout": {
+            "section": "top",
+            "width": "full"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          }
+        },
+        {
+          "widgetInstanceId": "a0c66648-d929-4234-9771-3900b336a218",
+          "widgetType": "leaders",
+          "enabled": true,
+          "placement": "home",
+          "scope": {
+            "groupId": "81e70590-869b-11f1-bdd5-8958b510b6a2",
+            "phaseId": null,
+            "teamId": null
+          },
+          "layout": {
+            "section": "bottom",
+            "width": "third"
+          },
+          "display": {
+            "mode": "compact",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          },
+          "metric": "stars",
+          "limit": 5,
+          "allowPhaseSwitching": true
+        },
+        {
+          "widgetInstanceId": "20443ae4-19a6-4447-996d-f54cf420fa5f",
+          "widgetType": "leaders",
+          "enabled": true,
+          "placement": "home",
+          "scope": {},
+          "layout": {
+            "section": "bottom",
+            "width": "third"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          },
+          "metric": "shutouts",
+          "limit": 5,
+          "allowPhaseSwitching": true
+        },
+        {
+          "widgetInstanceId": "74a28f23-34e3-4652-a2ac-ea6845f8dd32",
+          "widgetType": "game-strip",
+          "enabled": true,
+          "placement": "home",
+          "scope": {
+            "seasonId": "e6134160-47cf-11f1-a223-bfdfbdd3a64b",
+            "competitionId": "c7c0bb15-5d29-415d-851e-5d777c6cc621",
+            "groupId": null,
+            "phaseId": null,
+            "teamId": null
+          },
+          "layout": {
+            "section": "top",
+            "width": "full"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          }
+        }
+      ],
+      "season": {
+        "seasonId": "e6134160-47cf-11f1-a223-bfdfbdd3a64b",
+        "competitionId": "c7c0bb15-5d29-415d-851e-5d777c6cc621",
+        "competition": "PHM Cup",
+        "season": "2026-2027",
+        "name": "PHM Cup · 2026-2027",
+        "sampleGameId": "f62d0f88-98ca-11f1-8bdf-ef2495d048f3",
+        "competitionLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Competition_PHM_CUP_jtMGOryGPVYr_cropped_md",
+        "seasonLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Season_20262027_jWfkscGUOj7Z_cropped_md",
+        "organizationLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Organization_PRAGUE_HOCKEY_MASTERS_FRnfh6Wff2ap_cropped_md"
+      }
+    },
+    {
+      "org": "euchl",
+      "hash": "3040a8fb6e1de7dd0080705247b0ad7f9e06c11c2df92dc753f5ac7353360aa9",
+      "sections": [
+        "home",
+        "teams",
+        "rules",
+        "games",
+        "standings",
+        "statistics",
+        "goalies",
+        "venues",
+        "system",
+        "insights",
+        "comparison",
+        "extras",
+        "disciplinaries"
+      ],
+      "widgets": [
+        {
+          "widgetInstanceId": "legacy-insights",
+          "widgetType": "insights",
+          "enabled": true,
+          "placement": "home",
+          "scope": {},
+          "layout": {
+            "section": "bottom",
+            "width": "full"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          }
+        }
+      ],
+      "season": {
+        "seasonId": "4b913940-c4fb-11f1-8ad4-9967cdc84598",
+        "competitionId": "5ca3de60-c4f9-11f1-8ad4-9967cdc84598",
+        "competition": "European Union College Hockey League",
+        "season": "2026-2027",
+        "name": "European Union College Hockey League · 2026-2027",
+        "sampleGameId": "7c1d5d40-d311-11f1-ae80-dfdb95bc11df",
+        "competitionLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Competition_EUROPEAN_UNION_COLLEGE_HOCKEY_LEAGUE_evpE7YuDHS8F_cropped_md",
+        "seasonLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Season_20262027_zYyFltwaBahc_cropped_md",
+        "organizationLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Organization_EUROPEAN_UNION_COLLEGE_HOCKEY_LEAGUE_C6iTGBKJq13z_cropped_md"
+      }
+    },
+    {
+      "org": "yhg",
+      "hash": "5b75a8783662eacabf18bf2c731006400d6f57e7f7f821ebe0e7a97896b1afe9",
+      "sections": [
+        "home",
+        "venues",
+        "system",
+        "teams",
+        "standings",
+        "statistics",
+        "goalies",
+        "disciplinaries",
+        "games",
+        "insights",
+        "comparison"
+      ],
+      "widgets": [
+        {
+          "widgetInstanceId": "legacy-insights",
+          "widgetType": "insights",
+          "enabled": true,
+          "placement": "home",
+          "scope": {},
+          "layout": {
+            "section": "bottom",
+            "width": "full"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          }
+        },
+        {
+          "widgetInstanceId": "13b16640-22bd-4812-96a4-8be00513c9e9",
+          "widgetType": "game-strip",
+          "enabled": true,
+          "placement": "home",
+          "scope": {
+            "seasonId": "f8900e80-d39e-11f1-8bc3-b7dbb7aa0efd",
+            "competitionId": "db9c8ec0-d39e-11f1-8bc3-b7dbb7aa0efd",
+            "groupId": null,
+            "phaseId": null,
+            "teamId": null
+          },
+          "layout": {
+            "section": "top",
+            "width": "full"
+          },
+          "display": {
+            "mode": "auto",
+            "showPlayerPhoto": true,
+            "showTeamLogo": true,
+            "showScopeBranding": true
+          }
+        }
+      ],
+      "season": {
+        "seasonId": "f8900e80-d39e-11f1-8bc3-b7dbb7aa0efd",
+        "competitionId": "db9c8ec0-d39e-11f1-8bc3-b7dbb7aa0efd",
+        "competition": "PRAGUE - NOVEMBER - 2026",
+        "season": "November 2026",
+        "name": "PRAGUE - NOVEMBER - 2026 · November 2026",
+        "sampleGameId": "7713bb90-df47-11f1-8c62-0d8fe8534d81",
+        "competitionLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Competition_PRAGUE__NOVEMBER__2026_wBAkOz1dqdYN_cropped_md",
+        "seasonLogoUrl": null,
+        "organizationLogoUrl": "https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Organization_YELLOW_HOCKEY_GAMES_I28d0p5fqian_cropped_md"
+      }
+    }
+  ],
+  "scope": "Bounded GET-only production baseline, not a census of customer websites/OBS URLs; no administration, publish or live channel actions."
+}

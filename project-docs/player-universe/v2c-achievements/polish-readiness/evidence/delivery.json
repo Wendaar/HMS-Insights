@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-02T23:20:52.833Z",
+  "deployment": {
+    "id": "dpl_GvgjmNb1NxWyBeASsbMk3MYR2KcX",
+    "url": "https://hms-insights-preview-eh2uy56ws-wendaar.vercel.app",
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "state": "READY",
+    "target": null,
+    "regions": [
+      "fra1"
+    ],
+    "functions": [
+      "__fn_team_awVceEr0sXBjtgN1GWiqcBkV-9f594b2f216ea66375d94d46007af80c8c__"
+    ],
+    "crons": []
+  },
+  "identity": {
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "name": "hms-insights-preview",
+    "protected": true,
+    "gitLinked": false,
+    "crons": 0,
+    "database": "hms_preview",
+    "user": "hms_preview_app",
+    "servingSchema": "pu_v1_acceptance",
+    "privilegedProductionCredentials": false
+  },
+  "productionInvariant": {
+    "passed": true,
+    "before": "567b642897761a34071dabe8eb4a54fc86683c1f4809ec57ad39a2fd098d0a93",
+    "after": "567b642897761a34071dabe8eb4a54fc86683c1f4809ec57ad39a2fd098d0a93"
+  },
+  "scope": {
+    "productionMutations": 0,
+    "migrations": 0,
+    "realPublicationChanges": 0,
+    "upstreamInventoryRequests": 0,
+    "aggressiveLoadTests": 0
+  },
+  "regression": {
+    "command": "node --test",
+    "passed": 717,
+    "failed": 0
+  },
+  "hostedChecks": 45,
+  "visualChecks": 9
+}

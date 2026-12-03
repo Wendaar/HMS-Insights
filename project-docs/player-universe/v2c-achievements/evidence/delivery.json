@@ -1,0 +1,23 @@
+{
+  "base": "https://hms-insights-preview-42z2152rq-wendaar.vercel.app",
+  "tests": {
+    "total": 715,
+    "passed": 715
+  },
+  "hostedChecks": 107,
+  "allSuitesPassed": true,
+  "productionUnchanged": true,
+  "factsUnchanged": true,
+  "publicationPoliciesUnchanged": true,
+  "PHMEUCHLUnchanged": true,
+  "existingUserV2AWidgetsUnchanged": true,
+  "referenceBytesUnchanged": true,
+  "servingSourceMatched": true,
+  "temporaryBypassesRevoked": 6,
+  "SSOProtectionRetained": true,
+  "previewOnlyMigration": "013_player_achievements.sql",
+  "productionMigrations": 0,
+  "newServices": 0,
+  "ownerAcceptance": "pending",
+  "productionReadiness": "NO-GO: source/policy and capacity/account-observability prerequisites"
+}

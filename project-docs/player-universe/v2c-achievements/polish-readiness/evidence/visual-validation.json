@@ -1,0 +1,133 @@
+{
+  "base": "https://hms-insights-preview-eh2uy56ws-wendaar.vercel.app",
+  "checks": [
+    ".ag-door hover contrast >=4.5",
+    ".ag-primary hover contrast >=4.5",
+    ".ag-tabs button hover contrast >=4.5",
+    ".ag-shelf button hover contrast >=4.5",
+    ".ag-near hover contrast >=4.5",
+    "collection hover contrast >=4.5",
+    "keyboard focus-visible",
+    "12 badge variants centered and long thresholds contained",
+    "size variants differ"
+  ],
+  "contrasts": [
+    {
+      "selector": ".ag-door",
+      "ratio": 10.209308413660285,
+      "fg": "rgb(242, 245, 247)",
+      "bg": "rgb(38, 62, 77)"
+    },
+    {
+      "selector": ".ag-primary",
+      "ratio": 10.575349235292094,
+      "fg": "rgb(21, 35, 47)",
+      "bg": "rgb(240, 206, 136)"
+    },
+    {
+      "selector": ".ag-tabs button",
+      "ratio": 10.209308413660285,
+      "fg": "rgb(242, 245, 247)",
+      "bg": "rgb(38, 62, 77)"
+    },
+    {
+      "selector": ".ag-shelf button",
+      "ratio": 10.209308413660285,
+      "fg": "rgb(242, 245, 247)",
+      "bg": "rgb(38, 62, 77)"
+    },
+    {
+      "selector": ".ag-near",
+      "ratio": 10.209308413660285,
+      "fg": "rgb(242, 245, 247)",
+      "bg": "rgb(38, 62, 77)"
+    }
+  ],
+  "geometry": [
+    {
+      "size": "compact",
+      "state": "unlocked",
+      "width": 48,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "compact",
+      "state": "locked",
+      "width": 48,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "compact",
+      "state": "in-progress",
+      "width": 48,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "compact",
+      "state": "unavailable",
+      "width": 48,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "standard",
+      "state": "unlocked",
+      "width": 88,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "standard",
+      "state": "locked",
+      "width": 88,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "standard",
+      "state": "in-progress",
+      "width": 88,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "standard",
+      "state": "unavailable",
+      "width": 88,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "large",
+      "state": "unlocked",
+      "width": 148,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "large",
+      "state": "locked",
+      "width": 148,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "large",
+      "state": "in-progress",
+      "width": 148,
+      "centerError": 0,
+      "fits": true
+    },
+    {
+      "size": "large",
+      "state": "unavailable",
+      "width": 148,
+      "centerError": 0,
+      "fits": true
+    }
+  ],
+  "passed": true
+}
