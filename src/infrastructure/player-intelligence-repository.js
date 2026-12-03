@@ -6,6 +6,7 @@ export const playerNamespace=env=>env.VERCEL_ENV==='production'?'players':'playe
 export function playerRepository({env=process.env,sql}={}){
  const db=()=>sql??neon(env.DATABASE_URL),query=async(t,v=[])=>db().query(t,v),namespace=playerNamespace(env);
  return {
+  async catalog(org){return (await query("select draft from hms_tool_instances where tool='player-preparation' and organization=$1 and slug='scope-catalog'",[org]))[0]?.draft??null;},
   async state(org,player){return (await query(`select s.*,coalesce(p.public,false) as public,coalesce(p.portrait_allowed,false) as portrait_allowed,coalesce(p.revision,0) as policy_revision from player_intelligence_state s left join player_intelligence_publications p on p.organization_id=s.organization_id and p.player_id=s.player_id and p.namespace=$3 where s.organization_id=$1::uuid and s.player_id=$2::uuid`,[org,player,namespace]))[0]??null;},
   async search(org,q,{offset=0,limit=20,manage=false,scope={}}={}){
    return query(`select s.player_id,s.projection->'identity'->>'name' as name,m.fact->>'team' as team,m.role,m.fact->>'teamLogoUrl' as team_logo_url,m.fact->>'number' as number,m.fact->>'position' as position,s.projection->'identity'->>'portraitUrl' as portrait_url,coalesce(p.portrait_allowed,false) as portrait_allowed,coalesce(p.public,false) as public,coalesce(p.revision,0) as revision
