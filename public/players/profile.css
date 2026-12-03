@@ -8,3 +8,5 @@
 .player-universe{font-family:var(--hms-font-body)}.pu-breakdown td,.pu-breakdown thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.pu-breakdown tbody th{text-align:left}.player-universe .pu-result{font-weight:700}
 
 .pu-breakdown{min-width:640px}.pu-breakdown th:first-child{min-width:170px}
+
+.pu-manager [hidden]{display:none!important}

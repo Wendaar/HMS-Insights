@@ -3,17 +3,28 @@ import {organizationConfig} from '../app/organizations.js';
 import {hasBearerSecret} from '../security/bearer-secret.js';
 import {isGameId} from '../domain/game-summary.js';
 import {resolvePlayerWidget} from '../app/player-widget.js';
+import {playerAccessMode,hasPlayerOwnerAccess} from '../security/player-access.js';
+import {normalizePlayersPage,playerModuleIds} from '../../public/widgets/definitions.js';
 const pending=new Map();let totalPending=0;
 export function createPlayersHandler(options={}){
  const env=options.env??process.env,service=options.playerService??createPlayerIntelligence(options);
  return async(req,res)=>{
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');
   const q=req.query??{},action=q.action??'profile',fail=(code,error)=>res.status(code).json({error});
+  const mode=playerAccessMode(env);
+  res.setHeader('vary','Authorization');
+  if(mode==='off')return fail(404,'Player Universe is disabled.');
   const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
-  if(![...mutations,...reads].includes(action))return fail(400,'Unknown player action.');
+  if(![...mutations,...reads,'access'].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}
-  const preview=q.preview==='1',protectedRequest=preview||mutations.includes(action);
+  const owner=hasPlayerOwnerAccess(req,env,config);
+  if(action==='access')return res.status(200).json({mode,authorized:owner});
+  if(mode==='owner'&&!owner)return fail(401,'Player Universe owner access required.');
+  if(owner&&req.headers.origin){try{if(new URL(req.headers.origin).host!==req.headers.host)throw Error();}catch{return fail(403,'Invalid origin');}}
+  // Owner reads cannot activate public policy or run broad imports/destructive jobs.
+  if(owner&&mutations.includes(action)&&!['bootstrap','drain','prepare-achievements'].includes(action))return fail(403,'Public publication and destructive actions are disabled in owner mode.');
+  const preview=owner||q.preview==='1',protectedRequest=!owner&&(preview||mutations.includes(action));
   if(protectedRequest){
    const secret=playerSecret(config,env);if(!secret||!hasBearerSecret(req,secret))return fail(401,'Organization access required.');
    if(req.headers.origin){try{if(new URL(req.headers.origin).host!==req.headers.host)throw Error();}catch{return fail(403,'Invalid origin');}}
@@ -23,14 +34,15 @@ export function createPlayersHandler(options={}){
   try{
    if(method==='POST'){
     let b;try{if(Buffer.byteLength(JSON.stringify(req.body??''))>16000)throw Error();b=typeof req.body==='string'?JSON.parse(req.body):req.body;if(!b||Array.isArray(b))throw Error();}catch{return fail(400,'Invalid body');}
+    if(owner){const ids=action==='bootstrap'?b.gameIds:b.playerIds;if(!Array.isArray(ids)||ids.length<1||ids.length>5||new Set(ids).size!==ids.length||ids.some(x=>!isGameId(x))||b.resume===true)return fail(400,'Owner preparation requires 1–5 explicit owned IDs; broad preparation is disabled.');}
     if(['publish','hide'].includes(action)){
      if(!isGameId(b.playerId)||!Number.isSafeInteger(b.revision)||b.revision<0||action==='publish'&&b.publicationApproved!==true||b.portraitAllowed!==undefined&&typeof b.portraitAllowed!=='boolean')return fail(400,'Explicit publication approval and revision required.');
      const saved=await service.repository.updatePublication(config.id,b.playerId.toLowerCase(),{revision:b.revision,public:action==='publish',portraitAllowed:action==='publish'&&b.portraitAllowed===true});
      return saved?res.status(200).json({revision:Number(saved.revision),published:action==='publish'}):fail(409,'Publication changed; reload.');
     }
-    if(action==='prepare-achievements')return res.status(200).json(await service.prepareAchievements(config.code,{inventory:b.inventory===true,resume:b.resume===true}));
-    if(action==='drain')return res.status(200).json(await service.repository.drain(config.id,{limit:5}));
-    if(action==='bootstrap'){if(b.after&&!isGameId(b.after))throw new TypeError('cursor');return res.status(200).json(await service.repository.bootstrap(config.id,{after:b.after??null,limit:5}));}
+    if(action==='prepare-achievements')return res.status(200).json(await service.prepareAchievements(config.code,{inventory:b.inventory===true,resume:b.resume===true,playerIds:owner?b.playerIds:null}));
+    if(action==='drain')return res.status(200).json(await service.repository.drain(config.id,{limit:5,playerIds:owner?b.playerIds:null}));
+    if(action==='bootstrap'){if(b.after&&!isGameId(b.after))throw new TypeError('cursor');return res.status(200).json(await service.repository.bootstrap(config.id,{after:b.after??null,limit:5,gameIds:owner?b.gameIds:null}));}
     if(action==='remove-game'){
      if(!isGameId(b.gameId)||b.verifiedDeletion!==true)return fail(400,'Verified organization deletion must be explicitly confirmed.');
      const removed=await service.repository.removeGame(config.id,b.gameId);
@@ -39,8 +51,9 @@ export function createPlayersHandler(options={}){
     }
     return res.status(200).json(await service.refreshRankings(config.code,b));
    }
-   const input=await resolvePlayerWidget(config,q,req,options);
-   const data=await service[action==='directory-contexts'?'directoryContexts':action](config.code,input,{preview:preview&&!input._directoryOnlyPublished});
+   const input=await resolvePlayerWidget(config,owner?{...q,preview:'1'}:q,req,{...options,playerOwnerAuthorized:owner});
+   if(owner&&!input._widget)input._widget=normalizePlayersPage({modules:playerModuleIds,achievements:{enabled:true,featured:true,families:['clubs','awards','allstars','games','special']}});
+   const data=await service[action==='directory-contexts'?'directoryContexts':action](config.code,input,{preview:owner||preview&&!input._directoryOnlyPublished});
    if(action==='profile'&&input._widget){data.contexts=data.contexts.filter(b=>(!input._siteSeasonIds||input._siteSeasonIds.includes(b.seasonId))&&['competitionId','seasonId','groupId','phaseId','teamId'].every(k=>!input._widget.scope[k]||b[k]===input._widget.scope[k]));data.lockedScope=input._widget.scope;data.modules=input._widget.modules.map(id=>({id,state:id==='rankings'&&!data.scope.seasonId?'unavailable':'lazy'}));}
    return res.status(200).json(data);
   }catch(e){return fail(e instanceof PlayerError?e.status:e instanceof TypeError?400:503,e instanceof PlayerError?e.message:e instanceof TypeError?'Invalid player or context.':'Player data unavailable.');}

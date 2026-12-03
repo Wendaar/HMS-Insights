@@ -10,6 +10,7 @@ import {pointRanks} from '../domain/player-rankings.js';
 import {readOfficialStatistics} from './broadcast-league.js';
 import {widgetContext} from './widgets.js';
 import {performanceModules,performanceVersion,calculatePerformance} from '../domain/player-performance.js';
+import {playerAccessMode} from '../security/player-access.js';
 export class PlayerError extends Error{constructor(status,message){super(message);this.status=status;}}
 export function playerSecret(org,env){return env[`HMS_${org.code}_PORTAL_ADMIN_SECRET`]||env[`HMS_${org.code}_TOOLS_ADMIN_SECRET`]||env[`HMS_${org.code}_WEBHOOK_SECRET`]||(org.code==='PHM'?env.HMS_WEBHOOK_SECRET:null);}
 
@@ -54,7 +55,7 @@ export function createPlayerIntelligence(options={}){
  return {
   repository,
   async achievements(org,input,policy){return achievements.read(org,input,policy);},
-  async prepareAchievements(org,{inventory=false,resume=false}={}){const config=orgConfig(org);if(resume)await achievements.repository.resume(config.id);return inventory?achievements.repository.inventory(config.id):achievements.repository.drain(config.id,{orgCode:config.code});},
+  async prepareAchievements(org,{inventory=false,resume=false,playerIds=null}={}){const config=orgConfig(org);if(resume)await achievements.repository.resume(config.id);return inventory?achievements.repository.inventory(config.id):achievements.repository.drain(config.id,{orgCode:config.code,playerIds});},
   async profile(org,input,{preview=false}={}){const data=(await resolve(org,input,preview)).profile;if(input._widget?.achievements?.enabled){const prepared=await achievements.read(org,{...input,...data.scope},{preview});data.achievements={state:prepared.state,featured:prepared.featured,settings:input._widget.achievements,modelVersion:prepared.modelVersion};}if(input.modules&&!input._widget){const ids=String(input.modules).split(',');if(ids.length>14||new Set(ids).size!==ids.length||ids.some(id=>!['overview','rankings','breakdown','games',...performanceModules].includes(id)))throw new TypeError('Modules');data.modules=ids.map(id=>({id,state:'lazy'}));}return data;},
   async modules(org,input,{preview=false}={}){
    const {config,scope,profile,playerId}=await resolve(org,input,preview),ids=String(input.ids??'').split(',');
@@ -101,7 +102,7 @@ export function createPlayerIntelligence(options={}){
    let cached=await repository.rankings(config.id,officialRankKey(scope),scope.role,{playerId,teamId:scope.teamId});
    // The opt-in Hall/profile experience obeys the V2c.1 read-only cost contract,
    // including its Overview tab. Authorized preparation refreshes official tables.
-   if(!cached&&input._widget?.achievements?.enabled)return {schemaVersion:1,state:'unavailable',reason:'prepared-rankings-required',items:[]};
+   if(!cached&&(input._widget?.achievements?.enabled||playerAccessMode(env)!=='public'))return {schemaVersion:1,state:'unavailable',reason:'prepared-rankings-required',items:[]};
    if(!cached){
     const proof=await repository.rankings(config.id,officialRankKey(scope),scope.role,{proof:true}),key=config.id+officialRankKey(scope);
     if(proof?.projection.verifiedScope&&proof.projection.verifiedTeamIds){

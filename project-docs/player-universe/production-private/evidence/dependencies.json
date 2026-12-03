@@ -1,0 +1,76 @@
+{
+  "main": "6cc6494ebd0a2bc354096c76993cd88ed21c8a77",
+  "reviewedAt": "2026-12-03",
+  "pullRequests": [
+    {
+      "number": 87,
+      "sha": "329285f2d7c15c5bfe37f16f67496640272b293c",
+      "base": "main",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 88,
+      "sha": "1e4b96d75e3d3fd6ed6283f686d29a43a7d59131",
+      "base": "codex/player-universe-v0-audit",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 89,
+      "sha": "e24f8e0761bb43ee81e70c940a9b3f20195c8b07",
+      "base": "codex/player-universe-v1",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 90,
+      "sha": "651d16378427e274d9522d483fcbdf0ea7b5817a",
+      "base": "codex/player-universe-v2a",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 91,
+      "sha": "261a2555b18c25474fc144a10b45c9178f7d7738",
+      "base": "codex/player-universe-real-pilot",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 92,
+      "sha": "e477cc69c28d3b90b8eabda2c24a8f9ed97aecba",
+      "base": "codex/player-profile-visual-feedback",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 93,
+      "sha": "997c8278f316e96cf5585627d71e90a1002f7abc",
+      "base": "codex/player-universe-master-roadmap",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 94,
+      "sha": "e632ed1255a3a8585cca687fb300d5fe96723404",
+      "base": "codex/player-universe-v2b",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 95,
+      "sha": "9f74e2269adb95b417d898930c1fd4cb8d0deacf",
+      "base": "codex/player-universe-v2c0-navigation",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "number": 96,
+      "sha": "b274daa9953b80ea944533925c8404462807de0b",
+      "base": "codex/player-universe-v2c1-achievements",
+      "state": "open",
+      "merged": false
+    }
+  ]
+}

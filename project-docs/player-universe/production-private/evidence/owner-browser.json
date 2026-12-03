@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scope": "Local integrated production-mode synthetic harness, not a production deployment",
+  "checks": [
+    "unauthorized direct/widget denies profile",
+    "unauthorized direct/widget denies profile",
+    "owner existing Control Center manager renders private profile and six-gateway Hall",
+    "owner browser read path SELECT-only without rank refresh",
+    "no idle polling"
+  ],
+  "sqlQueries": 8,
+  "businessWrites": 0,
+  "browserErrors": [],
+  "productionTouched": false
+}

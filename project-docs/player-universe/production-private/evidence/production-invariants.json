@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-02T23:53:48.807Z",
+  "deploymentUnchanged": true,
+  "cronsUnchanged": true,
+  "publishedConfigurations": [
+    {
+      "org": "phm",
+      "hash": "ca6b65de249d1b004d7ee63749d4301b4613f5561115b95a9da4c6d50d5d347a",
+      "unchanged": true
+    },
+    {
+      "org": "euchl",
+      "hash": "3040a8fb6e1de7dd0080705247b0ad7f9e06c11c2df92dc753f5ac7353360aa9",
+      "unchanged": true
+    },
+    {
+      "org": "yhg",
+      "hash": "5b75a8783662eacabf18bf2c731006400d6f57e7f7f821ebe0e7a97896b1afe9",
+      "unchanged": true
+    }
+  ],
+  "productionWriteCalls": 0,
+  "databaseInventory": "Blocked: sensitive DATABASE_URL cannot be read through the authorized Vercel API; no connection value was returned or copied",
+  "newInfrastructure": 0
+}

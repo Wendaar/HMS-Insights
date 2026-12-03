@@ -43,16 +43,16 @@ export function playerRepository({env=process.env,sql}={}){
    if(last){args.push(last[0],last[1],last[2]);clauses.push(`(played_on,started_at,game_id)<($${args.length-2}::date,$${args.length-1}::timestamp,$${args.length}::uuid)`);}
    args.push(limit+1);return query(`select game_id,played_on::text,started_at::text,team_id,fact from player_intelligence_facts where ${clauses.join(' and ')} order by played_on desc,started_at desc,game_id desc limit $${args.length}`,args);
   },
-  async drain(org,{limit=5}={}){
-   const dirty=await query('select player_id,generation from player_intelligence_state where organization_id=$1::uuid and generation<>cached_generation and retry_after<=now() order by updated_at limit $2',[org,limit]);let saved=0;const failures=[];
+  async drain(org,{limit=5,playerIds=null}={}){
+   const dirty=await query('select player_id,generation from player_intelligence_state where organization_id=$1::uuid and ($3::uuid[] is null or player_id=any($3::uuid[])) and generation<>cached_generation and retry_after<=now() order by updated_at limit $2',[org,limit,playerIds]);let saved=0;const failures=[];
    for(const s of dirty){try{const rows=await query('select f.game_id,f.player_id,f.role,f.team_id,f.competition_id,f.season_id,f.group_id,f.phase_id,f.played_on::text,f.started_at::text,f.fact,g.venue_id,g.venue_name,g.venue_logo_url,g.event_snapshot from player_intelligence_facts f join games g on g.game_id=f.game_id and g.organization_id=f.organization_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id,f.role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
     await this.saveModules(org,s.player_id,s.generation,performanceContexts(rows));
     const updated=await query('update player_intelligence_state set projection=$4::jsonb,cached_generation=$3,aggregated_at=now() where organization_id=$1::uuid and player_id=$2::uuid and generation=$3 returning player_id',[org,s.player_id,s.generation,JSON.stringify(projection)]);saved+=updated.length;
    }catch(error){failures.push({playerId:s.player_id,reason:error instanceof RangeError?'history-bound':'aggregation-unavailable'});await query("update player_intelligence_state set retry_after=now()+interval '1 minute',attempts=attempts+1 where organization_id=$1::uuid and player_id=$2::uuid and generation=$3",[org,s.player_id,s.generation]);}}
    return {processed:dirty.length,saved,failures};
   },
-  async bootstrap(org,{after=null,limit=5}={}){
-   const games=await query('select game_id from games where organization_id=$1::uuid and ($2::uuid is null or game_id>$2::uuid) order by game_id limit $3',[org,after,limit]);
+  async bootstrap(org,{after=null,limit=5,gameIds=null}={}){
+   const games=await query('select game_id from games where organization_id=$1::uuid and ($4::uuid[] is null or game_id=any($4::uuid[])) and ($2::uuid is null or game_id>$2::uuid) order by game_id limit $3',[org,after,limit,gameIds]);
    for(const g of games)await query('select player_intelligence_refresh_game($1::uuid)',[g.game_id]);
    return {processed:games.length,next:games.at(-1)?.game_id??null,done:games.length<limit};
   },

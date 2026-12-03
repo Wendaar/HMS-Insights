@@ -11,7 +11,7 @@ export async function resolvePlayerWidget(config,input,request,options={}){
  if(!input.widgetInstanceId&&!input.portalPage)return input;
  if(input.widgetInstanceId&&!/^[a-z0-9_-]{1,80}$/i.test(input.widgetInstanceId))throw new TypeError('Invalid widget instance');
  const env=options.env??process.env,preview=input.preview==='1';
- if(preview&&!hasBearerSecret(request,playerSecret(config,env)))throw new PlayerError(401,'Preview access required.');
+ if(preview&&!options.playerOwnerAuthorized&&!hasBearerSecret(request,playerSecret(config,env)))throw new PlayerError(401,'Preview access required.');
  const store=options.store??toolStore({env,tool:portalStorageNamespace(env)}),instance=await store.get(config.code,'main');
  const settings=preview?instance?.draft:instance?.published;
  if(input.portalPage&&input.widgetInstanceId)throw new TypeError('Ambiguous player source');

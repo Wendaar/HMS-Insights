@@ -1,0 +1,7 @@
+{
+  "command": "node --test --test-reporter=spec",
+  "tests": 721,
+  "passed": 721,
+  "failed": 0,
+  "logPrivate": "production-rc/regression.log"
+}
