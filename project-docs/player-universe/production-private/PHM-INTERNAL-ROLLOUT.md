@@ -2,6 +2,12 @@
 
 ## Superseding PHM public-access authorization
 
+**Deployed and verified:** PR #103, production merge `3e9d4bb2eb7b533d20f9a8045d7d38a3001ce67e`, deployment `dpl_BNwWJ5mAKurZxD7csRDze8QD5xQr`. All1,225 prepared PHM identities received their initial publication/portrait grant; existing policy rows were never overwritten. Anonymous HTTP200 checks passed for the directory, reported Sidorov profile, owner profile, multi-team goalie and prepared achievements. Foreign-organization reads and all five tested anonymous operator mutations returned401. All11 legacy compatibility probes returned200 and published configuration/domain hashes stayed unchanged.
+
+The exact reported legacy URL now opens; browser testing also reproduced selecting then clearing Season, picking the player and clicking the generated share link without `undefined`. Overview/Achievements and the actual cached season ranking render, no console errors were observed, and the 390px mobile layout has no horizontal overflow or password field. Full regression:742 passed. Actual screenshots and detailed receipts remain in private operator evidence.
+
+Official main-season skater and goalie snapshots now both refresh successfully using one official source request per role (six SQL operations each), resolving the earlier503 limitation below. The source returned1,668 skater-team rows and174 goalie-team rows, not distinct-person census counts. Missing historical/goalie evidence and unverified awards remain unavailable. Final conservative campaign accounting including publication and ranking preparation:9,526 SQL operations,657,529,099 processed bytes,199.50 seconds active time, estimated upper execution cost about$0.0691. No new tariff/service, migration or published portal/widget change.
+
 On 2026-12-03 the owner requested PHM profiles without sign-in, superseding the earlier owner-only restriction for these reads. The production environment remains the same. `HMS_PLAYER_PUBLIC_ORGANIZATIONS=PHM` opens the native directory and standalone profile/achievement reads for PHM only, using existing per-player publication/portrait grants. Other organizations retain the prior mode; the global `off` switch remains a kill switch. Administrative/import/preparation mutations still require credentials. Existing Site Builder, widget and portal configurations are unchanged.
 
 The explicit `publish-prepared` operator operation grants at most50 previously unconfigured, fully prepared identities per request, checks shared resource pressure, requires explicit publication/portrait approval and never changes an existing publication row (including hidden players). Future identities remain unpublished until an operator grants publication. Revocation continues through the existing publication policy. Public requests remain SELECT-only and cannot prepare data or trigger historical retrieval.
@@ -10,13 +16,13 @@ The reported player-link failure was reproduced: the same prepared profile retur
 
 Bounded ranking preparation now verifies season/competition/team ownership against existing canonical games and requests one complete official table per role, instead of traversing unrelated directory/branding sources. Every returned team must belong to the verified canonical season; incomplete/foreign source populations still fail closed. No computed substitutes for official rankings are introduced. Publication/env rollback: remove the PHM public allowlist first, restoring existing owner-only access without deleting prepared data; preserve prior deployment `dpl_AsB7TbTroFhW9Z9nF9CcAPLzbq41`. No migration.
 
-Owner authorization: deploy approved Real Data Feedback #01 and prepare all eligible PHM players from existing canonical data. PR #99 is deployed as `e881fab4e48df1a0511effe4d57cc027ac6c4c84`. No new environment, paid service or schema migration. Public Player Universe remains disabled.
+Initial authorization: deploy approved Real Data Feedback #01 and prepare all eligible PHM players from existing canonical data. PR #99 deployed as `e881fab4e48df1a0511effe4d57cc027ac6c4c84`. No new environment, paid service or schema migration. The initial owner-only restriction was superseded by the PHM public-access authorization above.
 
 The first production batch restored five prior profiles and prepared five additional people, including goalies: 6.03 seconds wall time, four API calls, conservative SQL upper bound150. The initial materialized population was748 identities/2,640 facts, all pending the new model version. These figures are not a complete PHM census. The owner separately approved campaign caps of20,000 SQL operations,15 active minutes,250MB processed and$0.25, with immediate stop on any cap or resource pressure.
 
 ## Normal owner experience
 
-`/players/phm` reuses the native shared player directory and full profile renderer, with persistent search, named season/competition/team filters, URL state and back/forward. Individual `/players/phm/<uuid>` pages stay clean, shareable and private. The existing Control Center sign-in establishes the same eight-hour Secure/HttpOnly organization-bound owner session. Search does not import history or prepare a profile. No Site Builder publication/configuration is enabled or changed.
+`/players/phm` reuses the native shared player directory and full profile renderer, with persistent search, named season/competition/team filters, URL state and back/forward. Published PHM directory, standalone `/players/phm/<uuid>` and Achievements pages now open without a code. Preparation and management remain authenticated; other organizations are not opened. Search does not import history or prepare a profile. No Site Builder publication/configuration is enabled or changed.
 
 ## Operator workflow
 
