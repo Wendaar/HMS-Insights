@@ -1,0 +1,153 @@
+{
+  "query": {
+    "filter": "environment:production",
+    "metrics": {
+      "invocations": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count"
+      },
+      "errors": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "filter": "httpStatus >= 500"
+      },
+      "cpuMs": {
+        "metric": "vercel.function_invocation.function_cpu_time_ms",
+        "aggregation": "sum"
+      },
+      "durationP95": {
+        "metric": "vercel.function_invocation.function_duration_ms",
+        "aggregation": "p95"
+      },
+      "peakMemoryMB": {
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max"
+      },
+      "provisionedMemoryMB": {
+        "metric": "vercel.function_invocation.provisioned_memory_mb",
+        "aggregation": "max"
+      },
+      "transferBytes": {
+        "metric": "vercel.function_invocation.fot_total_bytes",
+        "aggregation": "sum"
+      }
+    },
+    "groupBy": [
+      "route"
+    ],
+    "rowLimit": 30,
+    "outputs": [
+      "invocations",
+      "errors",
+      "cpuMs",
+      "durationP95",
+      "peakMemoryMB",
+      "provisionedMemoryMB",
+      "transferBytes"
+    ],
+    "scope": {
+      "ownerId": "team_awVceEr0sXBjtgN1GWiqcBkV",
+      "projectIds": [
+        "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw"
+      ]
+    },
+    "timeRange": {
+      "start": "2026-12-03T08:50:00.000Z",
+      "end": "2026-12-03T09:51:00.000Z"
+    }
+  },
+  "summary": [
+    {
+      "route": "/api/game-report-page",
+      "invocations": 3,
+      "errors": 0,
+      "cpuMs": 380,
+      "durationP95": 268,
+      "peakMemoryMB": 207,
+      "provisionedMemoryMB": 2048,
+      "transferBytes": 71407
+    },
+    {
+      "route": "/api/game-summary",
+      "invocations": 62,
+      "errors": 0,
+      "cpuMs": 4056.6666666666665,
+      "durationP95": 2833,
+      "peakMemoryMB": 267,
+      "provisionedMemoryMB": 2048,
+      "transferBytes": 194522
+    },
+    {
+      "route": "/api/page",
+      "invocations": 1,
+      "errors": 0,
+      "cpuMs": 50,
+      "durationP95": 5082,
+      "peakMemoryMB": 209,
+      "provisionedMemoryMB": 2048,
+      "transferBytes": 17747
+    },
+    {
+      "route": "/api/selection",
+      "invocations": 25,
+      "errors": 0,
+      "cpuMs": 1180,
+      "durationP95": 4397,
+      "peakMemoryMB": 227,
+      "provisionedMemoryMB": 2048,
+      "transferBytes": 496057
+    }
+  ],
+  "data": [],
+  "queryId": "observability-api-90901607-c730-41a6-8241-67e325692e9a",
+  "meta": {
+    "outputs": {
+      "invocations": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "errors": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "cpuMs": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.function_cpu_time_ms",
+        "aggregation": "sum",
+        "unit": "milliseconds"
+      },
+      "durationP95": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.function_duration_ms",
+        "aggregation": "p95",
+        "unit": "milliseconds"
+      },
+      "peakMemoryMB": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max",
+        "unit": "megabytes"
+      },
+      "provisionedMemoryMB": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.provisioned_memory_mb",
+        "aggregation": "max",
+        "unit": "megabytes"
+      },
+      "transferBytes": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.fot_total_bytes",
+        "aggregation": "sum",
+        "unit": "bytes"
+      }
+    },
+    "effectiveTimeRange": {
+      "start": "2026-12-03T08:50:00.000Z",
+      "end": "2026-12-03T09:51:00.000Z"
+    }
+  }
+}
