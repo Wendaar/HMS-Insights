@@ -54,6 +54,7 @@ export function createPlayerIntelligence(options={}){
  }
  return {
   repository,
+  async catalog(org,input){const config=orgConfig(org),data=await repository.catalog(config.code);if(!data)return {schemaVersion:1,items:[],defaults:null};if(data.organizationId!==config.id.toLowerCase()||!Array.isArray(data.items)||data.items.length>300)throw new PlayerError(503,'Catalog unavailable');const items=data.items.filter(s=>(!input._siteSeasonIds||input._siteSeasonIds.includes(s.seasonId))&&['seasonId','competitionId'].every(k=>!input._widget?.scope[k]||s[k]===input._widget.scope[k]));return {...data,items};},
   async achievements(org,input,policy){return achievements.read(org,input,policy);},
   async prepareAchievements(org,{inventory=false,resume=false,playerIds=null}={}){const config=orgConfig(org);if(resume)await achievements.repository.resume(config.id);return inventory?achievements.repository.inventory(config.id):achievements.repository.drain(config.id,{orgCode:config.code,playerIds});},
   async profile(org,input,{preview=false,owner=false}={}){const resolved=await resolve(org,input,preview),data=resolved.profile;
