@@ -1,19 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const source=(await readFile(new URL('../public/players/app.js',import.meta.url),'utf8')).replace("import {mountPlayerProfile} from './profile.js';",'');
-const run=new (Object.getPrototypeOf(async()=>{}).constructor)('document','location','fetch','mountPlayerProfile',source);
-async function screen(mode){
- const button={disabled:false},form={elements:{secret:{value:''}},querySelector:()=>button},status={textContent:''},profile={replaceChildren(){this.cleared=true;}},root={querySelector:s=>({'[data-owner-access]':form,'[data-access-status]':status,'[data-private-profile]':profile})[s]},calls=[],requests=[];
- const location={pathname:'/players/phm/165b9433-e2a6-4cdc-ab62-0de8423e12d9',search:'?lang=cs&range=career'};
- const fetch=async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({mode,authorized:options.headers?.authorization==='Bearer owner-test-code'})};};
- await run({querySelector:()=>root,documentElement:{}},location,fetch,(host,options)=>{const mounted={host,options,destroyed:false,destroy(){this.destroyed=true;}};calls.push(mounted);return mounted;});return {form,status,profile,calls,requests,location};
+import {playerLoginURL} from '../public/players/owner-session.js';
+import {playerModuleIds} from '../public/widgets/definitions.js';
+const source=(await readFile(new URL('../public/players/app.js',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
+const run=new (Object.getPrototypeOf(async()=>{}).constructor)('document','location','fetch','mountPlayerProfile','playerLoginURL','playerModuleIds',source);
+async function screen(mode,authorized=false){
+ const root={},calls=[],requests=[],redirects=[],location={pathname:'/players/phm/165b9433-e2a6-4cdc-ab62-0de8423e12d9',search:'?lang=cs&range=career',hash:'#achievements',replace:value=>redirects.push(value)};
+ const fetch=async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({mode,authorized})};};
+ await run({querySelector:()=>root,documentElement:{}},location,fetch,(host,options)=>calls.push({host,options}),playerLoginURL,playerModuleIds);return {calls,requests,redirects,location};
 }
-test('direct owner profile waits for verified bearer access, preserves URL context, and rejects an incorrect replacement code',async()=>{
- const s=await screen('owner');assert.equal(s.calls.length,0);
- s.form.elements.secret.value='incorrect';await s.form.onsubmit({preventDefault(){}});assert.equal(s.calls.length,0);assert.ok(s.status.textContent);
- s.form.elements.secret.value='owner-test-code';await s.form.onsubmit({preventDefault(){}});assert.equal(s.calls.length,1);assert.equal(s.calls[0].options.secret,'owner-test-code');assert.equal(s.calls[0].options.preview,true);assert.equal(s.calls[0].options.initialScope.range,'career');assert.equal(s.calls[0].options.playerId,'165b9433-e2a6-4cdc-ab62-0de8423e12d9');
- assert.ok(s.requests.every(r=>!r.url.includes('owner-test-code')));assert.equal(s.location.search,'?lang=cs&range=career');
- s.form.elements.secret.value='incorrect';await s.form.onsubmit({preventDefault(){}});assert.equal(s.calls[0].destroyed,true);assert.equal(s.profile.cleared,true);
+test('unauthorized direct owner profile redirects to separate sign-in with safe context and never mounts private data',async()=>{
+ const s=await screen('owner');assert.equal(s.calls.length,0);assert.equal(s.redirects.length,1);const q=new URL(s.redirects[0],'https://hms.test').searchParams;assert.equal(q.get('returnTo'),s.location.pathname+s.location.search+s.location.hash);assert.equal(q.get('org'),'phm');
 });
-test('existing public standalone profiles still mount without a credential form',async()=>{const s=await screen('public');assert.equal(s.calls.length,1);assert.equal(s.calls[0].options.secret,undefined);});
+test('authorized owner opens a clean profile using its HttpOnly session and redirects on expiry',async()=>{
+ const s=await screen('owner',true);assert.equal(s.redirects.length,0);assert.equal(s.calls.length,1);const o=s.calls[0].options;assert.equal(o.preview,true);assert.equal(o.secret,undefined);assert.deepEqual(o.modules,playerModuleIds);assert.equal(o.initialScope.range,'career');assert.equal(o.playerId,'165b9433-e2a6-4cdc-ab62-0de8423e12d9');o.onAccessRequired();assert.equal(s.redirects.length,1);assert.ok(s.requests.every(r=>!r.options.headers?.authorization));
+});
+test('existing public standalone profiles still mount without a credential form or owner module override',async()=>{const s=await screen('public');assert.equal(s.calls.length,1);assert.equal(s.calls[0].options.preview,undefined);assert.equal(s.calls[0].options.secret,undefined);assert.equal(s.redirects.length,0);});

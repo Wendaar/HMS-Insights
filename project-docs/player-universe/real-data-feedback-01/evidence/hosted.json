@@ -1,0 +1,267 @@
+{
+  "at": "2026-12-03T17:27:49.173Z",
+  "base": "https://hms-insights-preview-obojo15kw-wendaar.vercel.app",
+  "deployment": "dpl_5d1Y7s6oi1ZUdd5VXMQe6ttkbaLP",
+  "checks": [
+    {
+      "name": "anonymous private profile denied",
+      "passed": true
+    },
+    {
+      "name": "sign-in issues secure HttpOnly cookie without DB writes",
+      "passed": true
+    },
+    {
+      "name": "owner profile using cookie",
+      "passed": true
+    },
+    {
+      "name": "canonical authorized portrait",
+      "passed": true
+    },
+    {
+      "name": "prepared modules and payload budget",
+      "passed": true
+    },
+    {
+      "name": "real geographic site grouping",
+      "passed": true
+    },
+    {
+      "name": "source goal zones retained",
+      "passed": true
+    },
+    {
+      "name": "cumulative matches overview",
+      "passed": true
+    },
+    {
+      "name": "versioned prepared achievement read",
+      "passed": true
+    },
+    {
+      "name": "session cannot prepare",
+      "passed": true
+    },
+    {
+      "name": "foreign org denied",
+      "passed": true
+    },
+    {
+      "name": "eight concurrent prepared reads",
+      "passed": true
+    },
+    {
+      "name": "CSRF logout rejected",
+      "passed": true
+    },
+    {
+      "name": "same-origin logout clears session",
+      "passed": true
+    }
+  ],
+  "requests": 18,
+  "metrics": [
+    {
+      "action": "profile",
+      "status": 401,
+      "ms": 261.4301,
+      "bytes": 50,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.5, db;dur=0.0"
+    },
+    {
+      "action": "login",
+      "status": 200,
+      "ms": 136.83089999999999,
+      "bytes": 37,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.4, db;dur=0.0"
+    },
+    {
+      "action": "profile",
+      "status": 200,
+      "ms": 491.4818,
+      "bytes": 5156,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=405.0, db;dur=403.3"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 365.87789999999995,
+      "bytes": 39938,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=292.9, db;dur=291.8"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 273.3768,
+      "bytes": 905,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=200.1, db;dur=199.3"
+    },
+    {
+      "action": "achievements",
+      "status": 200,
+      "ms": 172.82780000000002,
+      "bytes": 10914,
+      "queries": 1,
+      "transactions": 1,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=99.8, db;dur=98.9"
+    },
+    {
+      "action": "drain",
+      "status": 403,
+      "ms": 89.73849999999993,
+      "bytes": 71,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.4, db;dur=0.0"
+    },
+    {
+      "action": "profile",
+      "status": 401,
+      "ms": 90.64550000000008,
+      "bytes": 50,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.4, db;dur=0.0"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 298.1191000000001,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=222.9, db;dur=222.1"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 366.0001,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=271.0, db;dur=269.6"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 369.7788999999998,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=263.0, db;dur=262.2"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 415.1840999999997,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=296.2, db;dur=295.5"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 457.7749000000001,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=323.6, db;dur=322.9"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 460.56010000000015,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=312.1, db;dur=311.4"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 464.4725000000001,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=301.1, db;dur=299.9"
+    },
+    {
+      "action": "modules",
+      "status": 200,
+      "ms": 486.76869999999985,
+      "bytes": 1052,
+      "queries": 2,
+      "transactions": 2,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=310.4, db;dur=308.9"
+    },
+    {
+      "action": "logout",
+      "status": 403,
+      "ms": 63.45710000000008,
+      "bytes": 26,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.4, db;dur=0.0"
+    },
+    {
+      "action": "logout",
+      "status": 200,
+      "ms": 85.73249999999962,
+      "bytes": 34,
+      "queries": 0,
+      "transactions": 0,
+      "upstream": 0,
+      "cold": "false",
+      "timing": "app;dur=0.6, db;dur=0.0"
+    }
+  ],
+  "upstreamRequests": 0,
+  "businessWritesOnVisitorReads": 0,
+  "resourceUtilization": "No new infrastructure; this is isolated serving latency/query evidence, not a production invoice or CU utilization sample."
+}

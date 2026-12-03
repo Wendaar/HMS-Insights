@@ -1,5 +1,6 @@
 import {achievementCatalog,achievementVersion} from '../../public/players/achievement-catalog.js';
 import {calculatePerformance} from './player-performance.js';
+import {reviewedVenue} from './venue-registry.js';
 import {scopeKey,playerScope,dimensions,matchesScope} from './player-intelligence.js';
 import {isGameId} from './game-summary.js';
 import {detectPriklepy} from './rules.js';
@@ -57,7 +58,8 @@ export function prepareAchievements(rows,{sources=[],sourceStates={awards:'unava
    if(d.id==='arenas'){
     // Explicit verified physical site IDs. A stable venue UUID alone is not proof
     // that two ice sheets represent different arenas, or that a walkover is real.
-    const sites=new Set(selected.filter(r=>(!goalie||r.fact.evidence?.appearanceVerified===true)&&r.event_snapshot?.verifiedVenue?.verified===true&&r.event_snapshot.verifiedVenue.administrative!==true&&isGameId(r.event_snapshot.verifiedVenue.siteId)).map(r=>r.event_snapshot.verifiedVenue.siteId));value=sites.size||null;knownGames=selected.filter(r=>r.event_snapshot?.verifiedVenue?.verified===true).length;basis='verified-physical-site';
+    const physicalSite=r=>{if(goalie&&r.fact.evidence?.appearanceVerified!==true)return null;const verified=reviewedVenue(r.organization_id,r.venue_id);if(verified)return verified.siteId;const legacy=r.event_snapshot?.verifiedVenue;return legacy?.verified===true&&legacy.administrative!==true&&isGameId(legacy.siteId)?legacy.siteId:null;};
+    const verified=selected.map(physicalSite).filter(Boolean);value=new Set(verified).size||null;knownGames=verified.length;basis='verified-physical-site';
    }
    if(['ppg','shg'].includes(d.id)){const st=perf['special-teams'];value=st.available&&st.coverage.missingSourceEvents===0&&st.coverage.excessSourceEvents===0?st.counts[d.id==='ppg'?'PP':'SH']:null;knownGames=st.coverage.knownCollections;basis='verified-canonical-goal-events';}
    return {...family(d,value,{current,basis,knownGames,totalGames:selected.length}),evidence:selected.slice(-3).map(r=>({gameId:r.game_id,date:date(r.played_on),reportUrl:r.fact.reportVerified===true?'/game-center/'+r.game_id:null})),evidenceNote:'bounded sample; aggregate basis, not complete attainment chronology'};

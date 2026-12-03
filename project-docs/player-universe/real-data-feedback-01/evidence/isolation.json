@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-03T17:08:58.523Z",
+  "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+  "name": "hms-insights-preview",
+  "identity": {
+    "db": "hms_preview",
+    "username": "hms_preview_app",
+    "schema": "public",
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolbypassrls": false,
+    "admin_member": false,
+    "default_connect": false,
+    "schema_create": true
+  },
+  "guard": {
+    "enforced": true,
+    "project": "prj_ZevOpX8rnsypB6yAkcNThRNxh2Zi",
+    "host": "ep-ancient-tree-bbl53ck0.c-15.us-east-1.aws.neon.tech",
+    "database": "hms_preview",
+    "user": "hms_preview_app"
+  },
+  "productionCredentials": false,
+  "newEnvironment": false
+}

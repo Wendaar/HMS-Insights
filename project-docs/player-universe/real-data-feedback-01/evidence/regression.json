@@ -1,0 +1,8 @@
+{
+  "command": "node --test (package npm test script)",
+  "tests": 733,
+  "passed": 733,
+  "failed": 0,
+  "scope": "full repository regression",
+  "npmCLI": "Not on PATH; invoked the identical package script directly with Node."
+}

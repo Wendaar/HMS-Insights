@@ -1,0 +1,12 @@
+{
+  "prepared": 19,
+  "counts": {
+    "transactions": 48,
+    "queries": 48,
+    "ms": 17733.71779999999
+  },
+  "bytes": 2203519,
+  "elapsedMs": 18077.2476,
+  "hmsRequests": 0,
+  "productionWrites": 0
+}

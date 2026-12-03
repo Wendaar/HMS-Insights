@@ -1,0 +1,11 @@
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mercator=(c,z)=>{const s=256*2**z,lat=c.latitude*Math.PI/180;return [s*(c.longitude+180)/360,s*(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2];};
+// Bounded nine-tile browser map. No geocoder, worker, polling or API requests.
+export function venueMap(items,{selected,lang='cs'}={}){
+ const a=items.filter(v=>v.locationState==='verified'&&Number.isFinite(v.coordinates?.latitude)&&Math.abs(v.coordinates.latitude)<=85&&Number.isFinite(v.coordinates?.longitude)&&Math.abs(v.coordinates.longitude)<=180);
+ if(!a.length)return '';
+ let zoom=15,points;for(;zoom>1;zoom--){points=a.map(v=>mercator(v.coordinates,zoom));if(Math.max(...points.map(p=>p[0]))-Math.min(...points.map(p=>p[0]))<360&&Math.max(...points.map(p=>p[1]))-Math.min(...points.map(p=>p[1]))<210)break;}
+ points=a.map(v=>mercator(v.coordinates,zoom));const cx=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2,cy=(Math.min(...points.map(p=>p[1]))+Math.max(...points.map(p=>p[1])))/2,left=cx-250,top=cy-175,tx=Math.floor(cx/256),ty=Math.floor(cy/256);
+ const tiles=[];for(let y=ty-1;y<=ty+1;y++)for(let x=tx-1;x<=tx+1;x++){if(y<0||y>=2**zoom)continue;tiles.push(`<img class="ph-map-tile" src="https://tile.openstreetmap.org/${zoom}/${(x+2**zoom)%2**zoom}/${y}.png" alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="left:${(x*256-left)/5}%;top:${(y*256-top)/3.5}%;width:51.2%;height:73.142857%">`);}
+ return `<div class="ph-geographic" role="group" aria-label="${lang==='en'?'Verified arena locations':'Ověřené polohy stadionů'}"><span class="ph-map-fallback">${lang==='en'?'Geographic map · verified locations':'Geografická mapa · ověřené polohy'}</span>${tiles.join('')}${a.map((v,i)=>`<button class="ph-map-marker" data-ph-venue="${esc(v.venueId)}" aria-pressed="${selected===v.venueId}" aria-label="${esc(v.name+' · '+v.observed)}" title="${esc(v.name)}" style="left:${(points[i][0]-left)/5}%;top:${(points[i][1]-top)/3.5}%"><strong>${v.observed}</strong><span>${esc(v.name)}</span></button>`).join('')}<a class="ph-map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>`;
+}

@@ -13,7 +13,28 @@ Applies to new components and the current Player Profile. Existing Team Comparis
 | Loss | `--hms-result-loss` | `#e5524d` |
 | Unknown | `--hms-result-unknown` | `#53677c` |
 
-These are the existing accepted Team Comparison `resultColors.W/D/L` values, tested for equality. Do not introduce muted alternate greens/reds, opacity or a neutral draw color. Prefer the defined dark foreground for small readable text. Visible letters may be omitted on the form tiles, but assistive labels must identify the outcome as well as output, opponent, date and report action. A missing result stays unknown. Do not infer individual performance from the outcome color.
+These are retained **legacy Team Comparison** values, tested for equality. Real Data Feedback #01 supersedes the former orange-draw/dark-text rule for Player Universe and future opt-in surfaces. Existing apps keep their current styling. Visible letters may be omitted on form tiles, but assistive labels identify outcome, output, opponent, date and report action. Unknown stays unknown; outcome does not imply individual performance.
+
+### Semantic metrics · approved Real Data Feedback #01
+
+Additive `--hms-semantic-*` tokens in the shared CSS are opt-in. Player Universe locally maps the existing outcome tokens to this palette; it does not change legacy root outcome values.
+
+| Metric | Semantic token | Surface |
+| --- | --- | --- |
+| G / W | `goals` / `win` | `#26764f` |
+| A | `assists` | `#285445` |
+| PT | `points` | `#298653` |
+| D / R | `draw` | `#52616e` |
+| L / P | `loss` | `#a84442` |
+| PIM / TM | `pim` | `#623b3f` |
+| Stars / awards | `award` | `#62543b`, gold accent `#e5bf72` |
+| GP / neutral | `games` | `#334b59` |
+
+Use white result-tile typography, including G+A, and accessible W/D/L descriptions. These darker approved surfaces support white text; do not put white small text on the retained bright legacy greens/orange. Goals/assists/points retain distinct green roles in summary cards, form and chart series. Historical numeric columns use light semantic tints with dark corresponding ink and right alignment. Penalty fractions remain exact source minutes, never rounded into invented integer penalties.
+
+`metricIcon(metric)` / `metricGlyph(metric)` in `public/hms-sport-ui.js` are reusable GP, G, A, PT, W, D, L, PIM and Stars conventions: jersey, target, paired assist chevrons, lightning, check, equality, cross, timer and star. Use shield/check for Fair Play. Icons supplement labels; decorative SVGs are hidden from assistive technology. Rate icons inherit the underlying metric. No new icon/font dependency.
+
+Ordinary navigation, selected tabs and filter buttons use dark surfaces, light text and subtle teal borders. Gold is reserved for achievements, Stars and meaningful award accents. These rules apply to new work; no automatic retrofit of Game Report, Team Compare, Leaders, Studio or existing embeds.
 
 ## Typography
 
@@ -34,9 +55,9 @@ Compact Czech examples: `24.9`, `4.10`, `7.10`; full example `4.10.2026`. Explic
 
 ## Sporting badges
 
-Use `sportingBadge(metric, {level, compact, label})`. It produces a reusable trophy/ribbon SVG with metric-specific lettering and an optional achieved-level medallion. GP, W, G, A, PT, ★, SV, SO and streak/record variants are distinct. A point streak uses PT…PT. No bitmap generation or extra icon package.
+Player Universe now uses `renderAchievementBadge` from `public/players/achievement-artwork.js`, including milestones and personal records. This is the existing central replaceable artwork component; its temporary artwork is retained unchanged. `sportingBadge` remains available for legacy consumers without restyling them. GP, W, G, A, PT, ★, SV, SO and streak/record labels remain distinct. A point streak uses PT…PT. No new temporary trophy/ribbon artwork or icon package.
 
-`level` is an actual attained threshold, not the next target or an invented award. An unknown/unattained level has no number medallion. Provide an accessible descriptive label. Badge styling does not grant official-award status, media permission or publication. Reuse in future headers is supported by the component, but no header badge gallery or achievement ledger is added here.
+An attained level is an actual reached threshold, not a current total, next target or invented award. Unknown/unattained values stay distinct. Provide an accessible descriptive label. Presentation does not grant official-award status, media permission or publication. Featured header clubs use the prepared Achievement Engine's attained catalog tier in the current scope; they need not equal the displayed total or the finer Player Performance milestone ladder. Do not silently change either threshold catalog to make numbers match.
 
 Player milestones show all available supported metrics by default in GP, W, G, A, PT, Stars order; unknown unsupported goalie metrics stay absent. The achieved row uses the composed metric/threshold badge. Records use the same metric shapes without pretending that a record is an official milestone.
 

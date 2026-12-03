@@ -9,7 +9,7 @@ import {zoneBubble} from '../public/players/hockey.js';
 import {demoVenueMetadata} from '../scripts/player-hockey-venue-fixtures.mjs';
 const calc=(n,role='skater')=>calculateHockey(hockeyFixtureRows(hockeyScenarios[n-1]).filter(r=>r.role===role),{role});
 test('categorical bubbles use count-proportional areas; venue branding cannot infer a location',()=>{
- assert.equal(zoneBubble(4,16,30),15);assert.equal(zoneBubble(16,16,30),30);assert.equal(zoneBubble(0,0,30),4);
+ assert.equal(zoneBubble(4,16,30),15);assert.equal(zoneBubble(16,16,30),30);assert.equal(zoneBubble(0,0,30),0);
  const rows=hockeyFixtureRows(hockeyScenarios[0]).slice(0,1);rows[0].venue_logo_url='https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/test-venue.png';rows[0].venue_name='Ambiguous location, Prague';
  let v=calculateHockey(rows,{role:'skater'})['hockey-world'].items[0];assert.equal(v.logoUrl,'https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/test-venue.png');assert.equal(v.locationState,'unmapped');assert.equal(v.coordinates,null);
  rows[0].venue_logo_url='javascript:alert(1)';v=calculateHockey(rows,{role:'skater'})['hockey-world'].items[0];assert.equal(v.logoUrl,null);
