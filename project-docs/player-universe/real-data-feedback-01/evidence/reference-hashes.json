@@ -1,0 +1,9 @@
+{
+  "algorithm": "SHA-256",
+  "hashes": {
+    "CODEX-SPEC.md": "1022166e8ea7e4d36279dffc62ae52d621007351beee84ae75d80f6bb7b07a80",
+    "VISUAL-PROTOTYPE.html": "95f10c0ffd925494b8a76bea515f19022e5e0072d95ddf5b325f7dddd4120c2e",
+    "DESKTOP.png": "f387f0985082687884f9cab2db3805decab4e1c9b2870104fd615ad1a47b1b3d",
+    "MOBILE.png": "011cb6440dcc87886338149e0f07532ed7308fdb050bdefdccbdd016361df07e"
+  }
+}

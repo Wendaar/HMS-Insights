@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "name": "red-surface-history",
+      "text": "ICERINK\nOvěřená poloha\n\nPřetlucká 3422/23, Praha 10\n\nOvěřené souřadnice: 50.06320, 14.51260\n\n9\nGP\n4\nG\n7\nA\n11\nPT\n\nBody / známý zápas: 1,22 (9) · Výhry týmu: 44,44% (9)\n\nYellow · 8 GP\nHistorie zápasů\nRed · 1 GP\nHistorie zápasů\nV\n4\nR\n0\nP\n5\n\nVýsledky týmu, nikoli výhry brankáře.\n\nHistorie · Red"
+    },
+    {
+      "name": "team-scope",
+      "starts": "9"
+    }
+  ],
+  "cumulativeLine": true,
+  "rollingLine": true,
+  "monthlyBars": true,
+  "regionDates": true,
+  "whiteTileText": true,
+  "mobileOverflow": false,
+  "portraitLoaded": true,
+  "realMapLoaded": true,
+  "positiveZonesOnly": true,
+  "zeroBubbleCount": 0
+}

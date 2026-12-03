@@ -1,0 +1,46 @@
+{
+  "beforeImplementation": true,
+  "source": "approved unchanged original HTML",
+  "checks": [
+    {
+      "control": "Last10",
+      "value": "10 zápasů · 1,7 B/Z"
+    },
+    {
+      "control": "Last20",
+      "value": "18 zápasů · 1,44 B/Z"
+    },
+    {
+      "control": "Po sezonách",
+      "value": "Součet za zaznamenanou sezonu"
+    },
+    {
+      "control": "Kumulativně",
+      "value": "Průběžný součet od začátku sezony"
+    },
+    {
+      "control": "Klouzavý průměr",
+      "value": "Průměr na zápas · okno 5 zápasů"
+    },
+    {
+      "control": "Po měsících",
+      "value": "Počet v jednotlivých měsících"
+    },
+    {
+      "control": "Assists",
+      "value": "15"
+    },
+    {
+      "control": "Opponent min3",
+      "value": "Není dostatek zápasů pro tuto volbu."
+    },
+    {
+      "control": "Rink PPG",
+      "value": "1 z 1 gólů se zaznamenanou zónou"
+    },
+    {
+      "control": "Net PPG",
+      "value": "1 z 1 gólů se zaznamenanou zónou zásahu"
+    }
+  ]
+}

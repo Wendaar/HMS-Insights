@@ -1,5 +1,5 @@
 // Static versioned definitions. No player values or eligibility logic in the browser.
-export const achievementVersion='achievements-v2c1.6';
+export const achievementVersion='achievements-feedback-01.1';
 export const achievementCategories=['clubs','awards','allstars','games','special','next'];
 const def=(id,category,metric,cs,en,levels,roles=['skater','goalie'])=>({id,category,metric,cs,en,levels,roles});
 export const achievementCatalog=[
