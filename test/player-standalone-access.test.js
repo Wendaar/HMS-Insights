@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {playerLoginURL} from '../public/players/owner-session.js';
 import {playerModuleIds} from '../public/widgets/definitions.js';
+import {cleanPlayerParams} from '../public/players/player-url.js';
 const source=(await readFile(new URL('../public/players/app.js',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
-const run=new (Object.getPrototypeOf(async()=>{}).constructor)('document','location','fetch','mountPlayerProfile','playerLoginURL','playerModuleIds',source);
+const run=new (Object.getPrototypeOf(async()=>{}).constructor)('document','location','fetch','mountPlayerProfile','playerLoginURL','playerModuleIds','cleanPlayerParams',source);
 async function screen(mode,authorized=false){
  const root={},calls=[],requests=[],redirects=[],location={pathname:'/players/phm/165b9433-e2a6-4cdc-ab62-0de8423e12d9',search:'?lang=cs&range=career',hash:'#achievements',replace:value=>redirects.push(value)};
  const fetch=async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({mode,authorized})};};
- await run({querySelector:()=>root,documentElement:{}},location,fetch,(host,options)=>calls.push({host,options}),playerLoginURL,playerModuleIds);return {calls,requests,redirects,location};
+ await run({querySelector:()=>root,documentElement:{}},location,fetch,(host,options)=>calls.push({host,options}),playerLoginURL,playerModuleIds,cleanPlayerParams);return {calls,requests,redirects,location};
 }
 test('unauthorized direct owner profile redirects to separate sign-in with safe context and never mounts private data',async()=>{
  const s=await screen('owner');assert.equal(s.calls.length,0);assert.equal(s.redirects.length,1);const q=new URL(s.redirects[0],'https://hms.test').searchParams;assert.equal(q.get('returnTo'),s.location.pathname+s.location.search+s.location.hash);assert.equal(q.get('org'),'phm');

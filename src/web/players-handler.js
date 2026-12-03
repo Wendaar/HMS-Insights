@@ -3,7 +3,7 @@ import {organizationConfig} from '../app/organizations.js';
 import {hasBearerSecret} from '../security/bearer-secret.js';
 import {isGameId} from '../domain/game-summary.js';
 import {resolvePlayerWidget} from '../app/player-widget.js';
-import {playerAccessMode,hasPlayerOwnerAccess,hasPlayerOwnerBearerAccess} from '../security/player-access.js';
+import {playerAccessMode,playerPublicEnabled,hasPlayerOwnerAccess,hasPlayerOwnerBearerAccess} from '../security/player-access.js';
 import {playerOwnerSessionCookie,clearPlayerOwnerSessionCookie} from '../security/player-owner-session.js';
 import {normalizePlayersPage,playerModuleIds} from '../../public/widgets/definitions.js';
 const pending=new Map();let totalPending=0;
@@ -12,15 +12,16 @@ export function createPlayersHandler(options={}){
  return async(req,res)=>{
   res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');
   const q=req.query??{},action=q.action??'profile',fail=(code,error)=>res.status(code).json({error});
-  const mode=playerAccessMode(env);
+  let mode=playerAccessMode(env);
   res.setHeader('vary','Authorization, Cookie');
   if(mode==='off')return fail(404,'Player Universe is disabled.');
   const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements','population'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
   if(![...mutations,...reads,'access','login','logout'].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)||['login','logout'].includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}
+  mode=playerAccessMode(env,config);const publicDirectory=playerPublicEnabled(env,config);
   const owner=hasPlayerOwnerAccess(req,env,config);
-  if(action==='access')return res.status(200).json({mode,authorized:owner});
+  if(action==='access')return res.status(200).json({mode,authorized:owner,...(publicDirectory?{directory:true}:{})});
   const bearer=hasPlayerOwnerBearerAccess(req,env,config);
   if(['login','logout'].includes(action)){
    const origin=req.headers?.origin;let sameOrigin=false;try{sameOrigin=!!origin&&new URL(origin).host===req.headers.host;}catch{}
@@ -64,7 +65,7 @@ export function createPlayersHandler(options={}){
     return res.status(200).json(await service.refreshRankings(config.code,b));
    }
    const input=await resolvePlayerWidget(config,owner?{...q,preview:'1'}:q,req,{...options,playerOwnerAuthorized:owner});
-   if(owner&&!input._widget)input._widget=normalizePlayersPage({modules:playerModuleIds,achievements:{enabled:true,featured:true,families:['clubs','awards','allstars','games','special']}});
+   if((owner||publicDirectory)&&!input._widget)input._widget=normalizePlayersPage({modules:playerModuleIds,achievements:{enabled:true,featured:true,families:['clubs','awards','allstars','games','special']}});
    const data=await service[action==='directory-contexts'?'directoryContexts':action](config.code,input,{preview:owner||preview&&!input._directoryOnlyPublished,owner});
    if(action==='profile'&&input._widget){data.contexts=data.contexts.filter(b=>(!input._siteSeasonIds||input._siteSeasonIds.includes(b.seasonId))&&['competitionId','seasonId','groupId','phaseId','teamId'].every(k=>!input._widget.scope[k]||b[k]===input._widget.scope[k]));data.lockedScope=input._widget.scope;data.modules=input._widget.modules.map(id=>({id,state:id==='rankings'&&!data.scope.seasonId?'unavailable':'lazy'}));}
    return res.status(200).json(data);
