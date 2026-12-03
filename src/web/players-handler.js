@@ -15,7 +15,7 @@ export function createPlayersHandler(options={}){
   const mode=playerAccessMode(env);
   res.setHeader('vary','Authorization, Cookie');
   if(mode==='off')return fail(404,'Player Universe is disabled.');
-  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
+  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements','population'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
   if(![...mutations,...reads,'access','login','logout'].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)||['login','logout'].includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}
@@ -34,7 +34,7 @@ export function createPlayersHandler(options={}){
   if(owner&&req.headers.origin){try{if(new URL(req.headers.origin).host!==req.headers.host)throw Error();}catch{return fail(403,'Invalid origin');}}
   // Owner reads cannot activate public policy or run broad imports/destructive jobs.
   if(owner&&mutations.includes(action)&&!bearer)return fail(403,'Operator preparation requires explicit owner bearer access.');
-  if(owner&&mutations.includes(action)&&!['bootstrap','drain','prepare-achievements'].includes(action))return fail(403,'Public publication and destructive actions are disabled in owner mode.');
+  if(owner&&mutations.includes(action)&&!['bootstrap','drain','prepare-achievements','population'].includes(action))return fail(403,'Public publication and destructive actions are disabled in owner mode.');
   const preview=owner||q.preview==='1',protectedRequest=!owner&&(preview||mutations.includes(action));
   if(protectedRequest){
    const secret=playerSecret(config,env);if(!secret||!hasBearerSecret(req,secret))return fail(401,'Organization access required.');
@@ -45,6 +45,7 @@ export function createPlayersHandler(options={}){
   try{
    if(method==='POST'){
     let b;try{if(Buffer.byteLength(JSON.stringify(req.body??''))>16000)throw Error();b=typeof req.body==='string'?JSON.parse(req.body):req.body;if(!b||Array.isArray(b))throw Error();}catch{return fail(400,'Invalid body');}
+    if(action==='population'){if(!owner||!bearer)return fail(403,'Dedicated owner operator access required.');const {preparePlayerPopulation}=await import('../app/player-population.js');return res.status(200).json(await preparePlayerPopulation(config.code,b,options));}
     if(owner){const ids=action==='bootstrap'?b.gameIds:b.playerIds;if(!Array.isArray(ids)||ids.length<1||ids.length>5||new Set(ids).size!==ids.length||ids.some(x=>!isGameId(x))||b.resume===true)return fail(400,'Owner preparation requires 1–5 explicit owned IDs; broad preparation is disabled.');}
     if(['publish','hide'].includes(action)){
      if(!isGameId(b.playerId)||!Number.isSafeInteger(b.revision)||b.revision<0||action==='publish'&&b.publicationApproved!==true||b.portraitAllowed!==undefined&&typeof b.portraitAllowed!=='boolean')return fail(400,'Explicit publication approval and revision required.');

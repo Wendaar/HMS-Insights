@@ -251,3 +251,8 @@ Owner accepts the functional architecture but rejects the previous final artwork
 ## Real Data Feedback #01 · 2026-12-03
 
 [Approved originals, implementation and acceptance](real-data-feedback-01/ACCEPTANCE.md) refine the real-data presentation on top of merged #97/#98. Opt-in semantic colors/icons, dark navigation, prepared cumulative/count/rate charts, adaptive opponents, verified physical venue registry/map, canonical zone bubbles and an eight-hour owner session preserve all existing 71 roadmap feature IDs. The existing centralized achievement artwork remains unchanged. This branch is delivered in the existing isolated protected Preview; no production promotion/migration/merge or next phase is included. V2c.2 Cards/Social Studio, final Hall/achievement art and V2d Spotlight remain deferred.
+
+
+## PHM internal use · owner authorization 2026-12-03
+
+The owner authorizes production Real Data Feedback #01 and expansion from five profiles to all eligible PHM canonical players, current season first. [Operational rollout](production-private/PHM-INTERNAL-ROLLOUT.md) retains owner-only access, bounded resumable preparation and the existing import/daily synchronization hooks. No new environment/service or public portal publication. The owner additionally approves a one-time cap of20,000 SQL operations,15 active minutes,250MB processed and$0.25, with stop-on-pressure. Final achievement artwork and badge collection, premium Hall background/polish, Collectible Player Cards, Social Studio card integration, Broadcast Player Spotlight and advanced Player Intelligence remain deferred. All original roadmap requirements remain.

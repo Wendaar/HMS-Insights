@@ -5,6 +5,7 @@ import { isGameId } from "../domain/game-summary.js";
 
 export async function processFinishedGame(gameId, options = {}) {
   if (!isGameId(gameId)) throw new Error("Neplatné gameId.");
+  const preparationDeadline=Date.now()+50000;
   const fetchResponses = options.fetchResponses ?? fetchFinishedGameResponses;
   const persist = options.persist ?? persistAnalysisPostgres;
   const responses = await fetchResponses(gameId, options);
@@ -23,7 +24,7 @@ export async function processFinishedGame(gameId, options = {}) {
   // Optional additive Player Intelligence migration. Canonical import succeeds
   // even when a bounded post-commit drain fails; durable generations stay dirty.
   if(!options.persist&&options.refreshPlayers!==false){
-    try{const {playerRepository}=await import('../infrastructure/player-intelligence-repository.js');await playerRepository(options).drain(analysis.game.organizationId,{limit:50});}
+    try{const {refreshImportedPlayers}=await import('./player-incremental.js');await refreshImportedPlayers(analysis,{...options,preparationDeadline});}
     catch{/* No public/legacy import error or sensitive DB diagnostic exposure. */}
   }
   return {

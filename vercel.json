@@ -92,6 +92,7 @@
   ],
   "rewrites": [
     {"source":"/api/players","destination":"/api/game-summary?view=players"},
+    {"source":"/players/:org([a-z0-9-]+)","destination":"/players/index.html"},
     {"source":"/players/:org([a-z0-9-]+)/:playerId([a-fA-F0-9-]{36})","destination":"/players/index.html"},
     {"source":"/control/apps/player-profiles","destination":"/players/index.html"},
     {"source":"/photo-archive","destination":"/photo-archive/index.html"},

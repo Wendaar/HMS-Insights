@@ -1,8 +1,8 @@
 export function playerReturnTo(value,org){
  try{
   if(!/^[a-z0-9-]+$/i.test(String(org)))return null;const u=new URL(value,'https://hms.invalid');
-  if(u.origin!=='https://hms.invalid'||!new RegExp('^/players/'+String(org).replace(/[^a-z0-9-]/gi,'')+'/[a-f0-9-]{36}/?$','i').test(u.pathname))return null;
-  const allowed=['lang','modules','range','role','competitionId','seasonId','groupId','phaseId','teamId','widgetInstanceId'];
+  if(u.origin!=='https://hms.invalid'||!new RegExp('^/players/'+org+'(?:/[a-f0-9-]{36})?/?$','i').test(u.pathname))return null;
+  const allowed=['lang','modules','range','role','competitionId','seasonId','groupId','phaseId','teamId','widgetInstanceId','playerId','q'];
   for(const key of [...u.searchParams.keys()])if(!allowed.includes(key))u.searchParams.delete(key);
   return u.pathname+u.search+(/^#(?:achievements|overview)(?:[/?].*)?$/.test(u.hash)?u.hash:'');
  }catch{return null;}
