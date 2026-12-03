@@ -1,5 +1,7 @@
 # Real Data Feedback #01 · acceptance
 
+Reviewable [PR #99](https://github.com/Wendaar/HMS-Insights/pull/99), based on merged #97/#98. [Temporary access cleanup](evidence/access-cleanup.json) revoked five task automation bypasses and verified HTTP302 Vercel protection; regular owner/team sign-in remains available.
+
 [Implementation/security/data notes](IMPLEMENTATION.md) · [visual comparison and deviations](VISUAL-COMPARISON.md) · [approved specification](CODEX-SPEC.md) · [reference hashes](evidence/reference-hashes.json).
 
 ## Delivery
