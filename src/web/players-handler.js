@@ -15,7 +15,7 @@ export function createPlayersHandler(options={}){
   let mode=playerAccessMode(env);
   res.setHeader('vary','Authorization, Cookie');
   if(mode==='off')return fail(404,'Player Universe is disabled.');
-  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements','population'],reads=['profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
+  const mutations=['publish','hide','drain','bootstrap','remove-game','refresh-rankings','prepare-achievements','population'],reads=['catalog','profile','search','games','rankings','contexts','breakdown','modules','encounters','directory-contexts','achievements'];
   if(![...mutations,...reads,'access','login','logout'].includes(action))return fail(400,'Unknown player action.');
   const method=mutations.includes(action)||['login','logout'].includes(action)?'POST':'GET';if(req.method!==method){res.setHeader('allow',method);return fail(405,'Method not allowed');}
   let config;try{config=organizationConfig(q.org,env);}catch{return fail(404,'Organization unavailable');}

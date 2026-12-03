@@ -1,5 +1,7 @@
 # HMS Player Universe — master roadmap
 
+Current operational extension: [PHM full competition/season scope](production-private/PHM-SCOPE-EXPANSION.md), reusing Team Compare's verified catalog, default PHM Cup2026–2027 and bounded durable historical preparation. This does not start a later roadmap phase or imply complete historical coverage.
+
 Updated 2026-12-02. Current shared product ledger, read with [design/delivery principles](DESIGN-PRINCIPLES.md). Sources: [original owner request](original/V0-REQUEST.md), [V0 product inventory](../../docs/PLAYER-UNIVERSE.md), [data audit](../../docs/PLAYER-UNIVERSE-DATA-AUDIT.md), [architecture](../../docs/PLAYER-UNIVERSE-ARCHITECTURE.md), [earlier phase plan](../../docs/PLAYER-UNIVERSE-V1.md), subsequent implementations and [current workflow request](workflow/REQUEST.md). Historical documents remain intact; their older phase/status labels are not current delivery claims.
 
 ## Current decision and record semantics
