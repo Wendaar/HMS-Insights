@@ -1,6 +1,6 @@
 import {neon} from '@neondatabase/serverless';
 import {organizationConfig} from './organizations.js';
-import {playerRepository} from '../infrastructure/player-intelligence-repository.js';
+import {playerRepository,playerNamespace} from '../infrastructure/player-intelligence-repository.js';
 import {achievementRepository} from '../infrastructure/player-achievements-repository.js';
 import {performanceVersion} from '../domain/player-performance.js';
 import {achievementVersion} from '../domain/player-achievements.js';
@@ -13,6 +13,17 @@ export async function preparePlayerPopulation(org,input,options={}){
  if(input.seasonId!==undefined&&!isGameId(input.seasonId))throw new TypeError('Invalid season');
  const db=options.sql??neon(env.DATABASE_URL),sql={query:async(t,v=[])=>{if(metrics.queries>=100||Date.now()-started>20000||metrics.bytes>20000000)throw Error('Population batch budget');metrics.queries++;metrics.transactions++;const s=performance.now(),rows=await db.query(t,v);metrics.sqlMs+=performance.now()-s;metrics.bytes+=Buffer.byteLength(JSON.stringify(rows))+Buffer.byteLength(JSON.stringify(v));return rows;}},repo=playerRepository({env,sql}),ach=achievementRepository({...options,env,sql});
  const done=data=>({...data,metrics:{...metrics,elapsedMs:Date.now()-started}});
+ if(input.operation==='publish-prepared'){
+  if(input.publicationApproved!==true||typeof input.portraitAllowed!=='boolean')throw new TypeError('Explicit publication approval required');
+  const pressure=(await sql.query("select count(*) filter(where state='active')::int active,count(*) filter(where wait_event_type='Lock' and query_start<now()-interval '3 seconds')::int blocked from pg_stat_activity where datname=current_database()"))[0];if(pressure.active>20||pressure.blocked>0)throw Error('Shared resource pressure; publication stopped');
+  const rows=await sql.query(`insert into player_intelligence_publications(namespace,organization_id,player_id,public,portrait_allowed)
+   select $1,s.organization_id,s.player_id,true,$5 from player_intelligence_state s join player_achievement_jobs j using(organization_id,player_id)
+   where s.organization_id=$2::uuid and s.generation=s.cached_generation and j.cached_generation=s.generation and j.cached_source_generation=j.source_generation and j.model_version=$4
+   and exists(select 1 from player_intelligence_modules m where m.organization_id=s.organization_id and m.player_id=s.player_id and m.generation=s.generation and m.model_version=$3)
+   and not exists(select 1 from player_intelligence_publications p where p.namespace=$1 and p.organization_id=s.organization_id and p.player_id=s.player_id)
+   order by s.player_id limit 50 on conflict do nothing returning player_id`,[playerNamespace(env),config.id,performanceVersion,achievementVersion,input.portraitAllowed]);
+  return done({published:rows.length,done:rows.length<50});
+ }
  if(input.operation==='inventory'){
   const seasons=await sql.query(`select g.season_id,g.season_name,max(g.played_on)::text latest,count(*)::int games,min(g.played_on)::text earliest,
    (select count(distinct p.player_id)::int from player_game_stats p join games x using(game_id) where x.organization_id=$1::uuid and x.season_id=g.season_id) skaters,
@@ -27,7 +38,12 @@ export async function preparePlayerPopulation(org,input,options={}){
  if(input.operation==='rankings'){
   if(!['skater','goalie'].includes(input.role))throw new TypeError('Ranking role');
   const service=createPlayerIntelligence({...options,env,sql,fetchImpl:async(...args)=>{if(++metrics.upstream>4)throw Error('Ranking upstream bound');return (options.fetchImpl??fetch)(...args);}});
-  return done(await service.refreshRankings(config.code,{range:'season',seasonId:input.seasonId,role:input.role}));
+  // Verify season/team ownership from existing canonical imports, rather than
+  // fan out through every HMS competition/group and optional branding endpoint.
+  // The full official table must still contain only these verified team IDs.
+  const seasons=await sql.query('select distinct competition_id from games where organization_id=$1::uuid and season_id=$2::uuid limit 2',[config.id,input.seasonId]);if(seasons.length!==1)throw Error('Ambiguous canonical season');
+  const teams=await sql.query('select home_team_id as id from games where organization_id=$1::uuid and season_id=$2::uuid union select away_team_id as id from games where organization_id=$1::uuid and season_id=$2::uuid limit 2001',[config.id,input.seasonId]);if(teams.length>2000)throw Error('Canonical team bound');
+  return done(await service.refreshRankings(config.code,{range:'season',seasonId:input.seasonId,role:input.role},{organization:config,scope:{organisationId:config.id,seasonId:input.seasonId,competitionId:seasons[0].competition_id},directory:{teams}}));
  }
  if(input.operation==='bootstrap'){
   const slug='season-'+input.seasonId,old=(await sql.query("select draft,revision from hms_tool_instances where tool='player-preparation' and organization=$1 and slug=$2",[config.code,slug]))[0],after=old?.draft.afterGame??null;
