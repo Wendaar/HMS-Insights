@@ -1,5 +1,15 @@
 # PHM internal production rollout
 
+## Superseding PHM public-access authorization
+
+On 2026-12-03 the owner requested PHM profiles without sign-in, superseding the earlier owner-only restriction for these reads. The production environment remains the same. `HMS_PLAYER_PUBLIC_ORGANIZATIONS=PHM` opens the native directory and standalone profile/achievement reads for PHM only, using existing per-player publication/portrait grants. Other organizations retain the prior mode; the global `off` switch remains a kill switch. Administrative/import/preparation mutations still require credentials. Existing Site Builder, widget and portal configurations are unchanged.
+
+The explicit `publish-prepared` operator operation grants at most50 previously unconfigured, fully prepared identities per request, checks shared resource pressure, requires explicit publication/portrait approval and never changes an existing publication row (including hidden players). Future identities remain unpublished until an operator grants publication. Revocation continues through the existing publication policy. Public requests remain SELECT-only and cannot prepare data or trigger historical retrieval.
+
+The reported player-link failure was reproduced: the same prepared profile returned200 with a clean scope and400 with `seasonId=undefined`. Shared URL serialization now excludes absent selector values, clearing a filter deletes the key, and standalone/profile entry points recognize legacy `undefined`/`null` sentinels. Other malformed IDs still reach strict server validation; widget locks and organization boundaries remain authoritative.
+
+Bounded ranking preparation now verifies season/competition/team ownership against existing canonical games and requests one complete official table per role, instead of traversing unrelated directory/branding sources. Every returned team must belong to the verified canonical season; incomplete/foreign source populations still fail closed. No computed substitutes for official rankings are introduced. Publication/env rollback: remove the PHM public allowlist first, restoring existing owner-only access without deleting prepared data; preserve prior deployment `dpl_AsB7TbTroFhW9Z9nF9CcAPLzbq41`. No migration.
+
 Owner authorization: deploy approved Real Data Feedback #01 and prepare all eligible PHM players from existing canonical data. PR #99 is deployed as `e881fab4e48df1a0511effe4d57cc027ac6c4c84`. No new environment, paid service or schema migration. Public Player Universe remains disabled.
 
 The first production batch restored five prior profiles and prepared five additional people, including goalies: 6.03 seconds wall time, four API calls, conservative SQL upper bound150. The initial materialized population was748 identities/2,640 facts, all pending the new model version. These figures are not a complete PHM census. The owner separately approved campaign caps of20,000 SQL operations,15 active minutes,250MB processed and$0.25, with immediate stop on any cap or resource pressure.
