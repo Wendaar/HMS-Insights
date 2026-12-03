@@ -1,5 +1,7 @@
 # Consolidated production checkpoint · 2026-12-03
 
+Integrated [PR #97](https://github.com/Wendaar/HMS-Insights/pull/97) targets main and includes the #87–#96 ancestor stack. New private-mode implementation: `c12d08ca2346497457fcb3f18b1333a33083b389`.
+
 **NO-GO for production execution. GO for review of this integrated release candidate.** No production merge, migration, environment change, deployment, preparation or publication was executed. This checkpoint replaces the previously proposed separate PHM Private Alpha strategy. There is no separate Alpha application, Vercel project, duplicate preparation database or new continuous job. Existing protected Preview remains available as previously delivered; its product/visual acceptance was not repeated.
 
 ## Candidate and exact proposed release order
