@@ -1,3 +1,4 @@
+import {packPlayerProjections,restoredProjectionSQL} from './player-projection-payload.js';
 import {neon} from '@neondatabase/serverless';
 import {aggregatePlayerFacts} from '../domain/player-intelligence.js';
 import {performanceContexts,performanceVersion} from '../domain/player-performance.js';
@@ -30,9 +31,9 @@ export function playerRepository({env=process.env,sql}={}){
    if(contexts.length>32){const results=[];for(let i=0;i<contexts.length;i+=32)results.push(...await this.saveModules(org,player,generation,contexts.slice(i,i+32)));return results;}
    if(Buffer.byteLength(JSON.stringify(contexts))>4000000)throw new RangeError('Module preparation payload bound');
    return query(`insert into player_intelligence_modules(organization_id,player_id,scope_key,generation,model_version,projection)
-    select $1::uuid,$2::uuid,c->>'key',$3,$4,c->'projection' from jsonb_array_elements($5::jsonb) c
+    select $1::uuid,$2::uuid,c->>'key',$3,$4,${restoredProjectionSQL('$5')} from jsonb_array_elements($5::jsonb->'contexts') c
     where exists(select 1 from player_intelligence_state where organization_id=$1::uuid and player_id=$2::uuid and generation=$3)
-    on conflict(organization_id,player_id,scope_key) do update set generation=excluded.generation,model_version=excluded.model_version,projection=excluded.projection,aggregated_at=now() where player_intelligence_modules.generation<=excluded.generation and (player_intelligence_modules.generation is distinct from excluded.generation or player_intelligence_modules.model_version is distinct from excluded.model_version or player_intelligence_modules.projection is distinct from excluded.projection) returning scope_key`,[org,player,generation,performanceVersion,JSON.stringify(contexts)]);
+    on conflict(organization_id,player_id,scope_key) do update set generation=excluded.generation,model_version=excluded.model_version,projection=excluded.projection,aggregated_at=now() where player_intelligence_modules.generation<=excluded.generation and (player_intelligence_modules.generation is distinct from excluded.generation or player_intelligence_modules.model_version is distinct from excluded.model_version or player_intelligence_modules.projection is distinct from excluded.projection) returning scope_key`,[org,player,generation,performanceVersion,JSON.stringify(packPlayerProjections(contexts))]);
   },
   async games(org,player,scope,{last,limit=20,opponentId=null,recordMetric=null,recordValue=null,venueId=null}={}){
    const args=[org,player,scope.role],clauses=['organization_id=$1::uuid','player_id=$2::uuid','role=$3'];
