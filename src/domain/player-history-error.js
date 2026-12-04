@@ -1,6 +1,6 @@
 // Bounded operator diagnostics; never return source/SQL messages or credentials.
 export class PlayerHistoryError extends Error {
- constructor(code,{gameId,sourceStatus}={}){super('Historical preparation stopped.');this.code=code;if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(gameId??''))this.gameId=gameId;if(Number.isInteger(sourceStatus)&&sourceStatus>=400&&sourceStatus<=599)this.sourceStatus=sourceStatus;}
+ constructor(code,{gameId,sourceStatus,databaseCode}={}){super('Historical preparation stopped.');this.code=code;if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(gameId??''))this.gameId=gameId;if(Number.isInteger(sourceStatus)&&sourceStatus>=400&&sourceStatus<=599)this.sourceStatus=sourceStatus;if(/^[0-9]{2}[A-Z0-9]{3}$/.test(databaseCode??''))this.databaseCode=databaseCode;}
 }
 export function playerHistoryError(error,gameId){
  if(error instanceof PlayerHistoryError)return error;
@@ -22,5 +22,11 @@ export function playerHistoryError(error,gameId){
  else if(/pouze dokončený zápas/.test(message))code='SOURCE_GAME_NOT_FINISHED';
  else if(/Neplatná číselná hodnota|out of range/.test(message))code='SOURCE_NUMBER_INVALID';
  else if(/violates.*constraint/i.test(message))code='CANONICAL_CONSTRAINT';
- return new PlayerHistoryError(code,{gameId,sourceStatus});
+ else if(/cannot affect row a second time/i.test(message))code='DUPLICATE_CANONICAL_INPUT';
+ else if(/Cannot read properties|is not a function/i.test(message))code='SOURCE_RECORD_SHAPE_INVALID';
+ const databaseCode=error?.code;
+ if(/^22[A-Z0-9]{3}$/.test(databaseCode??''))code='SOURCE_VALUE_INVALID';
+ else if(/^23[A-Z0-9]{3}$/.test(databaseCode??''))code='CANONICAL_CONSTRAINT';
+ else if(databaseCode==='57014')code='DATABASE_TIMEOUT';
+ return new PlayerHistoryError(code,{gameId,sourceStatus,databaseCode});
 }
