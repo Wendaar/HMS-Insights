@@ -1,3 +1,4 @@
+import {verifiedGameStars} from '../domain/player-source-evidence.js';
 import {achievementService} from './player-achievements.js';
 import {sportingImage} from '../../public/game-report-media.js';
 import {createHmac,timingSafeEqual} from 'node:crypto';
@@ -73,7 +74,7 @@ export function createPlayerIntelligence(options={}){
    // sporting media in private only. Publication/portrait grants stay unchanged.
    if(owner&&preview&&playerAccessMode(env)==='owner'){
     const identity=resolved.state.projection.buckets.filter(b=>['role',...dimensions].every(k=>!resolved.scope[k]||b[k]===resolved.scope[k])).map(b=>b.identity).filter(Boolean).sort((a,b)=>a.observedOn.localeCompare(b.observedOn)).at(-1)??resolved.state.projection.identity;
-    data.identity.portraitUrl=sportingImage(identity?.portraitUrl);
+    data.identity.portraitUrl=sportingImage((resolved.state.projection.metadata&&Object.hasOwn(resolved.state.projection.metadata,'portraitUrl')?resolved.state.projection.metadata.portraitUrl:identity?.portraitUrl));
    }
    if(input._widget?.achievements?.enabled){const prepared=await achievements.read(org,{...input,...data.scope},{preview});data.achievements={state:prepared.state,featured:prepared.featured,settings:input._widget.achievements,modelVersion:prepared.modelVersion};}if(input.modules&&!input._widget){const ids=String(input.modules).split(',');if(ids.length>14||new Set(ids).size!==ids.length||ids.some(id=>!['overview','rankings','breakdown','games',...performanceModules].includes(id)))throw new TypeError('Modules');data.modules=ids.map(id=>({id,state:'lazy'}));}return data;},
   async modules(org,input,{preview=false}={}){
@@ -114,7 +115,7 @@ export function createPlayerIntelligence(options={}){
    let recordMetric=null,recordValue=null;if(input.recordId){const keys={'max-goals':'goals','max-assists':'assists','max-points':'points','max-saves':'saves'};recordMetric=keys[input.recordId];if(!recordMetric)throw new TypeError('Record');const cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);recordValue=cache?.records.items.find(r=>r.id===input.recordId)?.value;if(recordValue===null||recordValue===undefined)throw new TypeError('Unavailable record');}
    const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null,venueId??null]));
    const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit);
-   return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
+   return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,points:r.fact.goals!=null&&r.fact.assists!=null?r.fact.goals+r.fact.assists:null,stars:verifiedGameStars(r.fact.evidence),saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
   },
   async rankings(org,input,{preview=false,_resolved=null}={}){
    const {config,scope,playerId}=_resolved??await resolve(org,input,preview);
@@ -149,6 +150,7 @@ export function createPlayerIntelligence(options={}){
    }
    const byTeam=new Map();for(const p of players){if(!byTeam.has(p.teamId))byTeam.set(p.teamId,[]);byTeam.get(p.teamId).push(p);}
    const items=[...rankingItems(players,scope.role),...[...byTeam].flatMap(([teamId,people])=>rankingItems(people,scope.role,teamId))];
+   const metadata=new Map(),ambiguous=new Set();for(const p of players){if(!p.imageUrl&&!rows.some(r=>String(r.PlayerId).toLowerCase()===p.id&&Object.hasOwn(r,'PlayerLogo')&&(r.PlayerLogo===null||r.PlayerLogo==='')))continue;if(metadata.has(p.id)&&metadata.get(p.id).portraitUrl!==p.imageUrl)ambiguous.add(p.id);metadata.set(p.id,{playerId:p.id,portraitUrl:p.imageUrl,source:'hms-official-table'});}if(repository.saveMetadata)await repository.saveMetadata(context.organization.id,[...metadata.values()].filter(p=>!ambiguous.has(p.playerId)));
    const refreshed=await repository.saveRankings(context.organization.id,officialRankKey(scope),scope.role,{minGames:1,ruleVersion:'player-metric-rankings-v2',items,verifiedScope:context.scope,verifiedTeamIds:[...allowed]},generation);return {refreshed,population:players.length};
   }
  };

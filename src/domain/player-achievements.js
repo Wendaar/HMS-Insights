@@ -1,3 +1,4 @@
+import {verifiedGameStars} from './player-source-evidence.js';
 import {achievementCatalog,achievementVersion} from '../../public/players/achievement-catalog.js';
 import {calculatePerformance} from './player-performance.js';
 import {reviewedVenue} from './venue-registry.js';
@@ -32,7 +33,7 @@ export function achievementOccurrences(rows){
   const goals=Array.isArray(r.event_snapshot?.events)&&r.event_snapshot.collections?.goals===true?r.event_snapshot.events.filter(x=>x.type==='goal'&&lower(x.player?.id)===r.player_id&&lower(x.teamId)===r.team_id).map(x=>({playerId:r.player_id,teamId:r.team_id,elapsedSeconds:r.event_snapshot.clockBasis==='game-elapsed'&&Number.isFinite(x.clockSeconds)?x.clockSeconds:null,gameTime:x.clock??null,playerName:f.name})):[];
   const g={gameId:r.game_id,organizationId:r.organization_id,competitionId:r.competition_id,seasonId:r.season_id,groupId:r.group_id,scoreWasOverridden:r.score_was_overridden===true,goals,teamStats:[{teamId:r.team_id,goals:0,goalsAgainst:0},{teamId:null,goals:0,goalsAgainst:0}],playerStats:!goalie&&known(f.goals)&&known(f.assists)?[{playerId:r.player_id,teamId:r.team_id,goals:f.goals,assists:f.assists,points:f.goals+f.assists}]:[],goalieStats:goalie&&appearance&&proof&&e.shotsVerified===true&&known(f.saves)?[{playerId:r.player_id,teamId:r.team_id,saves:f.saves}]:[]};
   for(const x of detectPriklepy(g))if(x.playerId===r.player_id&&['HATTRICK','MULTIPOINT_GAME','EARLY_GOAL','BIG_SAVES'].includes(x.type))add(x.type,x.facts,'computed-insight');
-  if(proof&&e.starsVerified===true&&known(e.stars)&&e.stars>0)add('GAME_STAR',e.stars,'official-game-star');
+  if(verifiedGameStars(e)>0)add('GAME_STAR',e.stars,'official-game-star');
   if(goalie&&appearance&&proof&&e.shutoutVerified===true&&f.ga===0)add('SHUTOUT',1);
  }
  const seasons=new Map();for(const r of rows.filter(r=>r.role==='skater')){const key=r.season_id+'|'+r.competition_id;if(!seasons.has(key))seasons.set(key,[]);seasons.get(key).push(r);}
@@ -65,7 +66,7 @@ export function prepareAchievements(rows,{sources=[],sourceStates={awards:'unava
    return {...family(d,value,{current,basis,knownGames,totalGames:selected.length}),evidence:selected.slice(-3).map(r=>({gameId:r.game_id,date:date(r.played_on),reportUrl:r.fact.reportVerified===true?'/game-center/'+r.game_id:null})),evidenceNote:'bounded sample; aggregate basis, not complete attainment chronology'};
   });
   const events=occurrences.filter(o=>matchesScope(o,scope));
-  const games=achievementCatalog.filter(d=>d.category==='games'&&d.roles.includes(scope.role)).map(d=>{const a=events.filter(o=>o.id===d.id);return {id:d.id,category:'games',source:d.id==='GAME_STAR'?'official-game-star':'computed-insight',value:a.length,attained:a.length?1:null,state:a.length?'earned':'unverified',date:a[0]?.date??null,basis:'recorded-history; absence is not first-ever proof'};});
+  const games=achievementCatalog.filter(d=>d.category==='games'&&d.roles.includes(scope.role)).map(d=>{const a=events.filter(o=>o.id===d.id);return {id:d.id,category:'games',source:d.id==='GAME_STAR'?'official-game-star':'computed-insight',value:d.id==='GAME_STAR'&&!selected.some(r=>verifiedGameStars(r.fact.evidence)!==null)?null:a.length,attained:a.length?1:null,state:a.length?'earned':d.id==='GAME_STAR'&&selected.some(r=>verifiedGameStars(r.fact.evidence)!==null)?'in-progress':'unverified',date:a[0]?.date??null,basis:'recorded-history; absence is not first-ever proof'};});
   const scoped=sources.filter(s=>s.role===scope.role&&dimensions.every(k=>!scope[k]||s[k]===scope[k])).map(s=>({...s,attained:1,state:'earned'}));
   const all=[...scoped,...families.filter(f=>f.attained),...games.filter(f=>f.attained)],featured=all.sort((a,b)=>(a.category==='awards'?0:a.category==='clubs'?1:a.category==='allstars'?2:3)-(b.category==='awards'?0:b.category==='clubs'?1:b.category==='allstars'?2:3)||a.id.localeCompare(b.id)).slice(0,4).map(({id,category,attained,source,name,mediaUrl})=>({id,category,attained,source,name,mediaUrl}));
   const next=families.filter(f=>f.next&&f.value!==null).sort((a,b)=>(b.current??b.value)/b.next-(a.current??a.value)/a.next).map(f=>f.id);

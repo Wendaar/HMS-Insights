@@ -1,3 +1,4 @@
+import {sourcePlayerEvidence} from '../domain/player-source-evidence.js';
 import {hmsMediaContext} from './media-context.js';
 import { buildEventSnapshot, selectEventGroup, uniqueEvents } from "./event-snapshot.js";
 import { enrichEventGroups } from "./public-event-metadata.js";
@@ -300,6 +301,8 @@ export function normalizeHmsGame(gameEventsResponse, lineupResponse, gameDetailR
   normalized.eventSnapshot.branding=hmsMediaContext({Phase:phase,Group:group,Season:season,Competition:competition,Organization:gameResponse.Organization,Venue:gameResponse.Venue??lineupResponse.Venue});
   normalized.eventSnapshot.faceoffs = faceoffSnapshot(gameEventsResponse, gameDetailResponse, publicMetadata, normalized, players);
   normalized.eventSnapshot.roster=[...players.values()].map(p=>({id:p.playerId,teamId:p.teamId,isGoalie:p.isGoalie,name:p.playerName,number:p.number,imageUrl:p.playerImageUrl,...(p.position?{position:p.position}:{})}));
+  // Reuse already fetched, identity-bound public metadata. No extra import read.
+  if(publicMetadata){try{const metadata=sourcePlayerEvidence(normalized,publicMetadata,normalized.eventSnapshot.roster);normalized.eventSnapshot.playerEvidenceSource='verified-source';normalized.eventSnapshot.playerEvidence=metadata.evidence;normalized.eventSnapshot.playerMetadataRevision=metadata.revision;for(const p of normalized.eventSnapshot.roster){const image=metadata.players.find(m=>m.playerId===p.id.toLowerCase())?.portraitUrl;if(image){p.imageUrl=image;for(const row of [...normalized.playerStats,...normalized.goalieStats,...normalized.players])if(row.playerId.toLowerCase()===p.id.toLowerCase()){row.playerImageUrl=image;row.playerImageTemplateUrl=null;}}}}catch{/* Optional source fails closed; never invent zero Stars. */}}
   normalized.eventSnapshot.jerseyColors={home:jerseyColor(gameResponse.homeJerseyColor),away:jerseyColor(gameResponse.awayJerseyColor)};
   normalized.eventSnapshot.media = { albumUrl: flickrAlbum(gameResponse.flickrAlbum)
     ?? (publicMetadata?.gameId?.toLowerCase()===gameId.toLowerCase()?flickrAlbum(publicMetadata.flickrAlbum):null) };
