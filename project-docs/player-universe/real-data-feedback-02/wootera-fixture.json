@@ -1,0 +1,13 @@
+{
+  "status": "proposal-only-not-a-token",
+  "parentOrigin": "https://extras.example.invalid",
+  "organization": "example-org",
+  "externalIdNamespace": "hms-player-uuid-to-be-confirmed",
+  "externalPlayerId": "00000050-1111-4111-8111-111111111111",
+  "lang": "cs",
+  "context": {
+    "role": "skater",
+    "seasonId": "00000010-1111-4111-8111-111111111111"
+  },
+  "authorization": "publication-check-for-public; agreed-server-exchange-required-for-private"
+}

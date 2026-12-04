@@ -15,19 +15,30 @@ export class PlayerError extends Error{constructor(status,message){super(message
 export function playerSecret(org,env){return env[`HMS_${org.code}_PORTAL_ADMIN_SECRET`]||env[`HMS_${org.code}_TOOLS_ADMIN_SECRET`]||env[`HMS_${org.code}_WEBHOOK_SECRET`]||(org.code==='PHM'?env.HMS_WEBHOOK_SECRET:null);}
 
 const officialRankKey=scope=>JSON.stringify({role:scope.role,seasonId:scope.seasonId,groupId:scope.groupId??null,phaseId:scope.phaseId??null});
-function rankingItems(players,role,contextTeamId=null){
+export function rankingItems(players,role,contextTeamId=null){
  const items=[];
  if(role==='skater'){
   const grouped=new Map();for(const p of players){const old=grouped.get(p.id)??{id:p.id,points:0,goals:0,games:0};if(![p.points,p.goals,p.games].every(Number.isFinite))throw new Error('Incomplete ranking population');old.points+=p.points;old.goals+=p.goals;old.games+=p.games;grouped.set(p.id,old);}
   const population=[...grouped.values()].filter(p=>p.games>0),ranks=pointRanks(population);for(const p of population)items.push({playerId:p.id,metric:'points',value:p.points,rank:ranks.get(p.id),population:population.length,basis:'official-person-totals',contextTeamId});
-  const starsPopulation=players.filter(p=>p.games>0&&p.stars!==null).length;for(const p of rankLeaders(players,'stars',20000))items.push({playerId:p.id,teamId:p.teamId,team:p.team,metric:'stars',value:p.value,rank:p.rank,population:starsPopulation,basis:'official-player-team',contextTeamId});
- }else for(const metric of ['gaa','savePercentage']){const population=players.filter(p=>p.games>0&&Number.isFinite(p[metric==='gaa'?'gaa':'sv'])).length;for(const p of rankLeaders(players,metric,20000))items.push({playerId:p.id,teamId:p.teamId,team:p.team,metric,value:p.value,rank:p.rank,population,basis:'official-player-team',contextTeamId});}
+  // Computed official-person count ranks: complete metric per person; ties share
+  // competition rank (1,2,2,4). Points retain the accepted P then G tiebreak.
+  for(const [metric,field] of [['appearances','games'],['goals','goals'],['assists','assists']]){
+   const people=new Map();for(const p of players){const entry=people.get(p.id)??{id:p.id,value:0,known:true,games:0};entry.known=entry.known&&Number.isSafeInteger(p[field]);entry.value+=p[field]??0;entry.games+=p.games;people.set(p.id,entry);}
+   const population=[...people.values()].filter(p=>p.known&&p.games>0).sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id));let rank=0,previous=null;
+   population.forEach((p,i)=>{if(p.value!==previous)rank=i+1;previous=p.value;items.push({playerId:p.id,metric,value:p.value,rank,population:population.length,basis:'official-person-totals',contextTeamId});});
+  }
+  const starsPopulation=players.filter(p=>p.games>0&&p.stars!==null).length;for(const p of rankLeaders(players,'stars',20000))items.push({playerId:p.id,teamId:p.teamId,team:p.team,teamLogoUrl:p.teamLogoUrl,metric:'stars',value:p.value,rank:p.rank,population:starsPopulation,basis:'official-player-team',contextTeamId});
+ }else for(const metric of ['gaa','savePercentage']){const population=players.filter(p=>p.games>0&&Number.isFinite(p[metric==='gaa'?'gaa':'sv'])).length;for(const p of rankLeaders(players,metric,20000))items.push({playerId:p.id,teamId:p.teamId,team:p.team,teamLogoUrl:p.teamLogoUrl,metric,value:p.value,rank:p.rank,population,basis:'official-player-team',contextTeamId});}
+ if(role==='goalie')for(const [metric,field] of [['saves','saves'],['wins','wins']]){
+  const population=players.filter(p=>p.games>0&&Number.isSafeInteger(p[field])).sort((a,b)=>b[field]-a[field]||a.id.localeCompare(b.id)||a.teamId.localeCompare(b.teamId));let rank=0,previous=null;
+  population.forEach((p,i)=>{if(p[field]!==previous)rank=i+1;previous=p[field];items.push({playerId:p.id,teamId:p.teamId,team:p.team,teamLogoUrl:p.teamLogoUrl,metric,value:p[field],rank,population:population.length,basis:'official-player-team',contextTeamId});});
+ }
  return items;
 }
 
 const iso=v=>v instanceof Date?v.toISOString():v;
 export function createPlayerIntelligence(options={}){
- const env=options.env??process.env,repository=options.playerRepository??playerRepository(options),rankingPending=new Map(),achievements=achievementService(options);
+ const env=options.env??process.env,repository=options.playerRepository??playerRepository(options),achievements=achievementService(options);
  const orgConfig=org=>organizationConfig(org,env);
  async function resolve(org,input,preview=false){
   const config=orgConfig(org);if(!isGameId(input.playerId))throw new TypeError('Invalid player');
@@ -109,19 +120,7 @@ export function createPlayerIntelligence(options={}){
    const {config,scope,playerId}=_resolved??await resolve(org,input,preview);
    if(!scope.seasonId)return {schemaVersion:1,state:'unavailable',reason:'season-required',items:[]};
    let cached=await repository.rankings(config.id,officialRankKey(scope),scope.role,{playerId,teamId:scope.teamId});
-   // The opt-in Hall/profile experience obeys the V2c.1 read-only cost contract,
-   // including its Overview tab. Authorized preparation refreshes official tables.
-   if(!cached&&(input._widget?.achievements?.enabled||playerAccessMode(env)!=='public'))return {schemaVersion:1,state:'unavailable',reason:'prepared-rankings-required',items:[]};
-   if(!cached){
-    const proof=await repository.rankings(config.id,officialRankKey(scope),scope.role,{proof:true}),key=config.id+officialRankKey(scope);
-    if(proof?.projection.verifiedScope&&proof.projection.verifiedTeamIds){
-     if(!rankingPending.has(key)){
-      if(rankingPending.size>=4)throw new PlayerError(503,'Rankings busy; retry shortly.');
-      const task=this.refreshRankings(org,scope,{organization:config,scope:proof.projection.verifiedScope,directory:{teams:proof.projection.verifiedTeamIds.map(id=>({id}))}}).finally(()=>rankingPending.delete(key));rankingPending.set(key,task);
-     }
-     await rankingPending.get(key);cached=await repository.rankings(config.id,officialRankKey(scope),scope.role,{playerId,teamId:scope.teamId});
-    }
-   }
+   if(!cached)return {schemaVersion:1,state:'unavailable',reason:'prepared-rankings-required',items:[]};
    return cached?{schemaVersion:1,state:'known',source:'HMS official table',asOf:iso(cached.refreshed_at),minGames:cached.projection.minGames,ruleVersion:cached.projection.ruleVersion,truncated:cached.projection.items.length>50,scope,items:cached.projection.items.filter(p=>p.playerId===playerId&&(p.contextTeamId??null)===(scope.teamId??null)).slice(0,50)}:{schemaVersion:1,state:'unavailable',reason:'official-table-not-refreshed',items:[]};
   },
   async contexts(org,input,{preview=false}={}){
@@ -144,12 +143,13 @@ export function createPlayerIntelligence(options={}){
     for(const p of players){const r=raw.get(p.id+'|'+p.teamId),saves=validCount(r?.Svs),ga=validCount(r?.GA),shots=saves!==null&&ga!==null?saves+ga:null;
      // New profiles never treat an official default 0/100 as a real rate when
      // shots are zero/unknown. Preserve the official rounding only if counts agree.
+     p.saves=saves;
      if(!(shots>0)||p.sv===null||Math.abs(p.sv-100*saves/shots)>.1)p.sv=null;
     }
    }
    const byTeam=new Map();for(const p of players){if(!byTeam.has(p.teamId))byTeam.set(p.teamId,[]);byTeam.get(p.teamId).push(p);}
    const items=[...rankingItems(players,scope.role),...[...byTeam].flatMap(([teamId,people])=>rankingItems(people,scope.role,teamId))];
-   const refreshed=await repository.saveRankings(context.organization.id,officialRankKey(scope),scope.role,{minGames:1,ruleVersion:'shared-rankings-v1',items,verifiedScope:context.scope,verifiedTeamIds:[...allowed]},generation);return {refreshed,population:players.length};
+   const refreshed=await repository.saveRankings(context.organization.id,officialRankKey(scope),scope.role,{minGames:1,ruleVersion:'player-metric-rankings-v2',items,verifiedScope:context.scope,verifiedTeamIds:[...allowed]},generation);return {refreshed,population:players.length};
   }
  };
 }

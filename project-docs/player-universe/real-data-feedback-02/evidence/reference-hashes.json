@@ -1,0 +1,41 @@
+{
+  "archiveSha256": "5541943822760e38e77f9897c14a400dd5d9d0a43d47b0042b1cb4a70d4e232e",
+  "files": [
+    {
+      "file": "CODEX-SPEC.md",
+      "bytes": 12450,
+      "sha256": "b63fd7a6cba529f8fb8da8be35189d0fbc8aef28ad1cf421b8cc180e4126abe7",
+      "crcVerified": true
+    },
+    {
+      "file": "VISUAL-PROTOTYPE.html",
+      "bytes": 17927,
+      "sha256": "8c4c46f3c2a229eb76162c323344c5bbcaab6ababf03736fb1065985686f171f",
+      "crcVerified": true
+    },
+    {
+      "file": "HALL-BACKGROUND.webp",
+      "bytes": 154462,
+      "sha256": "aec5de50e259159636fab97c8350ead424e85c3a2e9e30f6142aebc353973993",
+      "crcVerified": true
+    },
+    {
+      "file": "BADGE-INSPIRATION.png",
+      "bytes": 2034373,
+      "sha256": "a2300f8c0b2fe5f4ce1660b6b9a64877911b10e6df4ac8385bb41ebf5c0a491b",
+      "crcVerified": true
+    },
+    {
+      "file": "DESKTOP.png",
+      "bytes": 1079897,
+      "sha256": "4869351d7271aac33e30ff0c43925c55ffb445f7de907cfa88a08b8bf00c5b35",
+      "crcVerified": true
+    },
+    {
+      "file": "MOBILE.png",
+      "bytes": 582247,
+      "sha256": "2dfd3f4bde80737d80973f822fdd454d893f53e0a0b0a7b853fadc92792b07ad",
+      "crcVerified": true
+    }
+  ]
+}

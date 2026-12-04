@@ -15,7 +15,7 @@ test('achievement artwork accepts reviewed replaceable assets and tenant overrid
 test('badge presentation exposes distinct accessible states, sizes and escaped labels',()=>{
  for(const state of ['unlocked','locked','in-progress','unavailable'])for(const size of ['compact','standard','large']){
   const html=renderAchievementBadge({family:'clubs',metric:'GP',attained:10000,state,size,label:'GP <10000>'});
-  assert.ok(html.includes(`data-state="${state}"`));assert.ok(html.includes(`data-size="${size}"`));assert.ok(html.includes('aria-label="GP &lt;10000&gt;"'));assert.ok(html.includes('data-digits="5"'));assert.ok(html.includes('alt="" aria-hidden="true"'));
+  assert.ok(html.includes(`data-state="${state}"`));assert.ok(html.includes(`data-size="${size}"`));assert.ok(html.includes('aria-label="GP &lt;10000&gt; · '));assert.ok(html.includes(state==='unavailable'?'data-digits="1"':'data-digits="5"'));assert.ok(html.includes('alt="" aria-hidden="true"'));
  }
  assert.throws(()=>renderAchievementBadge({attained:Infinity}));assert.throws(()=>renderAchievementBadge({state:'earned'}));
  assert.equal(badgeTier(100),'gold');assert.equal(badgeTier(1000),'diamond');
