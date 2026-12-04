@@ -5,6 +5,7 @@ import {persistAnalysisPostgres} from '../infrastructure/postgres-repository.js'
 import {hmsConfigFromEnv} from '../hms/client.js';
 import {isGameId} from '../domain/game-summary.js';
 import {isDeepStrictEqual} from 'node:util';
+import {playerHistoryError} from '../domain/player-history-error.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
 const read=async(sql,org,slug)=>(await sql.query("select draft,revision from hms_tool_instances where tool='player-preparation' and organization=$1 and slug=$2",[org,slug]))[0];
 async function save(sql,org,slug,draft,old){
@@ -24,6 +25,9 @@ export async function preparePlayerCatalog(config,input,options){
 // One source page/game per operator request. Existing canonical importer and
 // durable dirty queues remain authoritative; public reads never call this.
 export async function preparePlayerHistoryPage(config,input,options){
+ try{return await runPlayerHistoryPage(config,input,options);}catch(error){if(error instanceof TypeError)throw error;throw playerHistoryError(error);}
+}
+async function runPlayerHistoryPage(config,input,options){
  const {sql,db,metrics}=options,catalog=(await read(sql,config.code,'scope-catalog'))?.draft;
  if(!catalog||catalog.organizationId!==config.id.toLowerCase()||!catalog.items.some(s=>same(s.seasonId,input.seasonId)))throw new TypeError('Unknown owned catalog season');
  const slug='history-'+input.seasonId,old=await read(sql,config.code,slug);if(old?.draft.done)return {...old.draft,processed:0,skipped:0};
@@ -40,7 +44,7 @@ export async function preparePlayerHistoryPage(config,input,options){
    return persistAnalysisPostgres(analysis,{...options,sql:transactional,ensureSchema:false,refreshSeasonInsights:false,refreshRankingInsight:false});
   }});
  };
- const result=await (options.backfillHistoryPage??backfillFinishedGamesPage)(scoped);if(result.failed)throw Error('Historical page failed; cursor retained');
+ const result=await (options.backfillHistoryPage??backfillFinishedGamesPage)(scoped);if(result.failed)throw playerHistoryError(result.failures?.[0]?.error,result.failures?.[0]?.gameId);
  const draft={seasonId:input.seasonId,nextSkip:result.nextSkip,done:result.done,imported:(old?.draft.imported??0)+result.processed-skipped,existing:(old?.draft.existing??0)+skipped,updatedAt:new Date().toISOString()};
  await save(sql,config.code,slug,draft,old);return {...draft,processed:result.processed-skipped,skipped};
 }
