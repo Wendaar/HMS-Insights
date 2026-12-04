@@ -95,8 +95,9 @@ export function detectPriklepy(game) {
     }
   }
 
+  const earlyGoalCounts = new Map();
   for (const goal of reliableGoals.filter((item) => item.elapsedSeconds !== null && item.elapsedSeconds <= 60)) {
-    result.push(priklep(
+    const insight = priklep(
       game,
       TYPES.EARLY_GOAL,
       { playerId: goal.playerId, teamId: goal.teamId },
@@ -104,7 +105,13 @@ export function detectPriklepy(game) {
       "Rychlý zásah",
       `${goal.playerName} skóroval už v čase ${goal.gameTime}.`,
       { gameTime: goal.gameTime, elapsedSeconds: goal.elapsedSeconds },
-    ));
+    );
+    // Keep the established first-goal identity and give further qualifying
+    // goals their own identity. Two quick goals by one scorer are both valid.
+    const occurrence = (earlyGoalCounts.get(insight.id) ?? 0) + 1;
+    earlyGoalCounts.set(insight.id, occurrence);
+    if (occurrence > 1) insight.id += `:goal:${goal.eventId ?? occurrence}`;
+    result.push(insight);
   }
 
   for (const player of reliablePlayerStats.filter((item) => item.points >= 3)) {
