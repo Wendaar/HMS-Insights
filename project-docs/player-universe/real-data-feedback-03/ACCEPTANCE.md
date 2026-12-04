@@ -1,5 +1,11 @@
 # Real Data Feedback03
 
+## Follow-up: portrait layers and Game Log
+
+Owner-requested correction after PR111: the photograph is explicitly isolated below identity text and the featured badge shelf, whose buttons retain opaque dark backgrounds. Achievements overrides its legacy90px portrait/grid rules with a full-height background portrait; no Hall artwork is changed. Date/opponent headers and values align left, result headers/tiles align centrally, numeric metrics retain right alignment. Game Log adds the existing canonical opponent logo through the shared sporting-image whitelist, with a missing/broken-image fallback. This is an additive API field; no extra SQL, import, migration or projection preparation is required.
+
+Verification:762 regression tests pass, including the actual PostgreSQL opponent-logo DTO path. Local read-only browser checks cover desktop/mobile Overview and Achievements, matching photo/container height, background positioning, badge hit-testing, no mobile page overflow and explicit table alignment. Production promotion is authorized by the owner's request to complete this pending deployment; final hosted evidence is recorded in its PR.
+
 Focused maintenance on production PR110. Original specification is preserved unchanged; the identical duplicate was not a second work item. Owner authorizes production promotion after regression. No schema, access-policy, published configuration or historical-import changes.
 
 ## Source and shared contract

@@ -31,9 +31,10 @@ test('normal finished-game import reuses its fetched public GameStars and portra
 
 test('bounded metadata correction feeds overview, performance, Hall, log and revisions without reimport',async()=>{
  const {pg,sql,repo}=await playerDatabase();try{await pg.exec(toolSchema);await insertPlayerGame(pg);await repo.drain(id(1));await repo.updatePublication(id(1),id(50),{revision:0,public:true,portraitAllowed:true});const config={id:id(1)},options={sql,repository:repo,fetchPublicGameMetadata:async()=>raw()};
+ const logo='https://prod-hms-wootera.s3.eu-central-1.amazonaws.com/Team_DEMO_cropped_md';await pg.query("insert into team_game_stats(game_id,team_id,team_name,side,goals,goals_against,score_difference,lineup_size,result,team_logo_url) values($1,$2,'HMS Bears','AWAY',1,2,-1,1,'LOSS',$3)",[id(100),id(21),logo]);
  const corrected=await refreshPlayerGameEvidence(config,{seasonId:id(10),gameIds:[id(100)]},options);assert.equal(corrected.changed,1);await repo.drain(id(1));
  const service=createPlayerIntelligence({env:playerTestEnv,playerRepository:repo}),p=await service.profile('phm',{playerId:id(50)});assert.equal(p.overview.stars.value,1);assert.equal(p.identity.portraitUrl,photo.replace('[size]','cropped_md'));
- const games=await service.games('phm',{playerId:id(50)});assert.equal(games.items[0].stars,1);assert.equal(games.items[0].points,3);
+ const games=await service.games('phm',{playerId:id(50)});assert.equal(games.items[0].stars,1);assert.equal(games.items[0].points,3);assert.equal(games.items[0].opponentLogoUrl,logo);
  const rows=(await pg.query('select f.*,f.played_on::text,g.event_snapshot from player_intelligence_facts f join games g using(game_id)')).rows;
  const perf=calculatePerformance(rows,{role:'skater',range:'career'});assert.equal(perf.milestones.items.find(m=>m.metric==='stars').value,1);
  const hall=prepareAchievements(rows);assert.equal(hall.occurrences.find(o=>o.id==='GAME_STAR').gameId,id(100));assert.equal(hall.projections[0].projection.families.find(f=>f.id==='stars').value,1);
