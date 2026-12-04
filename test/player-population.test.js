@@ -11,11 +11,15 @@ test('bounded population preparation resumes its durable checkpoint, prepares sk
  const options={env:playerTestEnv,sql},input={seasonId:id(10)};
  const first=await preparePlayerPopulation('phm',{...input,operation:'bootstrap'},options);assert.equal(first.processed,5);assert.equal(first.done,false);
  const second=await preparePlayerPopulation('phm',{...input,operation:'bootstrap'},options);assert.equal(second.processed,1);assert.equal(second.done,true);assert.equal((await preparePlayerPopulation('phm',{...input,operation:'bootstrap'},options)).processed,0);
- const a=await preparePlayerPopulation('phm',{...input,operation:'players'},options);assert.equal(a.processed,5);assert.equal(a.statistics.saved,5);assert.equal(a.achievements.saved,5);assert.ok(a.metrics.queries<100);assert.ok(a.metrics.bytes<20000000);
- const b=await preparePlayerPopulation('phm',{...input,operation:'players'},options);assert.equal(b.processed,1);assert.equal((await preparePlayerPopulation('phm',{...input,operation:'players'},options)).processed,0);
+ const a=await preparePlayerPopulation('phm',{...input,operation:'players',batchSize:2},options);assert.equal(a.processed,2);assert.equal(a.statistics.saved,2);assert.equal(a.achievements.saved,2);assert.ok(a.metrics.queries<100);assert.ok(a.metrics.bytes<20000000);
+ const b=await preparePlayerPopulation('phm',{...input,operation:'players',batchSize:1},options);assert.equal(b.processed,1);const rest=await preparePlayerPopulation('phm',{...input,operation:'players'},options);assert.equal(rest.processed,3);assert.equal((await preparePlayerPopulation('phm',{...input,operation:'players'},options)).processed,0);
  const inventory=await preparePlayerPopulation('phm',{...input,operation:'inventory'},options);assert.equal(inventory.prepared,6);assert.equal(inventory.pending,0);assert.equal(inventory.seasons[0].skaters,6);assert.equal((await sql.query('select count(*)::int n from player_intelligence_publications where public=true'))[0].n,0);
  await assert.rejects(preparePlayerPopulation('euchl',{...input,operation:'players'},options),TypeError);
  }finally{await pg.close();}
+});
+test('preparation sizes cannot exceed the existing five-player bound and database failures remain sanitized',async()=>{
+ for(const batchSize of [0,6,-1,1.5,'1'])await assert.rejects(preparePlayerPopulation('phm',{operation:'players',seasonId:id(10),batchSize},{env:playerTestEnv,sql:{query(){throw Error('must not query');}}}),TypeError);
+ await assert.rejects(preparePlayerPopulation('phm',{operation:'players',seasonId:id(10),batchSize:1},{env:playerTestEnv,sql:{query(){throw Object.assign(Error('private SQL connection detail'),{code:'57014'});}}}),e=>e.code==='DATABASE_TIMEOUT'&&e.databaseCode==='57014'&&!JSON.stringify(e).includes('private SQL'));
 });
 test('population endpoint rejects anonymous, shared admin and read-only cookie access before database work',async()=>{
  const key='population-test-owner-secret-at-least-32-characters',env={...playerTestEnv,HMS_PLAYER_ACCESS_MODE:'owner',HMS_PLAYER_OWNER_SECRET:key,HMS_PLAYER_OWNER_ORGANIZATIONS:'PHM'},handler=createPlayersHandler({env,sql:{query:()=>{throw Error('must not query');}}});
