@@ -1,4 +1,6 @@
 import {packPlayerProjections,restoredProjectionSQL} from './player-projection-payload.js';
+import {sportingImage} from '../../public/game-report-media.js';
+import {isGameId} from '../domain/game-summary.js';
 import {neon} from '@neondatabase/serverless';
 import {aggregatePlayerFacts} from '../domain/player-intelligence.js';
 import {performanceContexts,performanceVersion} from '../domain/player-performance.js';
@@ -6,6 +8,13 @@ export const playerNamespace=env=>env.VERCEL_ENV==='production'?'players':'playe
 export function playerRepository({env=process.env,sql}={}){
  const db=()=>sql??neon(env.DATABASE_URL),query=async(t,v=[])=>db().query(t,v),namespace=playerNamespace(env);
  return {
+  async saveMetadata(org,items){
+   if(items.length>20000||items.some(p=>!isGameId(p.playerId)||p.portraitUrl!==null&&!sportingImage(p.portraitUrl)))throw new TypeError('Player metadata');
+   const incoming=[...new Map(items.map(p=>[p.playerId.toLowerCase(),{playerId:p.playerId.toLowerCase(),portraitUrl:sportingImage(p.portraitUrl),source:p.source}])).values()];
+   if(!incoming.length)return [];
+   return query(`with selected as(select p->>'playerId' player_id,p-'playerId' metadata from jsonb_array_elements($2::jsonb) p)
+    update player_intelligence_state s set projection=jsonb_set(s.projection,'{metadata}',selected.metadata,true) from selected where s.organization_id=$1::uuid and s.player_id=selected.player_id::uuid and (not(s.projection?'metadata') or s.projection->'metadata'->>'portraitUrl' is distinct from selected.metadata->>'portraitUrl') returning s.player_id`,[org,JSON.stringify(incoming)]);
+  },
   async catalog(org){return (await query("select draft from hms_tool_instances where tool='player-preparation' and organization=$1 and slug='scope-catalog'",[org]))[0]?.draft??null;},
   async state(org,player){return (await query(`select s.*,coalesce(p.public,false) as public,coalesce(p.portrait_allowed,false) as portrait_allowed,coalesce(p.revision,0) as policy_revision from player_intelligence_state s left join player_intelligence_publications p on p.organization_id=s.organization_id and p.player_id=s.player_id and p.namespace=$3 where s.organization_id=$1::uuid and s.player_id=$2::uuid`,[org,player,namespace]))[0]??null;},
   async search(org,q,{offset=0,limit=20,manage=false,scope={}}={}){
@@ -51,7 +60,7 @@ export function playerRepository({env=process.env,sql}={}){
    const dirty=await query('select s.player_id,s.generation from player_intelligence_state s where s.organization_id=$1::uuid and ($3::uuid[] is null or s.player_id=any($3::uuid[])) and (s.generation<>s.cached_generation or not exists(select 1 from player_intelligence_modules current_module where current_module.organization_id=s.organization_id and current_module.player_id=s.player_id and current_module.model_version=$4) or exists(select 1 from player_intelligence_modules m where m.organization_id=s.organization_id and m.player_id=s.player_id and m.model_version<>$4)) and s.retry_after<=now() order by s.updated_at limit $2',[org,limit,playerIds,performanceVersion]);let saved=0;const failures=[];
    for(const s of dirty){try{const rows=await query('select f.organization_id,f.game_id,f.player_id,f.role,f.team_id,f.competition_id,f.season_id,f.group_id,f.phase_id,f.played_on::text,f.started_at::text,f.fact,g.venue_id,g.venue_name,g.venue_logo_url,g.event_snapshot from player_intelligence_facts f join games g on g.game_id=f.game_id and g.organization_id=f.organization_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id,f.role limit 20001',[org,s.player_id]);const projection=aggregatePlayerFacts(rows);
     await this.saveModules(org,s.player_id,s.generation,performanceContexts(rows));
-    const updated=await query('update player_intelligence_state set projection=$4::jsonb,cached_generation=$3,aggregated_at=now() where organization_id=$1::uuid and player_id=$2::uuid and generation=$3 returning player_id',[org,s.player_id,s.generation,JSON.stringify(projection)]);saved+=updated.length;
+    const updated=await query("update player_intelligence_state set projection=case when projection?'metadata' then $4::jsonb||jsonb_build_object('metadata',projection->'metadata') else $4::jsonb end,cached_generation=$3,aggregated_at=now() where organization_id=$1::uuid and player_id=$2::uuid and generation=$3 returning player_id",[org,s.player_id,s.generation,JSON.stringify(projection)]);saved+=updated.length;
    }catch(error){failures.push({playerId:s.player_id,reason:error instanceof RangeError?'history-bound':'aggregation-unavailable'});await query("update player_intelligence_state set retry_after=now()+interval '1 minute',attempts=attempts+1 where organization_id=$1::uuid and player_id=$2::uuid and generation=$3",[org,s.player_id,s.generation]);}}
    return {processed:dirty.length,saved,failures};
   },

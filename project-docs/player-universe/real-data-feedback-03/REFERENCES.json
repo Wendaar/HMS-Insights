@@ -1,0 +1,30 @@
+{
+  "spec": "54c3d6074e5c397f624ba69c037b87afed87c93fbb96f6fe474bc0f57698d22f",
+  "duplicateSpecification": "Second submitted text has the identical hash; implemented once.",
+  "references": [
+    {
+      "file": "codex-clipboard-99f788bb-288d-42bd-81a7-e60e068cc833.png",
+      "sha256": "8e7f3f3c138a5381a1b585f9f4f48dc3ddf83118fbed4bf982679629124a53fb"
+    },
+    {
+      "file": "codex-clipboard-00846ba0-0e4f-4405-a569-17f8c5d6897f.png",
+      "sha256": "12ae671c5f71c519bf5d94c622f8abe32d89e3f4e3a544fb25d0894bb6c0f3a9"
+    },
+    {
+      "file": "codex-clipboard-d7aa6916-a4c1-4bf7-b2d2-07e784084901.png",
+      "sha256": "c8cb73c1e9447e0a01f54569163c0123d47915aeceafc8bda79d982b95f40c10"
+    },
+    {
+      "file": "codex-clipboard-ecea315f-e5cc-4b0e-9156-31bd26f06cc2.png",
+      "sha256": "3ff1473f624ac66dfc2b76b63f3f6d4d4ea6484ff3730c8eb75eae79c968b4cc"
+    },
+    {
+      "file": "codex-clipboard-8819bc3d-c97e-4d93-81f7-5b5f362e3b9c.png",
+      "sha256": "6ab72a3bfe23d73991bd300d725efd2f7e628db8133ee6025a151c1b3a6d7481"
+    },
+    {
+      "file": "codex-clipboard-efbde7f4-2aca-4f94-9469-78960c416a94.png",
+      "sha256": "c9b30ca4fcf49323bcb0e0e9a8b6d6fa6fe81639f46120a57e44e864e3ed2bcd"
+    }
+  ]
+}

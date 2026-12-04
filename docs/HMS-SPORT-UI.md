@@ -76,3 +76,8 @@ Opt-in registry: `public/players/metric-ui.js`; existing Game Center/Insights/Le
 Foreground palette on dark panels: G/W #62D59A, A #A0D4B8, PT #28C982, draws #AAB8C3, losses/PIM #F18888, games/saves/shutouts #8EBFE4, FP #8ED8B2, stars/awards #E5BF72. Existing contrast-adjusted dark tile backgrounds and **white result typography** remain. Gold is not a normal button color. Numbers and W/D/L accessible labels convey meaning independently of color. PIM is a statistic, not an award.
 
 Level1 metric vectors16/24/32px; level2 `renderAchievementBadge` local metallic shield frame + independent metric tint/vector + localized live abbreviation/value/state; level3 source-labelled prestige trophy/three-star illustration. Compact/standard/large and locked/progress/earned/unavailable are explicit. Existing threshold tiers (including legacy teal/platinum) are unchanged; bronze/silver/gold/diamond/legend art support does not define grants. Four-plus digits/valid decimals are real text; unavailable displays an em dash. Trusted local SVG/PNG/WebP slots only, no remote SVG markup or runtime image generation. Artwork registry supports org-scoped overrides and fallback; state labels are localized. See [Feedback02 evidence](../project-docs/player-universe/real-data-feedback-02/ACCEPTANCE.md).
+
+
+### Player Universe Feedback03
+
+Game Log reuses Historical Breakdown metric icons and semantic column colors: G green, A softer green, points stronger green, TM muted red, Stars gold. Result tiles retain the accepted W/D/L palette and are accessible Game Report links. Missing evidence is an em dash, never an inferred zero. Scoped team logos select existing statistical contexts; portrait masks affect presentation only. Other applications are unchanged.

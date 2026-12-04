@@ -1,5 +1,7 @@
 # Application index — where Codex should look
 
+Current Player Universe maintenance: [Real Data Feedback03](player-universe/real-data-feedback-03/ACCEPTANCE.md): verified Game Stars, permitted portrait synchronization, scoped team logos and semantic Game Log.
+
 Player Universe latest refinement: [Real Data Feedback02](player-universe/real-data-feedback-02/ACCEPTANCE.md), [Wootera proposal](player-universe/real-data-feedback-02/WOOTERA-INTEGRATION.md).
 
 Player Universe operational scope: [PHM competition/season catalog and progressive historical preparation](player-universe/production-private/PHM-SCOPE-EXPANSION.md).
