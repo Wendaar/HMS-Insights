@@ -1,9 +1,20 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {preparePlayerCatalog,preparePlayerHistoryPage} from '../src/app/player-history.js';
+import {PlayerHistoryError} from '../src/domain/player-history-error.js';
 import {createPlayersHandler} from '../src/web/players-handler.js';import {organizationConfig} from '../src/app/organizations.js';
 import {playerDatabase,playerTestEnv,id,insertPlayerGame} from '../scripts/player-test-support.mjs';import {toolSchema} from '../src/infrastructure/tool-instances.js';
 const config={...organizationConfig('phm',playerTestEnv),token:'synthetic-test-only-token'},env={...playerTestEnv,HMS_PLAYER_ACCESS_MODE:'owner',HMS_PLAYER_PUBLIC_ORGANIZATIONS:'PHM'};
 const catalog={org:'PHM',source:'hms-and-imported-seasons',items:[{seasonId:id(10),competitionId:id(11),competition:'PHM Cup',season:'2026-2027'},{seasonId:id(12),competitionId:id(11),competition:'PHM Cup',season:'2025-2026'},{seasonId:id(13),competitionId:id(14),competition:'Other PHM competition',season:'2024'}]};
+test('operator receives bounded source diagnostics without raw errors or checkpoint writes; visitors never receive them',async()=>{
+ const key='synthetic-owner-credential-at-least-32-characters',ownerEnv={...env,HMS_API_TOKEN:'synthetic-source-token',HMS_PLAYER_OWNER_SECRET:key,HMS_PLAYER_OWNER_ORGANIZATIONS:'PHM'},statements=[];
+ const sql={query:async(t)=>{statements.push(t);if(t.includes('pg_stat_activity'))return [{active:1,blocked:0}];if(t.includes('hms_tool_instances'))return [{draft:{organizationId:config.id,items:catalog.items}}];throw Error('Unexpected SQL');}};
+ const handler=createPlayersHandler({env:ownerEnv,sql,backfillHistoryPage:async()=>({failed:1,failures:[{gameId:id(101),error:'HMS API vrátilo 429 pro /api/v1/game?secret=must-never-leak'}]})});
+ const res={setHeader(){},status(s){this.code=s;return this;},json(d){this.data=d;}};
+ await handler({method:'POST',query:{org:'phm',action:'population'},headers:{authorization:'Bearer '+key},body:{operation:'history-page',seasonId:id(12)}},res);
+ assert.equal(res.code,503);assert.equal(res.data.code,'HMS_SOURCE_HTTP_ERROR');assert.equal(res.data.sourceStatus,429);assert.equal(res.data.gameId,id(101));assert.ok(!JSON.stringify(res.data).includes('must-never-leak'));assert.ok(statements.every(t=>/^select /i.test(t)));
+ const visitor=createPlayersHandler({env:ownerEnv,playerService:{profile:async()=>{throw new PlayerHistoryError('CHECKPOINT_CONFLICT');}}});
+ await visitor({method:'GET',query:{org:'phm',action:'profile',playerId:id(50)},headers:{}},res);assert.equal(res.code,503);assert.equal(res.data.code,undefined);assert.equal(res.data.error,'Player data unavailable.');
+});
 test('persisted full catalog retains unimported seasons, owned default, and changed-data-only writes; public read never calls HMS',async()=>{
  const {pg,sql}=await playerDatabase();try{await pg.exec(toolSchema);const options={env,sql,controlContextCatalog:async()=>catalog};
   assert.equal((await preparePlayerCatalog(config,{defaultSeasonId:id(10)},options)).seasons,3);assert.equal((await preparePlayerCatalog(config,{},options)).saved,false);
@@ -18,12 +29,12 @@ test('historical cursor resumes, skips existing canonical games and never fetche
   const options={env,sql,metrics:{},processHistoryGame:()=>{throw Error('Existing game must not be fetched');},backfillHistoryPage:async o=>{assert.equal(o.limit,1);assert.equal(o.skip,called++);await o.processGame(id(100));return {processed:1,failed:0,nextSkip:o.skip+1,done:called===2};}};
   assert.equal((await preparePlayerHistoryPage(config,{seasonId:id(10)},options)).skipped,1);assert.equal((await preparePlayerHistoryPage(config,{seasonId:id(10)},options)).done,true);assert.equal((await preparePlayerHistoryPage(config,{seasonId:id(10)},options)).processed,0);assert.equal(called,2);
   await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(99)},options),TypeError);
-  await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(12)},{...options,backfillHistoryPage:async o=>{await o.processGame(id(100));}}),/Foreign canonical game/);
+  await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(12)},{...options,backfillHistoryPage:async o=>{await o.processGame(id(100));}}),e=>e.code==='CANONICAL_SCOPE_MISMATCH');
  }finally{await pg.close();}
 });
 test('wrong-tenant historical analysis cannot enter canonical transaction or advance the durable cursor',async()=>{
  const {pg,sql}=await playerDatabase();try{await pg.exec(toolSchema);await preparePlayerCatalog(config,{defaultSeasonId:id(10)},{env,sql,controlContextCatalog:async()=>catalog});let transactions=0;
-  await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(12)},{env,sql,db:{transaction:()=>{transactions++;}},metrics:{},processHistoryGame:async(gameId,o)=>o.persist({game:{organizationId:playerTestEnv.HMS_EUCHL_ORGANIZATION_ID,seasonId:id(12)}}),backfillHistoryPage:async o=>{await o.processGame(id(101));}}),/Foreign historical analysis/);
+  await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(12)},{env,sql,db:{transaction:()=>{transactions++;}},metrics:{},processHistoryGame:async(gameId,o)=>o.persist({game:{organizationId:playerTestEnv.HMS_EUCHL_ORGANIZATION_ID,seasonId:id(12)}}),backfillHistoryPage:async o=>{await o.processGame(id(101));}}),e=>e.code==='SOURCE_SCOPE_MISMATCH');
   assert.equal(transactions,0);assert.equal((await sql.query("select count(*)::int n from hms_tool_instances where slug=$1",['history-'+id(12)]))[0].n,0);
  }finally{await pg.close();}
 });
