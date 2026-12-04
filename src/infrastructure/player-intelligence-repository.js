@@ -64,14 +64,16 @@ export function playerRepository({env=process.env,sql}={}){
   async orgGeneration(org){return Number((await query('select generation from player_intelligence_organizations where organization_id=$1::uuid',[org]))[0]?.generation??0);},
   async rankings(org,key,role,{proof=false,playerId=null,teamId=null}={}){return (await query("select case when $4::boolean then jsonb_build_object('verifiedScope',r.projection->'verifiedScope','verifiedTeamIds',r.projection->'verifiedTeamIds') else jsonb_build_object('minGames',r.projection->'minGames','ruleVersion',r.projection->'ruleVersion','items',coalesce((select jsonb_agg(item) from (select i.projection as item from player_intelligence_ranking_items i where i.organization_id=r.organization_id and i.scope_key=r.scope_key and i.role=r.role and i.player_id=$5::uuid and i.context_team_key=coalesce($6::text,'') order by i.record_key limit 51) selected),'[]'::jsonb)) end as projection,r.refreshed_at from player_intelligence_rankings r join player_intelligence_organizations o using(organization_id) where r.organization_id=$1::uuid and r.scope_key=$2 and r.role=$3 and ($4::boolean or r.source_generation=o.generation and (r.refreshed_at>now()-interval '5 minutes' or $7::boolean))",[org,key,role,proof,playerId,teamId,env.HMS_PLAYER_ACCESS_MODE==='owner']))[0]??null;},
   async saveRankings(org,key,role,projection,generation){
+   const teamLogos=Object.fromEntries(projection.items.filter(p=>p.teamId&&p.teamLogoUrl).map(p=>[p.teamId,p.teamLogoUrl]));
    const teamNames=Object.fromEntries(projection.items.filter(p=>p.teamId&&p.team).map(p=>[p.teamId,p.team]));
-   const playerIds=[...new Set(projection.items.map(p=>p.playerId))],teamIds=[...new Set(projection.items.flatMap(p=>[p.contextTeamId,p.teamId]).filter(Boolean))],metricNames=['points','stars','gaa','savePercentage'];
+   const playerIds=[...new Set(projection.items.map(p=>p.playerId))],teamIds=[...new Set(projection.items.flatMap(p=>[p.contextTeamId,p.teamId]).filter(Boolean))],metricNames=['points','stars','gaa','savePercentage','appearances','goals','assists','saves','wins'];
+   if(projection.items.some(p=>!metricNames.includes(p.metric)))throw new TypeError('Unknown prepared ranking metric');
    const playerIndex=new Map(playerIds.map((id,i)=>[id,i])),teamIndex=new Map(teamIds.map((id,i)=>[id,i]));
-   const payload=JSON.stringify({...projection,items:undefined,teamNames,playerIds,teamIds,metricNames,rows:projection.items.map(p=>[playerIndex.get(p.playerId),p.contextTeamId?teamIndex.get(p.contextTeamId):-1,p.teamId?teamIndex.get(p.teamId):-1,metricNames.indexOf(p.metric),p.value,p.rank,p.population])});
+   const payload=JSON.stringify({...projection,items:undefined,teamNames,teamLogos,playerIds,teamIds,metricNames,rows:projection.items.map(p=>[playerIndex.get(p.playerId),p.contextTeamId?teamIndex.get(p.contextTeamId):-1,p.teamId?teamIndex.get(p.teamId):-1,metricNames.indexOf(p.metric),p.value,p.rank,p.population])});
    if(Buffer.byteLength(payload)>8000000)throw new RangeError('Ranking refresh exceeds bounded payload');
    const result=await query(`with saved as (
     insert into player_intelligence_rankings(organization_id,scope_key,role,projection,source_generation)
-    select $1::uuid,$2,$3,$4::jsonb-array['rows','playerIds','teamIds','metricNames','teamNames'],$5 where exists(select 1 from player_intelligence_organizations where organization_id=$1::uuid and generation=$5)
+    select $1::uuid,$2,$3,$4::jsonb-array['rows','playerIds','teamIds','metricNames','teamNames','teamLogos'],$5 where exists(select 1 from player_intelligence_organizations where organization_id=$1::uuid and generation=$5)
     on conflict(organization_id,scope_key,role) do update set projection=excluded.projection,source_generation=excluded.source_generation,refreshed_at=now() returning organization_id
    ), decoded as (
     select $4::jsonb->'playerIds'->>((i->>0)::int) player_id,
@@ -82,7 +84,7 @@ export function playerRepository({env=process.env,sql}={}){
    ), incoming as (
     select player_id||'|'||coalesce(context_team,'')||'|'||coalesce(record_team,'')||'|'||metric as record_key,
      player_id::uuid,coalesce(context_team,'') as context_team_key,
-     jsonb_build_object('playerId',player_id,'contextTeamId',context_team,'teamId',record_team,'team',$4::jsonb->'teamNames'->>record_team,'metric',metric,'value',value,'rank',rank,'population',population,'basis',case when metric='points' then 'official-person-totals' else 'official-player-team' end) as projection
+     jsonb_build_object('playerId',player_id,'contextTeamId',context_team,'teamId',record_team,'team',$4::jsonb->'teamNames'->>record_team,'teamLogoUrl',$4::jsonb->'teamLogos'->>record_team,'metric',metric,'value',value,'rank',rank,'population',population,'basis',case when metric in ('points','appearances','goals','assists') then 'official-person-totals' else 'official-player-team' end) as projection
     from decoded
    ), upserted as (
     insert into player_intelligence_ranking_items(organization_id,scope_key,role,record_key,player_id,context_team_key,projection)

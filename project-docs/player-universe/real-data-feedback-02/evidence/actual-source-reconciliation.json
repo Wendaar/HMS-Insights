@@ -1,0 +1,71 @@
+{
+  "actualSourceReads": 2,
+  "bytes": 1002978,
+  "productionWrites": 0,
+  "playerRecalculations": 0,
+  "results": [
+    {
+      "role": "skater",
+      "season": "2026-2027",
+      "sourceRows": 1668,
+      "uniquePlayers": 1218,
+      "metrics": [
+        {
+          "metric": "points",
+          "population": 1218,
+          "items": 1218
+        },
+        {
+          "metric": "appearances",
+          "population": 1218,
+          "items": 1218
+        },
+        {
+          "metric": "goals",
+          "population": 1218,
+          "items": 1218
+        },
+        {
+          "metric": "assists",
+          "population": 1218,
+          "items": 1218
+        },
+        {
+          "metric": "stars",
+          "population": 1668,
+          "items": 1668
+        }
+      ],
+      "ms": 499.9128
+    },
+    {
+      "role": "goalie",
+      "season": "2025-2026",
+      "sourceRows": 238,
+      "uniquePlayers": 124,
+      "metrics": [
+        {
+          "metric": "gaa",
+          "population": 238,
+          "items": 238
+        },
+        {
+          "metric": "savePercentage",
+          "population": 159,
+          "items": 159
+        },
+        {
+          "metric": "saves",
+          "population": 238,
+          "items": 238
+        },
+        {
+          "metric": "wins",
+          "population": 238,
+          "items": 238
+        }
+      ],
+      "ms": 340.871
+    }
+  ]
+}

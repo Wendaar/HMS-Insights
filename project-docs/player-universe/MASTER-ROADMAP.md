@@ -1,5 +1,7 @@
 # HMS Player Universe — master roadmap
 
+Current increment (2026-12-04): [Real Data Feedback02 implementation/evidence](real-data-feedback-02/ACCEPTANCE.md), [approved specification](real-data-feedback-02/CODEX-SPEC.md), [proposed Wootera contract](real-data-feedback-02/WOOTERA-INTEGRATION.md). Refines existing F05/F08/F09, N01/N02 and T03/T05; no Cards/Spotlight phase. Current production baseline through PR109 already contains integrated97, direct links98, Feedback01/PHM preparation99, explicit public PHM103 and catalog/import fixes104–109. PHM profiles are public by the later owner authorization; other organizations/operator actions remain protected. The older dated Preview ledger below records historical gates, not current deployment status. Feedback02 is reviewable implementation, not yet owner acceptance or production promotion. Historical checkpoint: PHM Cup24–25 canonical765 games;25–26 818;2,053 prepared profiles, zero pending. Older history remains partial and stopped before this increment.
+
 Current operational extension: [PHM full competition/season scope](production-private/PHM-SCOPE-EXPANSION.md), reusing Team Compare's verified catalog, default PHM Cup2026–2027 and bounded durable historical preparation. This does not start a later roadmap phase or imply complete historical coverage.
 
 Updated 2026-12-02. Current shared product ledger, read with [design/delivery principles](DESIGN-PRINCIPLES.md). Sources: [original owner request](original/V0-REQUEST.md), [V0 product inventory](../../docs/PLAYER-UNIVERSE.md), [data audit](../../docs/PLAYER-UNIVERSE-DATA-AUDIT.md), [architecture](../../docs/PLAYER-UNIVERSE-ARCHITECTURE.md), [earlier phase plan](../../docs/PLAYER-UNIVERSE-V1.md), subsequent implementations and [current workflow request](workflow/REQUEST.md). Historical documents remain intact; their older phase/status labels are not current delivery claims.
@@ -18,7 +20,7 @@ States are independent:
 - **Accepted**: explicit owner decision, recording whether visual or functional and which revision/scope. Conversation continuation is not acceptance.
 - **Blocked**: named missing input/data/permission; retain the feature and allow independent supported increments.
 - **Deployed**: name the environment. Preview is not production or a merge.
-- **Production ready**: applicable rollout gates and separate release approval satisfied. No Player Universe production release is recorded.
+- **Production ready**: applicable rollout gates and separate release approval satisfied. Consult the current production baseline above; original phase gates below are historical.
 
 ## PR/environment ledger
 

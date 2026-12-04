@@ -1,0 +1,26 @@
+{
+  "actualDataReadOnly": true,
+  "profiles": 3,
+  "localChangedAssets": true,
+  "viewports": [
+    1280,
+    768,
+    390,
+    360
+  ],
+  "noDocumentOverflow": true,
+  "actualIframeWidth": 360,
+  "iframeClientWidth": 345,
+  "iframeScrollWidth": 345,
+  "iframeSearchInputs": 0,
+  "iframeToplineHidden": true,
+  "directorySearchBackForwardPassed": true,
+  "languages": [
+    "cs",
+    "en"
+  ],
+  "hallAndCollectionNavigationPassed": true,
+  "syntheticComponentVisuals": true,
+  "noProductionPreparationWrites": true,
+  "consoleErrors": []
+}

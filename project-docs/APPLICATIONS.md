@@ -1,5 +1,7 @@
 # Application index — where Codex should look
 
+Player Universe latest refinement: [Real Data Feedback02](player-universe/real-data-feedback-02/ACCEPTANCE.md), [Wootera proposal](player-universe/real-data-feedback-02/WOOTERA-INTEGRATION.md).
+
 Player Universe operational scope: [PHM competition/season catalog and progressive historical preparation](player-universe/production-private/PHM-SCOPE-EXPANSION.md).
 
 Last reviewed: 2026-11-10. This is a **navigation index**, not a guarantee that every tool is fully deployed. Check the actual code, links and configuration before claiming readiness.

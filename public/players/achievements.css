@@ -5,3 +5,8 @@
 .ag-award-media{width:88px;height:98px;object-fit:contain}
 .ag-context{padding:14px 20px;background:#f4f8fa}.ag-context .pu-selectors{margin:0}
 .pu-hero>.ag-shelf{grid-column:1/-1;margin:0 20px 20px}.player-universe[data-ach-active] .pu-hero>.ag-shelf{margin:0}.ag-shelf button{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.pu-hero>.ag-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:auto}.ag-shelf button{max-width:none;padding:4px}.ag-shelf small{font-size:10px}.ag-shelf .hms-sport-badge{width:38px;height:42px}}
+
+/* Approved entrance artwork: decorative, no generated text. */
+.player-universe .ag-hero{position:relative;display:block;min-height:360px;background:#132632;isolation:isolate}.ag-hero .ag-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}.ag-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08131ee8,#08131e60 55%,#08131e08);z-index:-1}.ag-hero .ag-copy{max-width:57%;padding:36px}.player-universe .ag-hall .ag-primary{background:#2d4d57;border-color:#8ac8c2;color:#fff}.player-universe .ag-hall .ag-primary:hover{background:#304c5d;color:#fff}.player-universe .ag-tabs [aria-current]:hover{background:#314b59;color:#fff;border-color:#80c8c8}@container(max-width:600px){.ag-hero .ag-copy{max-width:72%;padding:20px}.ag-hero .ag-art{height:100%;object-position:65% center}.player-universe .ag-hero{min-height:320px}.ag-hero .ag-copy h1{font-size:38px}}
+
+.ag-glyph{display:grid;place-items:center}.ag-glyph .hms-metric-icon{width:30px;height:30px}

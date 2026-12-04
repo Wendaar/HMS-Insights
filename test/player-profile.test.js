@@ -39,10 +39,10 @@ test('official shared rankings preserve transfers, ties, Stars order and goalie 
   const keep=await service.rankings('phm',{playerId:id(51),seasonId:id(10),role:'goalie'},{preview:true});assert.equal(keep.items.find(p=>p.metric==='gaa').value,0);assert.equal(keep.items.find(p=>p.metric==='savePercentage').value,100);assert.equal((await pg.query("select count(*) n from player_intelligence_ranking_items where player_id=$1 and projection->>'metric'='savePercentage'",[id(56)])).rows[0].n,0);
   assert.equal((await service.profile('phm',{playerId:id(51)},{preview:true})).scope.role,'goalie');
   assert.equal((await service.profile('phm',{playerId:id(51)},{preview:true})).overview.savePercentage.value,null);
-  // Expiry reuses persisted owned scope proof, coalesces the optional table
-  // refresh, and never re-reads the organization catalog on a public warm hit.
+  // Expired public cache is unavailable until an operator refreshes it.
+  // Ten visitor reads must never refresh or write rankings.
   await pg.exec("update player_intelligence_rankings set refreshed_at=now()-interval '10 minutes'");
-  const refreshed=await Promise.all(Array.from({length:10},()=>service.rankings('phm',q,{preview:true})));assert.ok(refreshed.every(r=>r.state==='known'));
+  const refreshed=await Promise.all(Array.from({length:10},()=>service.rankings('phm',q,{preview:true})));assert.ok(refreshed.every(r=>r.state==='unavailable'));assert.equal(upstream,n+1);
   assert.ok(!JSON.stringify(refreshed[0]).includes('verifiedTeamIds'));
   const generation=await repo.orgGeneration(id(1));await pg.query('update player_game_stats set goals=goals+1 where game_id=$1',[id(100)]);
   assert.equal(await repo.saveRankings(id(1),'stale-test','skater',{items:[]},generation),false);
