@@ -71,7 +71,7 @@ export function createPlayersHandler(options={}){
    if(action==='profile'&&input._widget){data.contexts=data.contexts.filter(b=>(!input._siteSeasonIds||input._siteSeasonIds.includes(b.seasonId))&&['competitionId','seasonId','groupId','phaseId','teamId'].every(k=>!input._widget.scope[k]||b[k]===input._widget.scope[k]));data.lockedScope=input._widget.scope;data.modules=input._widget.modules.map(id=>({id,state:id==='rankings'&&!data.scope.seasonId?'unavailable':'lazy'}));}
    return res.status(200).json(data);
   }catch(e){
-   if(owner&&bearer&&action==='population'&&e instanceof PlayerHistoryError)return res.status(503).json({error:e.message,code:e.code,...(e.gameId?{gameId:e.gameId}:{}),...(e.sourceStatus?{sourceStatus:e.sourceStatus}:{})});
+   if(owner&&bearer&&action==='population'&&e instanceof PlayerHistoryError)return res.status(503).json({error:e.message,code:e.code,...(e.gameId?{gameId:e.gameId}:{}),...(e.sourceStatus?{sourceStatus:e.sourceStatus}:{}),...(e.databaseCode?{databaseCode:e.databaseCode}:{})});
    return fail(e instanceof PlayerError?e.status:e instanceof TypeError?400:503,e instanceof PlayerError?e.message:e instanceof TypeError?'Invalid player or context.':'Player data unavailable.');
   }
   finally{totalPending--;const count=(pending.get(config.id)??1)-1;if(count)pending.set(config.id,count);else pending.delete(config.id);}

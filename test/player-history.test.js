@@ -24,6 +24,12 @@ test('persisted full catalog retains unimported seasons, owned default, and chan
   await handler({method:'GET',headers:{},query:{org:'euchl',action:'catalog'}},res);assert.equal(res.code,401);
  }finally{await pg.close();}
 });
+test('real backfill failure flattening retains only SQLSTATE and game identity, never raw values or an advanced cursor',async()=>{
+ const {pg,sql}=await playerDatabase();try{await pg.exec(toolSchema);await preparePlayerCatalog(config,{defaultSeasonId:id(10)},{env,sql,controlContextCatalog:async()=>catalog});
+ await assert.rejects(preparePlayerHistoryPage(config,{seasonId:id(12)},{env,sql,metrics:{},loadGames:async()=>[{gameId:id(101),organizationId:config.id}],processHistoryGame:async()=>{throw Object.assign(Error('private source value and SQL must never escape'),{code:'22P02'});}}),e=>e.code==='SOURCE_VALUE_INVALID'&&e.databaseCode==='22P02'&&e.gameId===id(101)&&!JSON.stringify(e).includes('private source'));
+ assert.equal((await sql.query("select count(*)::int n from hms_tool_instances where slug=$1",['history-'+id(12)]))[0].n,0);
+ }finally{await pg.close();}
+});
 test('historical cursor resumes, skips existing canonical games and never fetches a game from another season',async()=>{
  const {pg,sql}=await playerDatabase();try{await pg.exec(toolSchema);await insertPlayerGame(pg);await preparePlayerCatalog(config,{defaultSeasonId:id(10)},{env,sql,controlContextCatalog:async()=>catalog});let called=0;
   const options={env,sql,metrics:{},processHistoryGame:()=>{throw Error('Existing game must not be fetched');},backfillHistoryPage:async o=>{assert.equal(o.limit,1);assert.equal(o.skip,called++);await o.processGame(id(100));return {processed:1,failed:0,nextSkip:o.skip+1,done:called===2};}};

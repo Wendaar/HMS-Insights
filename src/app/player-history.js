@@ -31,20 +31,22 @@ async function runPlayerHistoryPage(config,input,options){
  const {sql,db,metrics}=options,catalog=(await read(sql,config.code,'scope-catalog'))?.draft;
  if(!catalog||catalog.organizationId!==config.id.toLowerCase()||!catalog.items.some(s=>same(s.seasonId,input.seasonId)))throw new TypeError('Unknown owned catalog season');
  const slug='history-'+input.seasonId,old=await read(sql,config.code,slug);if(old?.draft.done)return {...old.draft,processed:0,skipped:0};
- let skipped=0;const scoped={...options,config:{...hmsConfigFromEnv({...options.env,HMS_API_TOKEN:config.token}),timeoutMs:5000,retries:0},organizationId:config.id,expectedOrganizationId:config.id,seasonId:input.seasonId,skip:old?.draft.nextSkip??0,limit:1,intervalMs:0,refreshPlayers:false};
+ let skipped=0,failureDiagnostic;const scoped={...options,config:{...hmsConfigFromEnv({...options.env,HMS_API_TOKEN:config.token}),timeoutMs:5000,retries:0},organizationId:config.id,expectedOrganizationId:config.id,seasonId:input.seasonId,skip:old?.draft.nextSkip??0,limit:1,intervalMs:0,refreshPlayers:false};
  const transactional={query:(text,values=[])=>({text,values}),transaction:async queries=>{
   if(queries.length+metrics.queries>100)throw Error('History SQL bound');metrics.queries+=queries.length;metrics.transactions++;metrics.bytes+=Buffer.byteLength(JSON.stringify(queries));if(metrics.bytes>20000000)throw Error('History byte bound');const start=performance.now();const rows=await db.transaction(queries.map(q=>db.query(q.text,q.values)));metrics.sqlMs+=performance.now()-start;metrics.bytes+=Buffer.byteLength(JSON.stringify(rows));return rows;
  }};
  scoped.processGame=async gameId=>{
+  try{
   if(!isGameId(gameId))throw Error('Invalid source game');
   const known=(await sql.query('select organization_id,season_id from games where game_id=$1::uuid',[gameId]))[0];
   if(known){if(!same(known.organization_id,config.id)||!same(known.season_id,input.seasonId))throw Error('Foreign canonical game');skipped++;return;}
-  return (options.processHistoryGame??processFinishedGame)(gameId,{...scoped,persist:async analysis=>{
+  return await (options.processHistoryGame??processFinishedGame)(gameId,{...scoped,persist:async analysis=>{
    if(!same(analysis.game.organizationId,config.id)||!same(analysis.game.seasonId,input.seasonId))throw Error('Foreign historical analysis');
    return persistAnalysisPostgres(analysis,{...options,sql:transactional,ensureSchema:false,refreshSeasonInsights:false,refreshRankingInsight:false});
   }});
+  }catch(error){failureDiagnostic=playerHistoryError(error,gameId);throw error;}
  };
- const result=await (options.backfillHistoryPage??backfillFinishedGamesPage)(scoped);if(result.failed)throw playerHistoryError(result.failures?.[0]?.error,result.failures?.[0]?.gameId);
+ const result=await (options.backfillHistoryPage??backfillFinishedGamesPage)(scoped);if(result.failed)throw failureDiagnostic??playerHistoryError(result.failures?.[0]?.error,result.failures?.[0]?.gameId);
  const draft={seasonId:input.seasonId,nextSkip:result.nextSkip,done:result.done,imported:(old?.draft.imported??0)+result.processed-skipped,existing:(old?.draft.existing??0)+skipped,updatedAt:new Date().toISOString()};
  await save(sql,config.code,slug,draft,old);return {...draft,processed:result.processed-skipped,skipped};
 }
