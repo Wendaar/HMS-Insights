@@ -1,3 +1,4 @@
+import {playerPreparationSnapshotSQL} from './player-preparation-snapshot.js';
 import {packPlayerProjections,restoredProjectionSQL} from './player-projection-payload.js';
 import {neon} from '@neondatabase/serverless';
 import {randomUUID} from 'node:crypto';
@@ -43,7 +44,7 @@ export function achievementRepository({env=process.env,sql,loadAwardAssignments}
    for(const j of claimed){
     if(Date.now()-started>timeBudgetMs)break;
     try{
-     const rows=await query(`select f.*,f.played_on::text,g.score_was_overridden,g.venue_id,g.venue_name,g.venue_logo_url,g.event_snapshot from player_intelligence_facts f join games g on g.organization_id=f.organization_id and g.game_id=f.game_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id limit 20001`,[org,j.player_id]);
+     const rows=await query(`select f.*,f.played_on::text,g.score_was_overridden,g.venue_id,g.venue_name,g.venue_logo_url,${playerPreparationSnapshotSQL} as event_snapshot from player_intelligence_facts f join games g on g.organization_id=f.organization_id and g.game_id=f.game_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id limit 20001`,[org,j.player_id]);
      const sources=verifiedAwardAssignments(awards.records,org,j.player_id);
      if(!sourceUnavailable)for(const e of editorial)for(const [role,people]of Object.entries(e.published.output?.lineup??{}))for(const p of people){
       if(p.playerId?.toLowerCase()!==j.player_id)continue;
