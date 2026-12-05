@@ -30,7 +30,7 @@ export function calculateHockey(rows,scope){
   if(snapshot.collections?.goals!==true||!Array.isArray(snapshot.events))continue;knownCollections++;
   if(!appearance){unattributed++;continue;}
   const source=snapshot.events;if(!Array.isArray(source))continue;
-  if(source.length>10000)throw new RangeError('Game event bound');
+  if(source.length>10000||snapshot.sourceEventCount>10000)throw new RangeError('Game event bound');
   const seen=new Map();
   for(const event of source){
    if(event.type!=='goal')continue;
