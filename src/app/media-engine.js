@@ -1,4 +1,5 @@
 import {displayExtras} from './game-extras.js';
+import {gameOfficials} from '../../public/studio/game-day-officials.js';
 import {resolveVenueBackground} from './venue-media.js';
 import {loadVenueCatalog,applyVenueCatalog} from './venues.js';
 import {hmsMediaContext} from '../hms/media-context.js';
@@ -124,6 +125,7 @@ export async function mediaGame(org,gameId,options={}) {
     }
     let summary;
     let publicMetadata;
+    let officialDetail;
     let normalizedRows;
     if(snapshot) summary=buildGameSummary(snapshot);
     else {
@@ -132,6 +134,7 @@ export async function mediaGame(org,gameId,options={}) {
       publicMetadata=metadata;
       assertOrg(detail?.organizationId,config.id);
       if(!same(detail?.gameId,gameId)) throw new Error('Zdroj vrátil jiný zápas.');
+      officialDetail=detail;
       const game=normalizeHmsGame(events,lineup,detail,metadata,{allowUnfinished:true});
       assertOrg(game.organizationId,config.id);
       const rows=rowsFor({game,priklepy:[]});normalizedRows=rows;
@@ -156,6 +159,10 @@ export async function mediaGame(org,gameId,options={}) {
     if(env.DATABASE_URL)try{summary.pregameRanking=publicPregameRanking(gameId,summary.home.id,summary.away.id,await (options.loadRanking??loadPregameRanking)(gameId,{env}));}catch{/* Optional until the first scheduled capture creates its table. */}
     if(!publicMetadata||!summary.home.logoUrl||!summary.away.logoUrl||!summary.competitionLogoUrl||!summary.groupLogoUrl||(summary.players??[]).some(p=>!p.imageUrl))publicMetadata??=await (options.fetchMetadata??fetchPublicGameMetadata)(gameId);
     applyPublicMedia(summary,publicMetadata);
+    // The public projection carries no organisation ID: bind it to the
+    // verified fixture's teams/date before accepting the two sporting fields.
+    const boundMetadata=same(publicMetadata?.HomeTeam?.teamId,summary.home.id)&&same(publicMetadata?.AwayTeam?.teamId,summary.away.id)&&publicMetadata?.startDate===summary.playedOn?publicMetadata:null;
+    summary.officials=gameOfficials(Object.fromEntries(['referee','timekeeper'].map(role=>[role,officialDetail?.[role]!==undefined?officialDetail[role]:boundMetadata?.[role]])));
     // Use the same official-star validation as the existing Game Report.
     if(publicMetadata){const source=snapshot??{game:normalizedRows.games[0],teams:normalizedRows.team_game_stats,players:normalizedRows.player_game_stats,goalies:normalizedRows.goalie_game_stats};summary.stars=displayExtras(source,publicMetadata,null,null).stars;}
     if((!summary.competitionLogoUrl||!summary.groupLogoUrl||snapshot&&(!summary.venueLogoUrl||!summary.venueBackgroundUrl||!summary.phaseLogoUrl))&&config.token){

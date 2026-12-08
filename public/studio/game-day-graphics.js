@@ -3,6 +3,7 @@ import {fontSpec,designTypography,fonts} from './typography.js';
 import {drawComparisonTeam,drawFormBadges} from '../team-comparison/graphics.js';
 import {formats} from '../all-stars/presentation.js';
 import {fixtureDate,invitationText} from './game-day-invitation.js';
+import {visibleOfficials,officialsLayout} from './game-day-officials.js';
 export {formats,fonts,designs};
 export const previewText=invitationText;
 export const pageCapacity=format=>['16:9','16:10'].includes(format)?3:format==='1:1'?4:6;
@@ -23,7 +24,8 @@ export async function drawGameDay(canvas,items,settings={}){
  const {mode='day',title='',accent='#dfff3f',base='#0b1c32',background='',design='pantha',font='Hitch Grotesk',format='9:16',jerseys={},en=false,columns=1,organization=items[0]?.org??'HMS'}=settings;
  if(!/^#[a-f0-9]{6}$/i.test(accent)||!/^#[a-f0-9]{6}$/i.test(base)||Object.values(jerseys).some(v=>v&&!/^#[a-f0-9]{6}$/i.test(v)))throw Error(en?'Choose valid colors.':'Vyberte platné barvy.');
  const [w,h]=formats[format]??formats['9:16'],story=format==='9:16',r=story?{x:96,y:220,w:864,h:1360}:{x:w*.06,y:h*.06,w:w*.88,h:h*.88},k=Math.min(w/1080,h/1350),typo=designTypography(design,font);
- const strings=[items.map(p=>p.home.name+' '+p.away.name+' '+p.venue).join(' '),title||'MATCH DAY',fixtureDate(items[0]?.date,en).day];
+ const roles=mode==='match'?visibleOfficials(items[0]?.officials,settings.officials):[];
+ const strings=[items.map(p=>p.home.name+' '+p.away.name+' '+p.venue).join(' '),title||'MATCH DAY',fixtureDate(items[0]?.date,en).day,roles.flatMap(r=>r.people).join(' ')];
  await Promise.all(strings.flatMap(s=>[document.fonts.load(fontSpec(typo.body,38,s)),document.fonts.load(fontSpec(typo.headline,70,s))]));await document.fonts.ready;
  const logos=new Map(),brandImages=new Map(),images=[];
  try{
@@ -54,13 +56,31 @@ export async function drawGameDay(canvas,items,settings={}){
    if(venueLogo){const size=84*k,z=Math.min(size/venueLogo.width,size/venueLogo.height);c.drawImage(venueLogo,r.x+r.w-105*k+(size-venueLogo.width*z)/2,metadataY+(metadataH-venueLogo.height*z)/2,venueLogo.width*z,venueLogo.height*z);}
    const brands=[['competition',p.competition],['group',p.group],['phase',p.phase]].filter(([,label])=>label),cell=r.w/Math.max(1,brands.length);
    brands.forEach(([key,label],i)=>{const image=brandImages.get(key),x=r.x+i*cell;if(image){const size=48*k,z=Math.min(size/image.width,size/image.height);c.drawImage(image,x,r.y+365*k,image.width*z,image.height*z);}text(label,x+(image?60*k:0),r.y+398*k,cell-(image?72*k:15*k),24*k,'#b4c8da');});
-   const y=r.y+445*k,cardH=r.h-445*k-105*k,gap=22*k,cardW=(r.w-gap)/2;
+   const measure=(s,size)=>{c.font=fontSpec(typo.body,size,s);return c.measureText(s).width;};
+   let staff=officialsLayout(roles,r.w,measure,{size:25*k,gap:22*k,padding:18*k});
+   // Large assignments consume available lower space before reducing type.
+   const maxStaff=Math.max(120*k,r.h-445*k-105*k-190*k);
+   for(let size=24*k;staff.height>maxStaff&&size>=14*k;size-=k)staff=officialsLayout(roles,r.w,measure,{size,gap:22*k,padding:12*k});
+   const staffScale=staff.height?Math.min(1,maxStaff/staff.height):1,staffHeight=staff.height*staffScale;
+   const staffSpace=staffHeight?staffHeight+20*k:0;
+   const y=r.y+445*k,cardH=r.h-445*k-105*k-staffSpace,gap=22*k,cardW=(r.w-gap)/2;
    for(const [i,side]of ['home','away'].entries()){
     const team=p[side],x=r.x+i*(cardW+gap),t={...team,...team.preview,form:team.preview?.form??[]};
     drawComparisonTeam(c,t,{x,y,width:cardW,height:cardH,logo:logos.get(team.id),typo,en});
     drawJersey(c,jerseys[side]||team.jerseyColor,x+cardW-72*k,y+18*k,56*k);
     const rating=t.rating?.score??'—';
     if(t.form.length)drawFormBadges(c,t.form,x+cardW/2,y+cardH+36*k,25*k,typo.body);else text('—',x+cardW/2,y+cardH+36*k,cardW-15*k,25*k,accent,'center');text((en?'Rating ':'Rating ')+rating+' / 100',x+cardW/2,y+cardH+70*k,cardW-15*k,23*k,'#d1dfeb','center');
+   }
+   if(staff.height){
+    const top=r.y+r.h-staffHeight;
+    c.save();c.translate(0,top);c.scale(1,staffScale);
+    staff.cells.forEach((role,i)=>{
+     const x=r.x+i*(staff.cellWidth+staff.gap),left=x+staff.padding;
+     plate(x,0,staff.cellWidth,staff.height);
+     text(role.label[en?'en':'cs'].toLocaleUpperCase(en?'en':'cs'),left,staff.padding+staff.size*.8,staff.cellWidth-staff.padding*2,staff.size*.8,accent);
+     const lines=role.lines.length?role.lines:[en?'Unassigned':'Nepřiřazeno'];
+     lines.forEach((line,n)=>text(line,left,staff.padding+staff.size*2.1+n*staff.size*1.25,staff.cellWidth-staff.padding*2,staff.size));
+    });c.restore();
    }
   }else{
    const groups=columns===2?[...new Set(items.map(p=>p.venue??'—'))]:[''],count=Math.min(2,groups.length||1),gap=22*k,colW=(r.w-gap*(count-1))/count,top=r.y+220*k,available=r.h-260*k;

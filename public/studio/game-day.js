@@ -1,4 +1,5 @@
 import {allDayFixtures,shiftCalendarDate} from './game-day-data.js';
+import {officialRoles} from './game-day-officials.js';
 import {drawGameDay,drawJersey,storyPages,pageCapacity,formats,fonts,designs} from './game-day-graphics.js';
 import {invitationTemplates,invitationText,gameDayText,shareInvitation,downloadGraphic} from './game-day-invitation.js';
 import {studioSettingsKey,studioAssetKey,loadStudioAsset,saveStudioAsset,removeStudioAsset} from './preferences.js';
@@ -8,6 +9,7 @@ export function setupGameDay({organization,language}){
  const en=()=>language()==='en',tr=(cs,eng)=>en()?eng:cs;
  const node=(tag,text,props={})=>Object.assign(document.createElement(tag),{...(text?{textContent:text}:{}),...props});
  let active=false,session=0,renderVersion=0,selectionVersion=0,uploadVersion=0,loadController,items=[],selected=null,blob=null,settings={},jerseys={},controls={},message,saveStatus,list,canvas,output,textSnapshot='',currentMode='day',manualText=null;
+ let officials={enabled:true,hideEmpty:true,visible:{},overrides:{}};
  const key=()=>studioSettingsKey(organization(),'game-day'),assetKey=()=>studioAssetKey(key(),'background');
  const defaults=()=>({design:organization()==='PHM'?'pantha':'clean',font:'Hitch Grotesk',format:'9:16',base:'#0b1c32',accent:organization()==='PHM'?'#dfff3f':'#78e5b8',background:'',title:'',templates:{...invitationTemplates}});
  const report=text=>{if(message)message.textContent=text;};
@@ -27,10 +29,22 @@ export function setupGameDay({organization,language}){
  const filtered=()=>items.filter(p=>(!controls.venue.value||p.venue===controls.venue.value)&&(!controls.competition.value||p.competition===controls.competition.value));
  const pages=()=>storyPages(filtered(),Number(controls.columns.value),pageCapacity(settings.format));
  function navigation(){const all=pages(),index=Math.max(0,Math.min(Number(controls.slide.value)||0,Math.max(0,all.length-1)));controls.slide.replaceChildren(...Array.from({length:Math.max(1,all.length)},(_,i)=>node('option',tr('List ','Slide ')+(i+1)+' / '+Math.max(1,all.length),{value:String(i)})));controls.slide.value=String(index);controls.slide.disabled=currentMode==='match'||!all.length;controls.previous.disabled=controls.slide.disabled||!index;controls.next.disabled=controls.slide.disabled||index>=all.length-1;}
- const options=()=>({...settings,en:en(),mode:currentMode,organization:organization(),columns:Number(controls.columns.value),jerseys});
+ const options=()=>({...settings,en:en(),mode:currentMode,organization:organization(),columns:Number(controls.columns.value),jerseys,officials});
+ function resetOfficials(){officials={enabled:!!selected?.officials?.some(r=>r.people?.length),hideEmpty:true,visible:{},overrides:{}};syncOfficials();}
+ function syncOfficials(){
+  if(!controls.officialBox)return;
+  controls.officialBox.hidden=currentMode!=='match'||!selected;
+  controls.officialEnabled.checked=officials.enabled;controls.officialHideEmpty.checked=officials.hideEmpty;
+  for(const role of officialRoles){
+   const names=selected?.officials?.find(r=>r.id===role.id)?.people??[];
+   controls['official-'+role.id].value=Object.hasOwn(officials.overrides,role.id)?officials.overrides[role.id]:names.join('\n');
+   controls['official-source-'+role.id].textContent='HMS: '+(names.join(', ')||tr('Nepřiřazeno','Unassigned'));
+   controls['official-visible-'+role.id].checked=officials.visible[role.id]!==false;
+  }
+ }
  function updateJerseys(){for(const side of ['home','away']){const color=jerseys[side]||selected?.[side]?.jerseyColor||null,mini=controls[side+'Canvas'];mini.width=100;mini.height=100;drawJersey(mini.getContext('2d'),color,0,0,100);controls[side].value=color||'#ffffff';controls[side+'Info'].textContent=jerseys[side]?tr('Vlastní barva ve Studiu','Studio override'):color?tr('Barva zápasu z HMS','HMS match jersey'):tr('HMS barvu neuvádí','Not supplied by HMS');controls[side].disabled=!selected;}}
  function enableExports(value){controls.download.disabled=!value;controls.whatsapp.disabled=!value;}
- async function draw(){const id=++renderVersion,owner=session;blob=null;enableExports(false);navigation();controls.jerseyBox.hidden=currentMode!=='match';updateJerseys();
+ async function draw(){const id=++renderVersion,owner=session;blob=null;enableExports(false);navigation();controls.jerseyBox.hidden=currentMode!=='match';updateJerseys();syncOfficials();
   const rows=currentMode==='match'?(selected?[selected]:[]):pages()[Number(controls.slide.value)]??[];
   const text=currentMode==='match'&&selected?invitationText(selected,{en:en(),organization:organization(),template:settings.templates[en()?'en':'cs']}):gameDayText(rows,{en:en(),organization:organization()});
   textSnapshot=manualText??text;output.value=textSnapshot;
@@ -40,7 +54,8 @@ export function setupGameDay({organization,language}){
  function renderList(){list.replaceChildren();for(const p of filtered())action(p.time+' · '+p.home.name+' × '+p.away.name,async()=>{
   const id=++selectionVersion,owner=session;++renderVersion;blob=null;enableExports(false);report(tr('Načítám pozvánku a Team Compare…','Loading invitation and Team Compare…'));
   const r=await fetch('/api/game-day?'+new URLSearchParams({action:'preview',org:organization(),gameId:p.gameId})),data=await r.json();if(!r.ok)throw Error(data.error);if(owner!==session||id!==selectionVersion||!active)return;
-  selected=data;jerseys={};manualText=null;currentMode='match';controls.mode.value='match';report(data.home.name+' × '+data.away.name);await draw();
+  if(data.org!==organization()||String(data.gameId).toLowerCase()!==String(p.gameId).toLowerCase())throw Error(tr('Odpověď neodpovídá zápasu a organizaci.','Fixture or organization mismatch.'));
+  selected=data;jerseys={};manualText=null;currentMode='match';resetOfficials();controls.mode.value='match';report(data.home.name+' × '+data.away.name);await draw();
  },list,{className:'gd-fixture'});if(!filtered().length)list.append(node('p',tr('Pro tento výběr nejsou dostupné zápasy.','No fixtures for this selection.')));}
  async function filterChanged(){++selectionVersion;manualText=null;controls.slide.value='0';if(selected&&!filtered().some(p=>p.gameId===selected.gameId)){selected=null;currentMode='day';controls.mode.value='day';}renderList();await draw();}
  async function load(){const owner=session,org=organization(),date=controls.date.value;loadController?.abort();loadController=new AbortController();const signal=loadController.signal;++selectionVersion;++renderVersion;blob=null;selected=null;items=[];manualText=null;enableExports(false);list.replaceChildren();output.value='';controls.empty.hidden=false;controls.refresh.disabled=true;controls.refresh.setAttribute('aria-busy','true');report(tr('Načítám celý hrací den…','Loading the complete game day…'));
@@ -86,6 +101,18 @@ export function setupGameDay({organization,language}){
   controls.jerseyBox=node('section',null,{className:'gd-jerseys',hidden:true});controls.jerseyBox.append(node('h2',tr('Dresy pro tento zápas','Jerseys for this game')));sidebar.append(controls.jerseyBox);
   for(const [side,label]of [['home',tr('Domácí','Home')],['away',tr('Hosté','Away')]]){const row=node('div',null,{className:'gd-jersey'}),mini=node('canvas',null,{ariaLabel:label});controls[side+'Canvas']=mini;row.append(mini);field(side,label,'color','#ffffff',row).oninput=()=>{jerseys[side]=controls[side].value;updateJerseys();draw().catch(fail);};controls[side+'Info']=node('small');row.append(controls[side+'Info']);controls.jerseyBox.append(row);}
   action(tr('Použít dresy z HMS','Use HMS jerseys'),()=>{jerseys={};return draw();},controls.jerseyBox);sidebar.insertBefore(controls.jerseyBox,design);
+  controls.officialBox=node('details',null,{className:'gd-officials',hidden:true});controls.officialBox.append(node('summary',tr('Obsluha zápasu','Game Officials')));sidebar.insertBefore(controls.officialBox,design);
+  const check=(name,label,fn)=>{const wrapper=node('label',label),input=node('input',null,{type:'checkbox',id:'gd-'+name,checked:true});wrapper.prepend(input);controls.officialBox.append(wrapper);input.onchange=()=>{fn(input.checked);draw().catch(fail);};return input;};
+  controls.officialEnabled=check('official-enabled',tr('Zobrazit obsluhu zápasu','Show game officials'),v=>{officials.enabled=v;});
+  for(const role of officialRoles){
+   controls['official-visible-'+role.id]=check('official-visible-'+role.id,tr('Zobrazit: ','Show: ')+role.label[en()?'en':'cs'],v=>{officials.visible[role.id]=v;});
+   const label=node('label',role.label[en()?'en':'cs']),input=node('textarea',null,{id:'gd-official-'+role.id,rows:2,maxLength:8000,ariaLabel:role.label[en()?'en':'cs']});label.append(input);controls.officialBox.append(label);controls['official-'+role.id]=input;
+   input.oninput=()=>{officials.overrides[role.id]=input.value;draw().catch(fail);};
+   const source=node('small');controls['official-source-'+role.id]=source;controls.officialBox.append(source);
+  }
+  controls.officialHideEmpty=check('official-hide-empty',tr('Automaticky skrýt nevyplněné pozice','Automatically hide empty roles'),v=>{officials.hideEmpty=v;});
+  controls.officialBox.append(node('p',tr('Jedno jméno na řádek. Úpravy platí jen pro aktuální grafiku.','One name per line. Changes apply only to this graphic.'),{className:'gd-note'}));
+  action(tr('Obnovit hodnoty z HMS','Restore HMS values'),()=>{resetOfficials();return draw();},controls.officialBox);
   const slidebar=node('div',null,{className:'gd-slides'});controls.previous=action(tr('← Předchozí Story','← Previous Story'),()=>{controls.slide.value=String(Math.max(0,Number(controls.slide.value)-1));manualText=null;return draw();},slidebar);select('slide',tr('List','Slide'),[['0','1 / 1']],'0',slidebar).onchange=()=>{manualText=null;draw().catch(fail);};controls.next=action(tr('Další Story →','Next Story →'),()=>{controls.slide.value=String(Number(controls.slide.value)+1);manualText=null;return draw();},slidebar);stage.append(slidebar);
   const frame=node('div',null,{className:'gd-preview'});canvas=node('canvas',null,{ariaLabel:tr('Náhled pozvánky','Invitation preview')});controls.empty=node('div',tr('Vyberte hrací den a zápas.','Choose a date and a fixture.'),{className:'gd-empty'});frame.append(canvas,controls.empty);stage.append(frame);
   const exports=node('div',null,{className:'gd-exports'});stage.append(exports);
