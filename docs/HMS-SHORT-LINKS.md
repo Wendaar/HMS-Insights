@@ -31,6 +31,10 @@ public access policy. A short link grants no additional target access.
 
 Apply `db/migrations/014_short_links.sql` to the intended shared Neon database
 before enabling persistent links. Do not copy production data into Preview.
+Owner-authorized production release builds with `[hms-short-links-release]` in
+the Git commit message execute this additive migration inside Vercel using the
+existing sensitive DATABASE_URL. Lock/statement timeouts and uniqueness checks
+stop a failing build before promotion. Other builds do not run the migration.
 Primary key handles code collisions; UNIQUE(organization, game_id) handles races.
 A first creation reads then inserts; repeats read one row without updating it.
 Collisions retry at most five times. Redirects require one indexed SELECT, no HMS
