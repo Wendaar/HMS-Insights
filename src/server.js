@@ -90,8 +90,15 @@ const assets = {
   "/favicon.svg": ["image/svg+xml", "favicon.svg"],
 };
 
+import {createShortLinkHandler} from './web/short-link-handler.js';
+const shortLinks=createShortLinkHandler();
 export const server = createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host ?? "localhost"}`);
+  const shortRoute=/^\/(g|c)\/([^/]+)$/.exec(url.pathname);
+  if(shortRoute){
+    request.query={...Object.fromEntries(url.searchParams),kind:shortRoute[1],code:shortRoute[2]};
+    await shortLinks(request,{setHeader:(k,v)=>response.setHeader(k,v),status(c){response.statusCode=c;return this;},send(body){response.end(request.method==='HEAD'?'':body);}});return;
+  }
   if(url.pathname==='/api/players'||url.pathname==='/api/game-summary'&&url.searchParams.get('view')==='players'){
     request.query=Object.fromEntries(url.searchParams);
     if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>16000){response.writeHead(413);response.end();return;}}request.body=body;}

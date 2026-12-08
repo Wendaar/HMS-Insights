@@ -3,6 +3,8 @@ import {queueReminder,processReminders,scheduleReminders} from '../app/reminders
 import {reminderStore} from '../infrastructure/reminder-store.js';
 import {organizationConfig} from '../app/organizations.js';
 import {hasBearerSecret} from '../security/bearer-secret.js';
+import {publicRequestOrigin} from '../app/public-origin.js';
+import {fixtureShortLinks} from '../app/short-links.js';
 export function createGameDayHandler(options={}) {
  return async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
@@ -15,8 +17,15 @@ export function createGameDayHandler(options={}) {
     return res.status(200).json(await(options.schedule??scheduleReminders)({...options,env}));
    }
    const config=organizationConfig(q.org,env);
-   if(req.method==='GET'&&action==='day')return res.status(200).json(await(options.day??gameDay)(config.code,q,options));
-   if(req.method==='GET'&&action==='preview')return res.status(200).json(await(options.preview??matchPreview)(config.code,q.gameId,options));
+   if(req.method==='GET'&&['day','preview'].includes(action)){
+    const readOptions={...options,env,publicOrigin:publicRequestOrigin(req,config,env)};
+    if(action==='day')return res.status(200).json(await(options.day??gameDay)(config.code,q,readOptions));
+    const preview=await(options.preview??matchPreview)(config.code,q.gameId,readOptions);
+    if(preview.org!==config.code||typeof q.gameId!=='string'||preview.gameId?.toLowerCase()!==q.gameId.toLowerCase())throw new TypeError('Foreign fixture');
+    // Storage is optional: the existing long URLs remain immediately usable.
+    try{preview.links=await fixtureShortLinks(req,config,preview,readOptions);}catch{}
+    return res.status(200).json(preview);
+   }
    // Dedicated per-organization capability, never HMS API or shared cron credentials.
    const secret=env[`HMS_${config.code}_REMINDER_SECRET`];
    if(!secret||secret.length<24||!hasBearerSecret(req,secret))return res.status(401).json({error:'Reminder Center requires an organization access key'});

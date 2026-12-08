@@ -6,11 +6,12 @@ function previewOrigin(env){
  const host=env.VERCEL_BRANCH_URL||env.VERCEL_URL;
  return env.VERCEL_ENV==='preview'&&/^[a-z0-9-]+\.vercel\.app$/i.test(host??'')?`https://${host}`:PUBLIC_ORIGIN;
 }
-export function matchLinks(org,game,{env=process.env}={}){
+export function matchLinks(org,game,{env=process.env,publicOrigin}={}){
  if(!/^[a-z][a-z0-9-]{1,39}$/.test(org)||!isGameId(game.gameId))throw new TypeError('Invalid fixture link');
  const path=`/game-center/${game.gameId.toLowerCase()}`;
  const scoped=[game.seasonId,game.groupId,game.phaseId,game.home?.id,game.away?.id].every(isGameId)&&game.home.id.toLowerCase()!==game.away.id.toLowerCase();
- return {game:new URL(path,previewOrigin(env)).href,compare:scoped?publicOutputUrl(comparisonDestination(org,game)):null,report:publicOutputUrl('/game-center/'+game.gameId)};
+ const origin=publicOrigin??previewOrigin(env);
+ return {game:new URL(path,origin).href,compare:scoped?(publicOrigin?new URL(comparisonDestination(org,game),origin).href:publicOutputUrl(comparisonDestination(org,game))):null,report:publicOrigin?new URL('/game-center/'+game.gameId,origin).href:publicOutputUrl('/game-center/'+game.gameId)};
 }
 export function comparisonDestination(org,game,language='cs'){
  const ids=[game.seasonId,game.groupId,game.phaseId,game.home?.id,game.away?.id];
