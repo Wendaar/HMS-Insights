@@ -58,3 +58,11 @@ native share and WhatsApp download/text fallback). No migration or environment
 variable changes. Existing portal/widget/iframe tests pass in the full suite.
 Requires Preview review and live post-deployment checks before production
 acceptance. A Preview build does not change either public production domain.
+
+Vercel Preview is Ready (HTTP 302 to the existing Vercel owner/team SSO):
+https://hms-insights-git-codex-game-day-officials-wendaar.vercel.app/studio/phm?section=game-day
+Use `/studio/euchl?section=game-day&lang=en` on the same Preview for EUCHL.
+Read-only production baseline also checked 16 Studio/Game Center/Comparison/widget
+URLs across both domains and PHM/EUCHL: all returned HTTP 200. Comparison and
+Insights widgets retain `frame-ancestors *`; Game Center retains `none`.
+This verifies the current baseline, not a production deployment of Officials.
