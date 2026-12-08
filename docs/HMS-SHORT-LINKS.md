@@ -35,6 +35,8 @@ Primary key handles code collisions; UNIQUE(organization, game_id) handles races
 A first creation reads then inserts; repeats read one row without updating it.
 Collisions retry at most five times. Redirects require one indexed SELECT, no HMS
 read. Redirects are not CDN cached to avoid caching tenant policy after changes.
+Short-link database work has a 1.5-second abort budget per lookup/creation, so a
+slow optional database cannot consume the whole Game Day response timeout.
 Game Day's existing 30-second source cache stays unchanged. Day browsing creates
 no link records. Missing storage or migration leaves existing long links usable.
 The stored competition/team scope is immutable for stable previously shared
@@ -42,15 +44,30 @@ links; corrections to fixture team assignments require an explicit future policy
 
 ## Verification
 
-`node --test`: 767 passed. PostgreSQL/PGlite exercises the actual migration,
+`node --test`: 768 passed. PostgreSQL/PGlite exercises the actual migration,
 concurrent creation, collision retry and idempotence; handler tests cover both
 shared domains × PHM/EUCHL × CS/EN, custom-domain isolation, safe redirects,
 foreign fixture rejection, invalid codes and storage fallback. Existing URL,
-portal/widget and iframe regression tests pass. Browser/device validation is
-reported separately; synthetic tests are not a live HMS acceptance claim.
+portal/widget and iframe regression tests pass. Slow-database cancellation also
+returns the original invitation links. Browser checks use real handlers and
+PostgreSQL with synthetic sports data, both origin names × PHM/EUCHL × CS/EN,
+copy/native share, stable codes and outage fallback. The real redirect handler's
+302/relative Location is asserted; browser landing navigation uses an adapter
+and a placeholder page to avoid unintended production requests. This does not
+claim an end-to-end live production redirect. Existing Game Day browser regression
+passes 15 PNG variants, org settings isolation and WhatsApp download/text fallback.
 
 Read-only production baseline on 2026-12-08: both domains return 200 for the
 organisation catalog, PHM/EUCHL fixture lists and match previews. The HERO-host
 preview currently generates PHM-host URLs, confirming the bug addressed here.
+Sixteen read-only HTTP checks of Studio, Game Center, Team Comparison and Insights
+widgets return 200 across both domains and organisations. Existing iframe policy
+remains `frame-ancestors *` for Comparison/widgets, and `none` for Game Center.
+
 New short routes and migration are not deployed to production by this change.
-Preview review and real-domain acceptance remain required before promotion.
+Vercel Preview build succeeds and the Preview page returns 302 to Vercel SSO:
+https://hms-insights-git-codex-hms-short-links-wendaar.vercel.app/studio/phm?section=game-day
+The migration has not been applied to a hosted Preview DB. Available Vercel API
+credentials return 403, so isolated Preview database configuration could not be
+verified or changed. Preview review, migration on an isolated Preview resource
+and live-domain acceptance remain required before promotion.

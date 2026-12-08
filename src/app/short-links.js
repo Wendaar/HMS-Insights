@@ -24,7 +24,7 @@ export async function fixtureShortLinks(req,org,game,options={}){
 }
 export async function resolveShortLink(req,options={}){
  const {code,kind,lang}=req.query??{};
- if(!/^[A-Za-z0-9_-]{12}$/.test(code??'')||!['g','c'].includes(kind))return null;
+ if(typeof code!=='string'||!/^[A-Za-z0-9_-]{12}$/.test(code)||!['g','c'].includes(kind))return null;
  const row=await (options.shortStore??shortLinkStore(options)).find(code);
  if(!row)return null;
  const org=organizationForId(row.organization,options.env??process.env);

@@ -23,7 +23,7 @@ export function createGameDayHandler(options={}) {
     const preview=await(options.preview??matchPreview)(config.code,q.gameId,readOptions);
     if(preview.org!==config.code||typeof q.gameId!=='string'||preview.gameId?.toLowerCase()!==q.gameId.toLowerCase())throw new TypeError('Foreign fixture');
     // Storage is optional: the existing long URLs remain immediately usable.
-    try{preview.links=await fixtureShortLinks(req,config,preview,readOptions);}catch{}
+    try{preview.links={...preview.links,...await fixtureShortLinks(req,config,preview,readOptions)};}catch{}
     return res.status(200).json(preview);
    }
    // Dedicated per-organization capability, never HMS API or shared cron credentials.

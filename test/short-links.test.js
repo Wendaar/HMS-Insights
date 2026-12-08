@@ -50,6 +50,7 @@ test('host validation, custom-domain ownership, registry and preview allowlist',
  for(const host of ['evil.test','app.phmcup.cz.evil.test','app.phmcup.cz:444','app.phmcup.cz/evil','league.example.com'])assert.throws(()=>publicRequestOrigin(req(host),org,env));
  const r=req('public.heromanagementsystem.com');r.headers['x-forwarded-host']='evil.test';assert.equal(publicRequestOrigin(r,org,env),'https://public.heromanagementsystem.com');
  assert.equal(publicRequestOrigin(req('safe.vercel.app'),org,{...env,VERCEL_ENV:'preview',VERCEL_URL:'safe.vercel.app'}),'https://safe.vercel.app');
+ assert.equal(publicRequestOrigin(req('unique.vercel.app'),org,{...env,VERCEL_ENV:'preview',VERCEL_BRANCH_URL:'branch.vercel.app',VERCEL_URL:'unique.vercel.app'}),'https://unique.vercel.app');
  assert.throws(()=>publicRequestOrigin(req('other.vercel.app'),org,{...env,VERCEL_ENV:'preview',VERCEL_URL:'safe.vercel.app'}));
  assert.throws(()=>organizationRegistry({HMS_STUDIO_ORGANIZATIONS:JSON.stringify([{code:'EUCHL',slug:'euchl',name:'E',publicOrigins:['https://evil.test/path']}])}));
 });
@@ -60,4 +61,15 @@ test('preview falls back to original links on storage failure, rejects foreign f
  const foreign=response();await handler(req('app.phmcup.cz',{action:'preview',org:'PHM',gameId:id(7)}),foreign);assert.equal(foreign.code,400);
  const resolver=createShortLinkHandler({env,shortStore:broken});
  for(const [request,status]of [[{...req('app.phmcup.cz'),method:'POST'},405],[req('app.phmcup.cz',{kind:'g',code:'abcdefghijkl'}),503],[req('app.phmcup.cz',{kind:'g',code:'bad'}),404]]){const r=response();await resolver(request,r);assert.equal(r.code,status);assert.equal(r.headers['cache-control'],'private, no-store');}
+});
+test('slow storage is aborted and the invitation still returns its original links',async()=>{
+ let aborted=false;
+ const sql={query:async(t,a,{fetchOptions:{signal}})=>new Promise((resolve,reject)=>{
+  const stop=()=>{aborted=true;reject(new DOMException('Timed out','AbortError'));};
+  if(signal.aborted)stop();else signal.addEventListener('abort',stop,{once:true});
+ })};
+ const preview=fixture('PHM'),handler=createGameDayHandler({env,shortStore:shortLinkStore({sql}),preview:async()=>structuredClone(preview)}),r=response();
+ // Keep the process alive while AbortSignal.timeout (unref'ed by Node) expires.
+ const timer=setTimeout(()=>{},2500);
+ try{await handler(req('app.phmcup.cz',{action:'preview',org:'PHM',gameId:preview.gameId}),r);assert.equal(aborted,true);assert.equal(r.code,200);assert.deepEqual(r.body.links,preview.links);}finally{clearTimeout(timer);}
 });
