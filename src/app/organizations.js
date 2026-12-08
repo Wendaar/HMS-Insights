@@ -12,9 +12,14 @@ export function organizationRegistry(env=process.env){
   const map=new Map(defaults.map(o=>[o.code,{...o}]));
   for(const o of extra){
     if(!o||!/^([A-Z][A-Z0-9_]{1,23})$/.test(o.code)||!/^([a-z][a-z0-9-]{1,39})$/.test(o.slug)||typeof o.name!=='string'||!o.name.trim()||o.name.length>80||/[\x00-\x1f<>]/.test(o.name))throw new Error('Invalid organization registry.');
-    map.set(o.code,{code:o.code,slug:o.slug,name:o.name.trim()});
+    const publicOrigins=o.publicOrigins??map.get(o.code)?.publicOrigins;
+    if(publicOrigins!==undefined&&(!Array.isArray(publicOrigins)||publicOrigins.length>16||publicOrigins.some(value=>{
+      try{const u=new URL(value);return u.protocol!=='https:'||u.origin!==value||!!u.port||!u.hostname.includes('.')||!!u.username||!!u.password;}catch{return true;}
+    })))throw new Error('Invalid public origins.');
+    map.set(o.code,{code:o.code,slug:o.slug,name:o.name.trim(),...(publicOrigins?{publicOrigins}:{} )});
   }
-  const entries=[...map.values()],slugs=new Set();
+  const entries=[...map.values()],slugs=new Set(),hosts=new Set();
+  for(const entry of entries)for(const origin of entry.publicOrigins??[]){if(hosts.has(origin))throw new Error('Duplicate public origin.');hosts.add(origin);}
   for(const o of entries){if(slugs.has(o.slug))throw new Error('Duplicate organization slug.');slugs.add(o.slug);}
   return entries;
 }

@@ -106,6 +106,8 @@
     {"source":"/api/media-mapping","destination":"/api/game-summary?view=media-mapping"},
     {"source":"/m/:org([a-z0-9-]+)/:gameId/analysis","destination":"/api/game-summary?view=match-preview&org=:org&gameId=:gameId&action=analysis"},
     {"source":"/m/:org([a-z0-9-]+)/:gameId","destination":"/api/game-summary?view=match-preview&org=:org&gameId=:gameId"},
+    {"source":"/g/:code([A-Za-z0-9_-]{12})","destination":"/api/game-summary?view=short-link&kind=g&code=:code"},
+    {"source":"/c/:code([A-Za-z0-9_-]{12})","destination":"/api/game-summary?view=short-link&kind=c&code=:code"},
     {"source":"/api/game-day","destination":"/api/game-summary?view=game-day"},
     {"source":"/api/cron/reminders","destination":"/api/game-summary?view=game-day&action=cron"},
     {"source":"/api/registrations","destination":"/api/game-summary?view=registrations"},

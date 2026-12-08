@@ -52,7 +52,7 @@ Your {organization} team`,
 };
 export function invitationText(p,{en=false,template,organization=p.org??'HMS'}={}) {
  const calendar=fixtureDate(p.date,en),unknown=en?'To be confirmed':'Bude upřesněno';
- const localized=url=>{if(!url)return '';const value=new URL(url,'https://app.phmcup.cz');value.searchParams.set('lang',en?'en':'cs');return value.href;};
+ const localized=url=>{if(!url)return '';const value=new URL(url,globalThis.location?.origin??'https://public.heromanagementsystem.com');value.searchParams.set('lang',en?'en':'cs');return value.href;};
  const values={...calendar,competition:p.competition||unknown,home:p.home.name,away:p.away.name,time:p.time||unknown,venue:p.venue||unknown,link:localized(p.links.game),analysis:localized(p.links.compare),organization};
  let text=(template??invitationTemplates[en?'en':'cs']).replace(/\{([a-z]+)\}/g,(whole,key)=>Object.hasOwn(values,key)?values[key]:whole);
  if(!values.analysis)text=text.split('\n').filter(line=>!/^\s*(Více analýz k zápasu najdete zde:|More match analysis:)\s*$/.test(line)).join('\n');
