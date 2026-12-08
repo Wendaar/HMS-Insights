@@ -25,7 +25,7 @@ try{
  });
  await page.route('**/api/game-day?*',async route=>{const q=new URL(route.request().url()).searchParams;
   if(q.get('action')==='day'){const offset=Number(q.get('offset'));return route.fulfill({json:{items:Array.from({length:offset===0?20:4},(_,i)=>({...fixture,org:q.get('org'),date:q.get('date'),gameId:String(offset+i),venue:offset+i<20?'SPM Aréna':'Brno',home:{...fixture.home,name:fixture.home.name+' '+(offset+i)}})),hasMore:offset===0,source:'browser-test-fixture'}});}
-  if(q.get('action')==='preview')return route.fulfill({json:fixture});
+  if(q.get('action')==='preview')return route.fulfill({json:{...fixture,org:q.get('org'),gameId:q.get('gameId')}});
   throw Error('Email API must not be called by this UI');
  });
  await page.goto(origin+'/studio/phm?section=game-day');const panel=page.locator('#gameDayPanel');
