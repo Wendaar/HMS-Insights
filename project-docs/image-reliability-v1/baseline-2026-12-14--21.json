@@ -1,0 +1,278 @@
+{
+  "capturedAt": "2026-12-21T19:16:18.671Z",
+  "project": "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw",
+  "since": "2026-12-14T00:00:00Z",
+  "until": "2026-12-21T00:00:00Z",
+  "environment": "production",
+  "path": "/api/studio-image",
+  "readOnly": true,
+  "results": {
+    "functions": {
+      "query": {
+        "filter": "environment:production AND requestPath:\"/api/studio-image\"",
+        "metrics": {
+          "invocations": {
+            "metric": "vercel.function_invocation.count",
+            "aggregation": "count"
+          },
+          "errors": {
+            "metric": "vercel.function_invocation.count",
+            "aggregation": "count",
+            "filter": "httpStatus >= 500"
+          },
+          "p95Ms": {
+            "metric": "vercel.function_invocation.function_duration_ms",
+            "aggregation": "p95"
+          },
+          "originTransferBytes": {
+            "metric": "vercel.function_invocation.fot_total_bytes",
+            "aggregation": "sum"
+          }
+        },
+        "groupBy": [
+          "requestHostname",
+          "httpStatus"
+        ],
+        "rowLimit": 100
+      },
+      "response": {
+        "query": {
+          "filter": "environment:production AND requestPath:\"/api/studio-image\"",
+          "metrics": {
+            "invocations": {
+              "metric": "vercel.function_invocation.count",
+              "aggregation": "count"
+            },
+            "errors": {
+              "metric": "vercel.function_invocation.count",
+              "aggregation": "count",
+              "filter": "httpStatus >= 500"
+            },
+            "p95Ms": {
+              "metric": "vercel.function_invocation.function_duration_ms",
+              "aggregation": "p95"
+            },
+            "originTransferBytes": {
+              "metric": "vercel.function_invocation.fot_total_bytes",
+              "aggregation": "sum"
+            }
+          },
+          "groupBy": [
+            "requestHostname",
+            "httpStatus"
+          ],
+          "rowLimit": 100,
+          "scope": {
+            "ownerId": "team_awVceEr0sXBjtgN1GWiqcBkV",
+            "projectIds": [
+              "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw"
+            ]
+          },
+          "timeRange": {
+            "start": "2026-12-14T00:00:00.000Z",
+            "end": "2026-12-21T00:00:00.000Z"
+          }
+        },
+        "summary": [
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "200",
+            "invocations": 484,
+            "errors": 0,
+            "p95Ms": 790,
+            "originTransferBytes": 28885586
+          },
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "502",
+            "invocations": 117,
+            "errors": 117,
+            "p95Ms": 40,
+            "originTransferBytes": 79629
+          },
+          {
+            "requestHostname": "hms-insights-five.vercel.app",
+            "httpStatus": "200",
+            "invocations": 12,
+            "errors": 0,
+            "p95Ms": 766,
+            "originTransferBytes": 742311
+          },
+          {
+            "requestHostname": "public.heromanagementsystem.com",
+            "httpStatus": "200",
+            "invocations": 12,
+            "errors": 0,
+            "p95Ms": 61,
+            "originTransferBytes": 901034
+          }
+        ],
+        "data": [],
+        "queryId": "observability-api-00e418f6-f300-4baa-8aa1-11067503665f",
+        "meta": {
+          "outputs": {
+            "invocations": {
+              "kind": "metric",
+              "metric": "vercel.function_invocation.count",
+              "aggregation": "count",
+              "unit": "count"
+            },
+            "errors": {
+              "kind": "metric",
+              "metric": "vercel.function_invocation.count",
+              "aggregation": "count",
+              "unit": "count"
+            },
+            "p95Ms": {
+              "kind": "metric",
+              "metric": "vercel.function_invocation.function_duration_ms",
+              "aggregation": "p95",
+              "unit": "milliseconds"
+            },
+            "originTransferBytes": {
+              "kind": "metric",
+              "metric": "vercel.function_invocation.fot_total_bytes",
+              "aggregation": "sum",
+              "unit": "bytes"
+            }
+          },
+          "effectiveTimeRange": {
+            "start": "2026-12-14T00:00:00.000Z",
+            "end": "2026-12-21T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    "cdn": {
+      "query": {
+        "filter": "environment:production AND requestPath:\"/api/studio-image\"",
+        "metrics": {
+          "requests": {
+            "metric": "vercel.request.count",
+            "aggregation": "count"
+          },
+          "fastDataTransferBytes": {
+            "metric": "vercel.request.fdt_total_bytes",
+            "aggregation": "sum"
+          }
+        },
+        "groupBy": [
+          "requestHostname",
+          "httpStatus",
+          "cacheResult"
+        ],
+        "rowLimit": 100
+      },
+      "response": {
+        "query": {
+          "filter": "environment:production AND requestPath:\"/api/studio-image\"",
+          "metrics": {
+            "requests": {
+              "metric": "vercel.request.count",
+              "aggregation": "count"
+            },
+            "fastDataTransferBytes": {
+              "metric": "vercel.request.fdt_total_bytes",
+              "aggregation": "sum"
+            }
+          },
+          "groupBy": [
+            "requestHostname",
+            "httpStatus",
+            "cacheResult"
+          ],
+          "rowLimit": 100,
+          "scope": {
+            "ownerId": "team_awVceEr0sXBjtgN1GWiqcBkV",
+            "projectIds": [
+              "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw"
+            ]
+          },
+          "timeRange": {
+            "start": "2026-12-14T00:00:00.000Z",
+            "end": "2026-12-21T00:00:00.000Z"
+          }
+        },
+        "summary": [
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "200",
+            "cacheResult": "HIT",
+            "requests": 26,
+            "fastDataTransferBytes": 1337261
+          },
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "200",
+            "cacheResult": "MISS",
+            "requests": 139,
+            "fastDataTransferBytes": 10193500
+          },
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "304",
+            "cacheResult": "HIT",
+            "requests": 23,
+            "fastDataTransferBytes": 44404
+          },
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "304",
+            "cacheResult": "MISS",
+            "requests": 345,
+            "fastDataTransferBytes": 638528
+          },
+          {
+            "requestHostname": "app.phmcup.cz",
+            "httpStatus": "502",
+            "cacheResult": "MISS",
+            "requests": 117,
+            "fastDataTransferBytes": 206274
+          },
+          {
+            "requestHostname": "hms-insights-five.vercel.app",
+            "httpStatus": "200",
+            "cacheResult": "MISS",
+            "requests": 12,
+            "fastDataTransferBytes": 719501
+          },
+          {
+            "requestHostname": "public.heromanagementsystem.com",
+            "httpStatus": "200",
+            "cacheResult": "MISS",
+            "requests": 12,
+            "fastDataTransferBytes": 870262
+          }
+        ],
+        "data": [],
+        "queryId": "observability-api-268cc133-3b3a-46cb-a698-1457ac848e90",
+        "meta": {
+          "outputs": {
+            "requests": {
+              "kind": "metric",
+              "metric": "vercel.request.count",
+              "aggregation": "count",
+              "unit": "count"
+            },
+            "fastDataTransferBytes": {
+              "kind": "metric",
+              "metric": "vercel.request.fdt_total_bytes",
+              "aggregation": "sum",
+              "unit": "bytes"
+            }
+          },
+          "effectiveTimeRange": {
+            "start": "2026-12-14T00:00:00.000Z",
+            "end": "2026-12-21T00:00:00.000Z"
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No tenant/app distinction in existing image URL contract.",
+    "No existing upstream image counters, browser cache/decode or photo freshness measurement.",
+    "Function origin transfer is not Fast Data Transfer.",
+    "Grouped results limited to 100 rows; check response for truncation/retention."
+  ]
+}
