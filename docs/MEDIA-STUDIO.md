@@ -329,3 +329,9 @@ Validation: 145 Node tests; static build; five designs in both ratios for result
 and Insight PNGs, all eight font choices in both ratios, real loaded-font checks
 and equal canvas pixels for a Czech name under Pantha's Hitch fallback. Existing
 finished-only output rules and data integration are unchanged.
+
+## Image reliability V1 — review branch
+
+The main Social Studio editor now opts into a bounded shared Blob loader (15 s maximum public success TTL, short error cooldowns, no automatic retry/polling). Each render owns its decoded ImageBitmaps; optional HMS photos remain warnings/fallbacks and explicit player/background/partner overrides remain required. Existing Refresh Data refreshes the selected template's image bytes as well as game metadata. Other application clients have not been migrated.
+
+The shared image proxy classifies source failures, coalesces identical in-flight work and retains only bounded short-lived failure metadata; normal successful HTTP TTL is shortened to 15 s browser/CDN, with explicit refresh no-store. No immutable/versioned cache or HMS image-change synchronization is claimed. These changes are prepared for review, not production-deployed. See the [V1a–V1c review package, baseline, test evidence and limits](../project-docs/image-reliability-v1/README.md).

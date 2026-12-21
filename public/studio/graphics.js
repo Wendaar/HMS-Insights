@@ -51,10 +51,11 @@ export function exportFilename(game,template,settings,insight=null){
   const clean=v=>String(v??'').normalize('NFC').replace(/[<>:"/\\|?*\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();
   return [game.org,game.playedOn,label,subject,game.home.name,game.away.name,settings.format?.replace(':','x'),({clean:'Clean',crazy:'Crazy',artistic:'Artistic',technical:'Technical',pantha:'Pantha'}[settings.design]??settings.design)].filter(Boolean).map(clean).join(' ').slice(0,220).trim()+'.png';
 }
-export async function loadImage(url,{required=false,lang=language,refresh=false}={}) {
+export async function loadImage(url,{required=false,lang=language,refresh=false,loader,scope=''}={}) {
   if(!url)return null;
   if(!url.startsWith('data:image/')&&!localSponsorAsset(url)&&!publicImageUrl(url)) {if(required)throw new Error(t('Použijte veřejnou HTTPS adresu obrázku.',{},lang));return null;}
   try {
+    if(loader)return await loader.load(url,{scope,refresh});
     // Same-origin HMS bridge keeps preview authentication; external hosts get no credentials.
     const source=sportingImage(url)??flickrImage(url);
     const fetchUrl=source?'/api/studio-image?'+new URLSearchParams({url:source,...(refresh?{refresh:'1',v:String(Date.now())}:{})}):url;
@@ -147,7 +148,7 @@ function badgePlate(c,img,label,x,y,size,font,crazy=false){
   c.save();c.shadowColor=crazy?'#55aaff80':'#00000075';c.shadowBlur=crazy?40:30;c.shadowOffsetY=12;
   c.fillStyle='#f7f5ee';panel(c,x-size*.59,y-size*.59,size*1.18,size*1.18,24);c.fill();c.restore();logo(c,img,label,x,y,size,font);
 }
-export async function renderGraphic(canvas,game,template,settings,insight=null) {
+export async function renderGraphic(canvas,game,template,settings,insight=null,{imageLoader,refreshImages=false}={}) {
   const [w,h]=formats[settings.format]??formats['1:1'],area=safeArea(settings.format);
   const story=h>w,pantha=settings.design==='pantha',crazy=['crazy','pantha'].includes(settings.design),artistic=settings.design==='artistic',technical=settings.design==='technical',font=fonts.includes(settings.font)?settings.font:fonts[0];
   const palette=panelPalette(settings),titleFont=designTypography(settings.design,font).headline;
@@ -159,9 +160,14 @@ export async function renderGraphic(canvas,game,template,settings,insight=null) 
   const loaded=await Promise.all([...(artistic?[document.fonts.load('bold 80px "Noto Serif"',sample)]:[]),document.fonts.load(fontSpec(font,48),sample),...((brandFonts.includes(font)||pantha)?[document.fonts.load(fontSpec('Hitch Grotesk',48),sample),document.fonts.load(fontSpec('Noto Sans',48),sample)]:[]),...(pantha?[document.fonts.load(fontSpec('Pantha',80),'HATTRICK HERO FINAL 0123456789')]:[]),document.fonts.load('400 80px "Anton"',sample),document.fonts.load('400 80px "Permanent Marker"','HATTRICK HERO BIG WIN THE WALL FAST START POINT MACHINE FINAL')]);
   if(loaded.some(faces=>!faces.length))throw new Error(tr('Font se nepodařilo načíst. Obnovte stránku a zkuste export znovu.'));
   await document.fonts.ready;
-  const sources=imageSources(game,insight,settings),keys=Object.keys(sources),pictures=await Promise.all(keys.map(k=>loadImage(sources[k],{lang,required:!!sources[k]&&['background','partner','player'].includes(k)&&!!(k!=='player'||settings.playerPhoto)})));
+  const sources=imageSources(game,insight,settings),keys=Object.keys(sources);
+  // Settle all consumers before throwing a required-asset error so successful
+  // caller-owned bitmaps are closed even when another asset fails.
+  const results=await Promise.allSettled(keys.map(k=>loadImage(sources[k],{lang,loader:imageLoader,scope:game.org??'',refresh:refreshImages,required:!!sources[k]&&['background','partner','player'].includes(k)&&!!(k!=='player'||settings.playerPhoto)})));
+  const pictures=results.map(result=>result.status==='fulfilled'?result.value:null);
   const im=Object.fromEntries(keys.map((k,i)=>[k,pictures[i]]));
   try {
+    const failed=results.find(result=>result.status==='rejected');if(failed)throw failed.reason;
     canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');
     c.fillStyle=settings.base||'#091629';c.fillRect(0,0,w,h);
     if(im.background)cover(c,im.background,0,0,w,h);
