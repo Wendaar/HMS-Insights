@@ -41,3 +41,5 @@ Use a fresh Codex task for a distinct feature or bug. Provide: **Outcome**, **Co
 
 ## Documentation hygiene
 This directory (`project-docs/`) is for developer reference. The existing `docs/` directory may also serve static demo content; avoid moving or replacing assets there without checking build scripts.
+
+Image infrastructure maintenance: [V1a–V1c review package](image-reliability-v1/README.md) — diagnostics, image proxy cooldown/single-flight and Social Studio loader pilot, with captured production baseline. V2–V4 remain unimplemented.

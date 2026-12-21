@@ -1,3 +1,5 @@
+import {createImageLoader} from '../image-loader.js';
+const studioImageLoader=createImageLoader();
 import {setupGameDay} from './game-day.js';
 import {openPhotoPicker} from '/photo-picker/picker.js';
 import {selectedPhotoUrl} from '/photo-picker/model.js';
@@ -106,7 +108,7 @@ async function browse(){const id=++requestId;$('list').textContent=tr('Načítá
     $('next').disabled=!data.hasMore;$('previous').disabled=offset===0;$('windowPrev').disabled=windowPage===0;
   }catch(e){if(id===requestId){$('list').textContent=e.message;$('range').textContent=tr('Data nejsou připojena nebo zdroj neodpovídá organizaci.');}}
 }
-async function select(id,selectedInsight=null,refresh=false){const version=++requestId,org=$('org').value;blob=null;$('download').disabled=true;$('share').disabled=true;$('refresh').disabled=true;status(tr('Načítám ověřená data zápasu…'));
+async function select(id,selectedInsight=null,refresh=false){const previousChoice=refresh?document.getElementById('template').value:null;const version=++requestId,org=$('org').value;blob=null;$('download').disabled=true;$('share').disabled=true;$('refresh').disabled=true;status(tr('Načítám ověřená data zápasu…'));
   try{const result=await api({gameId:id,...(refresh?{refresh:'1'}:{})});if(version!==requestId||org!==$('org').value)return;game=result;insight=selectedInsight;assetVersions.playerPhoto++;
     const subject=resolveInsightSubject(game,insight);$('subjectEditor').hidden=!subject?.playerId;
     $('brandEditor').hidden=false;$('brandInfo').textContent=tr('{competition} · {group}. Automaticky z HMS; doplnění se ukládá jen v tomto zařízení pro danou soutěž/skupinu.',{competition:game.competition||'',group:game.group||''});
@@ -115,22 +117,23 @@ async function select(id,selectedInsight=null,refresh=false){const version=++req
     const choices=gameOutputs(game);$('template').replaceChildren();
     for(const t of choices){const o=document.createElement('option');o.value=t.id;o.textContent=t.label;$('template').append(o);}
     if(insight&&game.status==='FINISHED'){const o=document.createElement('option');o.value='insight';o.textContent=insightTitle(insight);$('template').append(o);$('template').value='insight';}
+    if(previousChoice&&[...document.getElementById('template').options].some(o=>o.value===previousChoice))document.getElementById('template').value=previousChoice;
     await loadSettings();
     if(game.groupColor&&settings.accent===defaults.accent)settings.accent=game.groupColor;
     $('accent').value=settings.accent;
     $('template').disabled=!$('template').options.length;$('refresh').disabled=false;
     $('availability').textContent=choices.length?tr('Skóre po třetině je průběžné, pouze z ověřených událostí.'):tr('Šablony výsledku čekají na dokončení zápasu nebo ověřená skóre třetin.');
     status(`${game.source==='imported-snapshot'?tr('Uložená data HMS'):game.source==='HMS-read-only'?tr('Obnoveno z HMS'):tr('Testovací data')} · ${tr('načteno')} ${new Date(game.readAt).toLocaleTimeString(language==='en'?'en-GB':'cs-CZ',{timeZone:'Europe/Prague'})}`);
-    await draw();
+    await draw({refreshImages:refresh});
   }catch(e){if(version===requestId){resetSelection();status(e.message);}}
 }
-function draw(){const id=++renderId,selectedGame=game,selectedInsight=insight,s={...settings,lang:language,playerPhoto:playerPhotos.get(subjectKey())??'',competitionLogo:brandOverrides.get(brandKey('competitionLogo'))??'',groupLogo:brandOverrides.get(brandKey('groupLogo'))??''},choice=$('template').value;blob=null;$('download').disabled=true;$('share').disabled=true;
+function draw({refreshImages=false}={}){const id=++renderId,selectedGame=game,selectedInsight=insight,s={...settings,lang:language,playerPhoto:playerPhotos.get(subjectKey())??'',competitionLogo:brandOverrides.get(brandKey('competitionLogo'))??'',groupLogo:brandOverrides.get(brandKey('groupLogo'))??''},choice=$('template').value;blob=null;$('download').disabled=true;$('share').disabled=true;
   renderQueue=renderQueue.catch(()=>{}).then(async()=>{if(id!==renderId||!selectedGame)return;
     $('availability').textContent=(choice==='insight'||choice.startsWith('moment-')||choice.startsWith('star-'))?tr('Uložený výkon nebo oficiální hvězda HMS. Fotografie a tým patří k hráči v tomto zápase.'):tr('Skóre po třetině je průběžné, pouze z ověřených událostí.');
     const t=gameOutputs(selectedGame).find(t=>t.id===choice);if((choice==='insight'&&selectedGame.status!=='FINISHED')||(!t&&choice!=='insight')){status(selectedGame.status==='NOT PLAYED'?tr('Zápas je naplánovaný. Zpětné grafiky budou dostupné po ukončení.'):selectedGame.status==='RUNNING'?tr('Zápas probíhá. Konec třetiny vyžaduje ověřenou ukončenou třetinu; zpětné grafiky čekají na ukončení zápasu.'):tr('Pro tento stav zápasu není výstup dostupný.'));return;}
     const outputInsight=choice==='insight'?selectedInsight:t?.insight;
     const offscreen=document.createElement('canvas');
-    try{const warnings=await renderGraphic(offscreen,selectedGame,t??{},s,outputInsight);const png=await new Promise((resolve,reject)=>offscreen.toBlob(b=>b?resolve(b):reject(new Error(tr('PNG se nepodařilo vytvořit.'))),'image/png'));
+    try{const warnings=await renderGraphic(offscreen,selectedGame,t??{},s,outputInsight,{imageLoader:studioImageLoader,refreshImages});const png=await new Promise((resolve,reject)=>offscreen.toBlob(b=>b?resolve(b):reject(new Error(tr('PNG se nepodařilo vytvořit.'))),'image/png'));
       if(id!==renderId)return;const c=$('canvas');c.width=offscreen.width;c.height=offscreen.height;c.getContext('2d').drawImage(offscreen,0,0);blob=png;$('warnings').textContent=warnings.join(' ');$('download').disabled=false;guide();
       const f=new File([blob],'hms.png',{type:'image/png'});$('share').disabled=!navigator.canShare?.({files:[f]});
     }catch(e){if(id===renderId){$('warnings').textContent=e.message;status(tr('Export čeká na opravu obrázku.'));}}

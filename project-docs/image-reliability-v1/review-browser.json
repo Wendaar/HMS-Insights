@@ -1,0 +1,84 @@
+{
+  "synthetic": true,
+  "productionRequests": 0,
+  "productionWrites": 0,
+  "exports": [
+    {
+      "design": "clean",
+      "format": "1:1",
+      "bytes": 779998
+    },
+    {
+      "design": "clean",
+      "format": "9:16",
+      "bytes": 1296347
+    },
+    {
+      "design": "crazy",
+      "format": "1:1",
+      "bytes": 1068399
+    },
+    {
+      "design": "crazy",
+      "format": "9:16",
+      "bytes": 1894055
+    },
+    {
+      "design": "artistic",
+      "format": "1:1",
+      "bytes": 977000
+    },
+    {
+      "design": "artistic",
+      "format": "9:16",
+      "bytes": 1606310
+    },
+    {
+      "design": "technical",
+      "format": "1:1",
+      "bytes": 719679
+    },
+    {
+      "design": "technical",
+      "format": "9:16",
+      "bytes": 1093254
+    },
+    {
+      "design": "pantha",
+      "format": "1:1",
+      "bytes": 1077176
+    },
+    {
+      "design": "pantha",
+      "format": "9:16",
+      "bytes": 1911489
+    }
+  ],
+  "calls": {
+    "/logo": 4,
+    "/broken": 3,
+    "/repeat": 1
+  },
+  "repeated": {
+    "entries": 1,
+    "bytes": 561,
+    "active": 0,
+    "pending": 0,
+    "counts": {
+      "requested": 100,
+      "fetch": 1,
+      "decoded": 100,
+      "hit": 99
+    }
+  },
+  "pageErrors": [],
+  "checks": [
+    "five designs x two formats produce PNG",
+    "period and HATTRICK templates",
+    "optional portrait warning with export",
+    "player/partner/background uploads",
+    "required asset blocks export and clear recovers",
+    "existing refresh bypasses missing image",
+    "100 repeated images use one fetch"
+  ]
+}

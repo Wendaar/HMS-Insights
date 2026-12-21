@@ -1,0 +1,82 @@
+{
+  "query": {
+    "filter": "environment:preview AND deploymentId:\"dpl_3jkF9SbgqcS69NyJr8akKj742P2g\" AND requestPath:\"/api/studio-image\"",
+    "metrics": {
+      "invocations": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count"
+      },
+      "errors": {
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "filter": "httpStatus >= 500"
+      },
+      "peakMemoryMB": {
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max"
+      },
+      "provisionedMemoryMB": {
+        "metric": "vercel.function_invocation.provisioned_memory_mb",
+        "aggregation": "max"
+      }
+    },
+    "outputs": [
+      "invocations",
+      "errors",
+      "peakMemoryMB",
+      "provisionedMemoryMB"
+    ],
+    "scope": {
+      "ownerId": "team_awVceEr0sXBjtgN1GWiqcBkV",
+      "projectIds": [
+        "prj_BlCu86WpDG3wOoF6BC3GGpMJccHw"
+      ]
+    },
+    "timeRange": {
+      "start": "2026-12-20T20:57:51.000Z",
+      "end": "2026-12-21T20:57:52.000Z"
+    }
+  },
+  "summary": [
+    {
+      "invocations": 88,
+      "errors": 0,
+      "peakMemoryMB": 235,
+      "provisionedMemoryMB": 2048
+    }
+  ],
+  "data": [],
+  "queryId": "observability-api-60fa307e-16a5-4037-a10b-fa4a48f9deb9",
+  "meta": {
+    "outputs": {
+      "invocations": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "errors": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.count",
+        "aggregation": "count",
+        "unit": "count"
+      },
+      "peakMemoryMB": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.peak_memory_mb",
+        "aggregation": "max",
+        "unit": "megabytes"
+      },
+      "provisionedMemoryMB": {
+        "kind": "metric",
+        "metric": "vercel.function_invocation.provisioned_memory_mb",
+        "aggregation": "max",
+        "unit": "megabytes"
+      }
+    },
+    "effectiveTimeRange": {
+      "start": "2026-12-20T20:57:51.000Z",
+      "end": "2026-12-21T20:57:52.000Z"
+    }
+  }
+}
