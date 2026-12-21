@@ -1,3 +1,5 @@
+> Release update: owner manual Preview acceptance and production authorization supersede the historical NO-GO below. Remote Preview telemetry: 88 invocations, 0 5xx, 235/2048 MB peak/provisioned memory. See [release handoff](RELEASE.md); actual rollout results are recorded in PR #116.
+
 # Preview acceptance follow-up — PR #116
 
 Date: 2026-12-21. Status: **NO-GO for production; authenticated live application/CDN acceptance remains blocked by agent browser access, not by a missing user Vercel login.** The user supplied a screenshot confirming a signed-in regular Chrome Vercel project session. No further account login or protection change is requested by this report.

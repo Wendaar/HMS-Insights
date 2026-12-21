@@ -1,3 +1,5 @@
+> Release update: owner manual Preview acceptance and production authorization supersede the historical NO-GO below. Remote Preview telemetry: 88 invocations, 0 5xx, 235/2048 MB peak/provisioned memory. See [release handoff](RELEASE.md); actual rollout results are recorded in PR #116.
+
 # PR #116 — final V1 review
 
 Review date: 2026-12-21. Original head reviewed: `ee468d7e6231711ea892be3a3f1d68847a1a0afb`. Follow-up review corrections are in the same PR, not merged or promoted to production. **Production recommendation: NO-GO pending authenticated Preview acceptance of the corrected head.** This is a deployment gate, not a claim that the local tests failed. V2–V4 remain out of scope.

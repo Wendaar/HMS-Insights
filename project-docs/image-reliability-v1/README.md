@@ -1,3 +1,5 @@
+> Release update: owner manual Preview acceptance and production authorization supersede the historical NO-GO below. Remote Preview telemetry: 88 invocations, 0 5xx, 235/2048 MB peak/provisioned memory. See [release handoff](RELEASE.md); actual rollout results are recorded in PR #116.
+
 > Final review supersedes the original global 15-second success policy: legacy successful URLs retain their pre-V1 1h/1d TTL; only the separate policy=studio-v1 pilot uses 15s/15s. Production status: NO-GO until authenticated Preview acceptance. See [final review](FINAL-REVIEW.md).
 
 # HMS Image Reliability — V1a–V1c review package
