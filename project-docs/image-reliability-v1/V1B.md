@@ -1,3 +1,5 @@
+> Final review supersedes the original global 15-second success policy: legacy successful URLs retain their pre-V1 1h/1d TTL; only the separate policy=studio-v1 pilot uses 15s/15s. Production status: NO-GO until authenticated Preview acceptance. See [final review](FINAL-REVIEW.md).
+
 # V1b — image proxy reliability
 
 Implemented for review, not deployed. Depends on V1a; no client or Broadcast changes in this stage.

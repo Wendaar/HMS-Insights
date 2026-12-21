@@ -96,6 +96,7 @@ export function createStudioImageHandler(options={}) {
             diagnostics.record({outcome:'upstream_success',assetId,bytes:result.bytes.length});
             return result;
           }catch(error){
+            diagnostics.record({outcome:'upstream_failure',assetId,reason:error.reason,status:error.status,upstreamStatus:error.upstreamStatus,retryAfter:error.retryAfter});
             if(pending.get(key)===entry)remember(key,error);
             throw error;
           }finally{active--;if(pending.get(key)===entry)pending.delete(key);}
@@ -103,8 +104,9 @@ export function createStudioImageHandler(options={}) {
       }
       const result=await entry.promise;
       diagnostics.record({outcome:'success',assetId,responseBytes:result.bytes.length,durationMs:now()-started,status:200});
-      // Short unversioned HTTP cache only. Refresh remains a complete bypass.
-      res.setHeader('Content-Type',result.type);res.setHeader('Cache-Control',refresh?'no-store':'public, max-age=15, s-maxage=15');
+      // Preserve the pre-V1 success policy for unmigrated consumers. The pilot
+      // has a distinct query/cache identity; errors never share success policy.
+      res.setHeader('Content-Type',result.type);res.setHeader('Cache-Control',refresh?'no-store':req.query?.policy==='studio-v1'?'public, max-age=15, s-maxage=15':'public, max-age=3600, s-maxage=86400');
       return res.status(200).send(result.bytes);
     }catch(error){
       const failure=error instanceof ImageFailure?error:new ImageFailure('internal');

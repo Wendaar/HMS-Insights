@@ -23,7 +23,7 @@ export function createImageLoader({fetchImpl=(...args)=>fetch(...args),decode=bl
     cache.set(key,{...record,weight});bytes+=weight;
   }
   async function transport(url,source,refresh){
-    const fetchUrl=source?'/api/studio-image?'+new URLSearchParams({url:source,...(refresh?{refresh:'1',v:`${now()}-${++nonce}`}:{})}):url;
+    const fetchUrl=source?'/api/studio-image?'+new URLSearchParams({url:source,policy:'studio-v1',...(refresh?{refresh:'1',v:`${now()}-${++nonce}`}:{})}):url;
     event('fetch');
     try{
       const r=await fetchImpl(fetchUrl,{...(refresh?{cache:'no-store'}:{}),mode:'cors',credentials:source||localSponsorAsset(url)?'same-origin':'omit',signal:AbortSignal.timeout(10000)});

@@ -1,3 +1,5 @@
+> Final review supersedes the original global 15-second success policy: legacy successful URLs retain their pre-V1 1h/1d TTL; only the separate policy=studio-v1 pilot uses 15s/15s. Production status: NO-GO until authenticated Preview acceptance. See [final review](FINAL-REVIEW.md).
+
 # V1c — shared browser image loader, Social Studio pilot
 
 Implemented for review, not deployed. `public/image-loader.js` is reusable; only the main Social Studio editor opts in through an optional `renderGraphic` argument. Existing `loadImage` callers in All-Stars, Game Day/Team Compare and other applications retain their previous path. No Broadcast client changes, new polling, endpoint, storage, paid service or Vercel project.

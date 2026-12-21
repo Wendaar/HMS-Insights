@@ -67,3 +67,14 @@ test('upstream Age and shorter max-age do not acquire a fresh 15-second browser 
   let now=0,calls=0;const loader=createImageLoader({...options,now:()=>now,fetchImpl:async()=>{calls++;return new Response(new Uint8Array([1]),{headers:{'content-type':'image/png','cache-control':'public, max-age=5',age:'4'}});}});
   (await loader.load(source)).close();now=999;(await loader.load(source)).close();assert.equal(calls,1);now=1000;(await loader.load(source)).close();assert.equal(calls,2);
 });
+
+test('the pilot always uses a separate success cache identity from legacy consumers',async()=>{
+  const loader=createImageLoader({...options,fetchImpl:async url=>{assert.equal(new URL(url,'https://example.test').searchParams.get('policy'),'studio-v1');return image();}});
+  (await loader.load(source)).close();(await loader.load(source,{refresh:true})).close();
+});
+
+test('new URL is immediately fresh; same URL uses bounded bytes until explicit refresh or expiry',async()=>{
+  let value=1,now=0;const loader=createImageLoader({...options,now:()=>now,fetchImpl:async()=>new Response(new Uint8Array([value]),{headers:{'content-type':'image/png'}}),decode:async blob=>Object.assign(bitmap(),{marker:new Uint8Array(await blob.arrayBuffer())[0]})});
+  const read=async(url=source,refresh=false)=>{const b=await loader.load(url,{scope:'PHM',refresh});const marker=b.marker;b.close();return marker;};
+  assert.equal(await read(),1);value=2;assert.equal(await read(),1);assert.equal(await read(source+'new'),2);assert.equal(await read(source,true),2);value=3;now=15001;assert.equal(await read(),3);
+});

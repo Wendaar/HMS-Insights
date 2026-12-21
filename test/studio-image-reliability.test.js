@@ -11,14 +11,14 @@ const opts={logger:null};
 test('20 concurrent identical successes share one fetch; no retained server bytes and short HTTP cache',async()=>{
   let calls=0;const g=gate(),h=createStudioImageHandler({...opts,fetchImpl:async()=>{calls++;await g.promise;return new Response(png);}});
   const all=Array.from({length:20},()=>call(h));assert.equal(calls,1);g.release();const results=await Promise.all(all);
-  for(const r of results){assert.equal(r.code,200);assert.deepEqual(r.body,png);assert.equal(r.headers['Cache-Control'],'public, max-age=15, s-maxage=15');}
+  for(const r of results){assert.equal(r.code,200);assert.deepEqual(r.body,png);assert.equal(r.headers['Cache-Control'],'public, max-age=3600, s-maxage=86400');}
   assert.equal(h.diagnostics().counts.coalesced,19);assert.equal(h.diagnostics().bytes,png.length);assert.deepEqual(h.cacheState(),{active:0,pending:0,cooldowns:0});
   await call(h);assert.equal(calls,2);
 });
 test('missing/forbidden/transient/rate limit cooldowns suppress retries then recover without timers',async()=>{
   for(const [status,seconds]of [[404,60],[403,15],[429,30],[502,15],[503,15]]){
     let now=0,calls=0;const g=gate(),h=createStudioImageHandler({...opts,now:()=>now,fetchImpl:async()=>{calls++;await g.promise;return calls===1?new Response(null,{status}):new Response(png);}});
-    const all=Array.from({length:20},()=>call(h));g.release();const results=await Promise.all(all);assert.equal(calls,1);assert.ok(results.every(r=>r.code!==200));
+    const all=Array.from({length:20},()=>call(h));g.release();const results=await Promise.all(all);assert.equal(calls,1);assert.ok(results.every(r=>r.code!==200));assert.equal(h.diagnostics().counts.upstream_failure,1);assert.equal(h.diagnostics().counts.failure,20);
     now=1001;const cooled=await call(h);assert.equal(calls,1);assert.equal(cooled.headers['Retry-After'],String(seconds-1));
     now=seconds*1000;assert.equal((await call(h)).code,200);assert.equal(calls,2);assert.equal(h.cacheState().cooldowns,0);
   }
@@ -55,4 +55,14 @@ test('stream overflow cancels body; timed out readers/fetches free slots and do 
 test('disconnecting one waiter does not abort shared work needed by another',async()=>{
   const g=gate();let signal;const h=createStudioImageHandler({...opts,fetchImpl:async(_url,o)=>{signal=o.signal;await g.promise;return new Response(png);}});
   const controller=new AbortController(),a=call(h,{...req(),signal:controller.signal}),b=call(h);controller.abort();assert.equal(signal.aborted,false);g.release();assert.equal((await b).code,200);await a;
+});
+
+test('pilot success cache has a distinct URL policy; legacy, unknown policy, errors and refresh remain independent',async()=>{
+  const h=createStudioImageHandler({...opts,fetchImpl:async url=>url.pathname==='/absent'?new Response(null,{status:404}):new Response(png)});
+  for(const [policy,expected]of [[undefined,'public, max-age=3600, s-maxage=86400'],['unknown','public, max-age=3600, s-maxage=86400'],['studio-v1','public, max-age=15, s-maxage=15']]){
+    const request=req();if(policy)request.query.policy=policy;
+    assert.equal((await call(h,request)).headers['Cache-Control'],expected);
+    request.query.refresh='1';assert.equal((await call(h,request)).headers['Cache-Control'],'no-store');
+    request.query.url=host+'/absent';assert.equal((await call(h,request)).headers['Cache-Control'],'no-store');
+  }
 });

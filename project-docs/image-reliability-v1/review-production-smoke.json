@@ -1,0 +1,44 @@
+[
+  {
+    "origin": "https://app.phmcup.cz",
+    "path": "/studio/graphics.js",
+    "status": 200,
+    "contentType": "application/javascript; charset=utf-8",
+    "cacheControl": "public, must-revalidate, max-age=0"
+  },
+  {
+    "origin": "https://app.phmcup.cz",
+    "path": "/widgets/insights/phm",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store"
+  },
+  {
+    "origin": "https://app.phmcup.cz",
+    "path": "/broadcast/index.html",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-cache"
+  },
+  {
+    "origin": "https://public.heromanagementsystem.com",
+    "path": "/studio/graphics.js",
+    "status": 200,
+    "contentType": "application/javascript; charset=utf-8",
+    "cacheControl": "public, must-revalidate, max-age=0"
+  },
+  {
+    "origin": "https://public.heromanagementsystem.com",
+    "path": "/widgets/insights/phm",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-store"
+  },
+  {
+    "origin": "https://public.heromanagementsystem.com",
+    "path": "/broadcast/index.html",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-cache"
+  }
+]

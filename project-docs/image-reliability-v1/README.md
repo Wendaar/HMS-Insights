@@ -1,3 +1,5 @@
+> Final review supersedes the original global 15-second success policy: legacy successful URLs retain their pre-V1 1h/1d TTL; only the separate policy=studio-v1 pilot uses 15s/15s. Production status: NO-GO until authenticated Preview acceptance. See [final review](FINAL-REVIEW.md).
+
 # HMS Image Reliability — V1a–V1c review package
 
 Approved scope implemented on `codex/image-reliability-v1`, based on `6a04f2b632aa64d5fc2fadc0f6894cf6f55a9da7`. **Not merged or deployed. V2–V4 are not implemented.** The original [V0 audit](../HMS-IMAGE-INFRASTRUCTURE-AUDIT-V0.md) remains an immutable record of the preimplementation findings; this package records approved implementation status.
