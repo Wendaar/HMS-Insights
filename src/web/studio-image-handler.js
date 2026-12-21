@@ -30,7 +30,17 @@ function upstreamFailure(response,now) {
 }
 export function createStudioImageHandler(options={}) {
   const now=options.now??Date.now,diagnostics=createImageDiagnostics({...options,now});
+  // Only short failure metadata persists. Successful bytes exist during flight
+  // only: no unverified positive object cache or tenant/publication assumption.
+  const pending=new Map(),failures=new Map();
+  const maxFailures=Math.min(128,Math.max(1,options.maxFailures??128));
   let active=0;
+  function remember(key,failure){
+    for(const [k,v]of failures)if(v.until<=now())failures.delete(k);
+    failures.delete(key);
+    if(failures.size>=maxFailures)failures.delete(failures.keys().next().value);
+    failures.set(key,{failure,until:now()+failure.retryAfter*1000});
+  }
   async function load(url,refresh){
     const signal=AbortSignal.timeout(options.timeoutMs??8000);
     try{
@@ -59,22 +69,51 @@ export function createStudioImageHandler(options={}) {
       diagnostics.record({outcome:'invalid',reason:'invalid_source',status:400});
       return res.status(400).json({error:'HMS obrázek není dostupný.',code:'invalid_source'});
     }
-    const assetId=createHash('sha256').update(url.href).digest('hex').slice(0,16);
-    let counted=false;
+    // Host partitions independent app domains. It never grants access and is
+    // never forwarded to S3; all accepted assets still use the same allowlist.
+    const host=typeof req.headers?.host==='string'?req.headers.host.toLowerCase().slice(0,255):'';
+    const key=host+'\0'+url.href,assetId=createHash('sha256').update(key).digest('hex').slice(0,16);
+    diagnostics.record({outcome:'requested',assetId});
     try{
-      if(active>=16)throw new ImageFailure('busy',503,1);
-      active++;counted=true;diagnostics.record({outcome:'upstream_fetch',assetId});
-      const refresh=req.query?.refresh==='1',result=await load(url,refresh);
-      diagnostics.record({outcome:'success',assetId,bytes:result.bytes.length,durationMs:now()-started,status:200});
-      res.setHeader('Content-Type',result.type);res.setHeader('Cache-Control',refresh?'no-store':'public, max-age=3600, s-maxage=86400');
+      const refresh=req.query?.refresh==='1',cached=failures.get(key);
+      if(cached?.until<=now())failures.delete(key);
+      if(cached?.until>now()&&(!refresh||cached.failure.reason==='rate_limited')){
+        failures.delete(key);failures.set(key,cached);
+        diagnostics.record({outcome:'cooldown',assetId});
+        throw new ImageFailure(cached.failure.reason,cached.failure.status,Math.max(1,Math.ceil((cached.until-now())/1000)),cached.failure.upstreamStatus);
+      }
+      if(refresh)failures.delete(key);
+      let entry=pending.get(key);
+      if(entry&&(!refresh||entry.refresh))diagnostics.record({outcome:'coalesced',assetId});
+      else{
+        if(active>=16)throw new ImageFailure('busy',503,1);
+        active++;entry={refresh};pending.set(key,entry);
+        diagnostics.record({outcome:'upstream_fetch',assetId});
+        entry.promise=(async()=>{
+          try{
+            const result=await load(url,refresh);
+            if(pending.get(key)===entry)failures.delete(key);
+            diagnostics.record({outcome:'upstream_success',assetId,bytes:result.bytes.length});
+            return result;
+          }catch(error){
+            if(pending.get(key)===entry)remember(key,error);
+            throw error;
+          }finally{active--;if(pending.get(key)===entry)pending.delete(key);}
+        })();
+      }
+      const result=await entry.promise;
+      diagnostics.record({outcome:'success',assetId,responseBytes:result.bytes.length,durationMs:now()-started,status:200});
+      // Short unversioned HTTP cache only. Refresh remains a complete bypass.
+      res.setHeader('Content-Type',result.type);res.setHeader('Cache-Control',refresh?'no-store':'public, max-age=15, s-maxage=15');
       return res.status(200).send(result.bytes);
     }catch(error){
       const failure=error instanceof ImageFailure?error:new ImageFailure('internal');
       diagnostics.record({outcome:'failure',assetId,reason:failure.reason,status:failure.status,upstreamStatus:failure.upstreamStatus,retryAfter:failure.retryAfter,durationMs:now()-started});
       res.setHeader('Retry-After',String(failure.retryAfter));
       return res.status(failure.status).json({error:'HMS obrázek není dostupný.',code:failure.reason,retryAfter:failure.retryAfter});
-    }finally{if(counted)active--;}
+    }
   };
   handler.diagnostics=diagnostics.snapshot;
+  handler.cacheState=()=>({active,pending:pending.size,cooldowns:failures.size});
   return handler;
 }
