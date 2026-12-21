@@ -66,3 +66,16 @@ test('pilot success cache has a distinct URL policy; legacy, unknown policy, err
     request.query.url=host+'/absent';assert.equal((await call(h,request)).headers['Cache-Control'],'no-store');
   }
 });
+
+test('buffered responses stay within Vercel payload budget; declared and streamed oversize cancel safely',async()=>{
+  const limit=4*1024*1024;let cancelled=0;
+  const good=Buffer.alloc(limit);png.copy(good);
+  const h=createStudioImageHandler({...opts,fetchImpl:async url=>{
+    if(url.pathname==='/declared')return new Response(new ReadableStream({cancel(){cancelled++;}}),{headers:{'content-length':String(limit+1)}});
+    if(url.pathname==='/streamed')return new Response(new ReadableStream({start(c){c.enqueue(Buffer.alloc(limit+1));},cancel(){cancelled++;}}));
+    return new Response(good);
+  }});
+  assert.equal((await call(h,req('boundary'))).body.length,limit);
+  for(const name of ['declared','streamed']){const r=await call(h,req(name));assert.equal(r.body.code,'too_large');assert.equal(r.headers['Cache-Control'],'no-store');}
+  assert.equal(cancelled,2);assert.equal(h.cacheState().active,0);assert.equal((await call(h,req('healthy-after'))).code,200);
+});

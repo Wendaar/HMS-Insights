@@ -4,7 +4,9 @@ import {flickrImage} from '../../public/venue-media.js';
 import {retryAfterSeconds} from '../../public/image-retry-policy.js';
 import {createImageDiagnostics} from './studio-image-diagnostics.js';
 
-const MAX_BYTES=8*1024*1024;
+// Buffered Vercel responses must fit the 4.5 MB platform response limit.
+// Keep margin; client-side/local uploads retain their independent 8 MiB limit.
+const MAX_BYTES=4*1024*1024;
 export function studioAssetUrl(value) {
   if(typeof value!=='string'||value.length>2048)throw new TypeError('Neplatný obrázek.');
   const u=new URL(value.replace('[size]','cropped_md'));

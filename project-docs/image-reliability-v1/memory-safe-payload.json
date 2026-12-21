@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-21T20:19:59.455Z",
+  "mode": "isolated local actual handler; streamed synthetic valid PNG, retained responses",
+  "productionRequests": 0,
+  "limitations": [
+    "RSS includes allocator retention and fixture generation.",
+    "Not a live Vercel memory measurement.",
+    "No claim that 8192 MiB build memory is runtime function memory."
+  ],
+  "runs": [
+    {
+      "concurrency": 4,
+      "sharedFunctionImportsLoaded": true,
+      "width": 1280,
+      "height": 800,
+      "imageBytes": 4098118,
+      "baseline": {
+        "rss": 112267264,
+        "heapTotal": 33927168,
+        "heapUsed": 15167248,
+        "external": 24056995,
+        "arrayBuffers": 19666598
+      },
+      "peakRssBytes": 164724736,
+      "rounds": [
+        {
+          "rss": 118964224,
+          "heapTotal": 34975744,
+          "heapUsed": 16344048,
+          "external": 28964648,
+          "arrayBuffers": 20750418
+        },
+        {
+          "rss": 118603776,
+          "heapTotal": 34975744,
+          "heapUsed": 16363528,
+          "external": 29095724,
+          "arrayBuffers": 20750422
+        },
+        {
+          "rss": 119263232,
+          "heapTotal": 35237888,
+          "heapUsed": 16515520,
+          "external": 29095724,
+          "arrayBuffers": 20750422
+        }
+      ],
+      "afterGc": {
+        "rss": 103088128,
+        "heapTotal": 35237888,
+        "heapUsed": 16571240,
+        "external": 12703252,
+        "arrayBuffers": 8456068
+      },
+      "cacheState": {
+        "active": 0,
+        "pending": 0,
+        "cooldowns": 1
+      },
+      "unavailableDidNotBlockHealthy": true,
+      "requests": {
+        "requested": 37,
+        "upstream_fetch": 18,
+        "upstream_success": 17,
+        "success": 17,
+        "coalesced": 19,
+        "upstream_failure": 1,
+        "failure": 20
+      }
+    },
+    {
+      "concurrency": 8,
+      "sharedFunctionImportsLoaded": true,
+      "width": 1280,
+      "height": 800,
+      "imageBytes": 4098118,
+      "baseline": {
+        "rss": 111869952,
+        "heapTotal": 33665024,
+        "heapUsed": 15171184,
+        "external": 24056995,
+        "arrayBuffers": 18880166
+      },
+      "peakRssBytes": 192528384,
+      "rounds": [
+        {
+          "rss": 135385088,
+          "heapTotal": 35237888,
+          "heapUsed": 16368224,
+          "external": 45357120,
+          "arrayBuffers": 37142890
+        },
+        {
+          "rss": 134942720,
+          "heapTotal": 35237888,
+          "heapUsed": 16526688,
+          "external": 45488196,
+          "arrayBuffers": 37142894
+        },
+        {
+          "rss": 135319552,
+          "heapTotal": 34451456,
+          "heapUsed": 14530760,
+          "external": 45482769,
+          "arrayBuffers": 37142894
+        }
+      ],
+      "afterGc": {
+        "rss": 102821888,
+        "heapTotal": 34451456,
+        "heapUsed": 14579312,
+        "external": 12697825,
+        "arrayBuffers": 8456068
+      },
+      "cacheState": {
+        "active": 0,
+        "pending": 0,
+        "cooldowns": 1
+      },
+      "unavailableDidNotBlockHealthy": true,
+      "requests": {
+        "requested": 49,
+        "upstream_fetch": 30,
+        "upstream_success": 29,
+        "success": 29,
+        "coalesced": 19,
+        "upstream_failure": 1,
+        "failure": 20
+      }
+    },
+    {
+      "concurrency": 16,
+      "sharedFunctionImportsLoaded": true,
+      "width": 1280,
+      "height": 800,
+      "imageBytes": 4098118,
+      "baseline": {
+        "rss": 112431104,
+        "heapTotal": 33927168,
+        "heapUsed": 15171400,
+        "external": 24056995,
+        "arrayBuffers": 19469990
+      },
+      "peakRssBytes": 261423104,
+      "rounds": [
+        {
+          "rss": 168787968,
+          "heapTotal": 34975744,
+          "heapUsed": 16527808,
+          "external": 78142064,
+          "arrayBuffers": 69927834
+        },
+        {
+          "rss": 167022592,
+          "heapTotal": 34451456,
+          "heapUsed": 14549400,
+          "external": 78267713,
+          "arrayBuffers": 69927838
+        },
+        {
+          "rss": 168599552,
+          "heapTotal": 34451456,
+          "heapUsed": 14544776,
+          "external": 78267713,
+          "arrayBuffers": 69927838
+        }
+      ],
+      "afterGc": {
+        "rss": 103145472,
+        "heapTotal": 34451456,
+        "heapUsed": 14582344,
+        "external": 12697825,
+        "arrayBuffers": 8456068
+      },
+      "cacheState": {
+        "active": 0,
+        "pending": 0,
+        "cooldowns": 1
+      },
+      "unavailableDidNotBlockHealthy": true,
+      "requests": {
+        "requested": 73,
+        "upstream_fetch": 54,
+        "upstream_success": 53,
+        "success": 53,
+        "coalesced": 19,
+        "upstream_failure": 1,
+        "failure": 20
+      }
+    }
+  ]
+}
