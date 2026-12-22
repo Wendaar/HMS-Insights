@@ -5,4 +5,4 @@ export const playerURLParams=input=>new URLSearchParams(cleanPlayerParams(input)
 export const playerShareURL=(org,playerId,params)=>'/players/'+org+'/'+playerId+'?'+playerURLParams(params);
 
 // Only selectors and display choices. Credentials/return URLs are never copied.
-export const playerDirectoryProfileURL=(org,playerId,{lang='cs',scope={},role,modules,portalPage,widgetInstanceId}={})=>playerShareURL(org,playerId,{lang,...Object.fromEntries(['competitionId','seasonId','groupId','phaseId','teamId'].filter(k=>scope[k]).map(k=>[k,scope[k]])),range:scope.seasonId?'season':'career',role,modules:modules?.join(','),portalPage,widgetInstanceId});
+export const playerDirectoryProfileURL=(org,playerId,{lang='cs',scope={},role,modules,portalPage,widgetInstanceId,extras}={})=>playerShareURL(org,playerId,{lang,entry:extras?'extras':undefined,...Object.fromEntries(['competitionId','seasonId','groupId','phaseId','teamId'].filter(k=>scope[k]).map(k=>[k,scope[k]])),range:scope.seasonId?'season':'career',role,modules:modules?.join(','),portalPage,widgetInstanceId});
