@@ -1,5 +1,7 @@
 # Real Data Feedback 04 — correctness before HMS Extras BETA
 
+Production continuation: owner release approval received. [Existing production mechanism audit](MIGRATION-MECHANISM-AUDIT.md) confirms the 014 build-hook pattern and a live successful owner API inventory without exporting DATABASE_URL. 015 still needs a dedicated caller and exact preflight/rollback coverage; no DDL/data correction executed. Awards, historical gaps and the excluded ambiguous games are accepted BETA limitations, superseding older source-blocker wording below.
+
 Current continuation: [executed ten-game isolated pilot](PILOT.md), [production migration/correction/rollback runbook](PRODUCTION-RUNBOOK.md), [sanitized pilot evidence](evidence/pilot-summary.json). Isolated replay/rollback passed; production remains unchanged and broad BETA remains NO-GO. The owner-supplied EUCHL case is a bench case, not an actual two-active-goalie substitution. The pilot supersedes the older proposed-pilot and missing-case gates below. Source preparation is now hms-player-evidence-v3; no global model upgrade is queued.
 
 Original audit checkpoint below (historical before the controlled pilot): implementation for review; **BETA NO-GO at this checkpoint**. No production deployment, migration, projection correction or historical import was executed. Owner acceptance is pending. Scope: F04/F06/F07/F10/F11, P01/P02/P03/P04/P06, H01–H05, T01–T05; existing shared Player Intelligence and Achievement Engine, routes, organisation policy and design remain in place. No later product phase starts.

@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-22T22:19:28.500Z",
+  "mechanism": "Existing owner bearer -> production players population inventory; no DATABASE_URL export",
+  "authorized": true,
+  "operation": "inventory (three SELECT statements)",
+  "resources": {
+    "db": "neondb",
+    "username": "neondb_owner",
+    "database_bytes": "3129892864",
+    "active_sessions": 1,
+    "blocked_sessions": 0
+  },
+  "eligible": 2689,
+  "prepared": 2689,
+  "pending": 0,
+  "unavailable": 0,
+  "metrics": {
+    "queries": 3,
+    "transactions": 3,
+    "bytes": 1307,
+    "sqlMs": 5949.258855999447,
+    "upstream": 0,
+    "elapsedMs": 5951
+  },
+  "clientMs": 6010.915800000001,
+  "responseBytes": 1298,
+  "productionWrites": 0,
+  "ddlExecuted": false,
+  "limitations": "Does not expose arbitrary SQL, scoped exact rollback preimages or current provider CU/backup settings"
+}
