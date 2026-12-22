@@ -1,4 +1,5 @@
 import {verifiedGameStars} from '../domain/player-source-evidence.js';
+import {verifiedGoalieFact} from '../domain/player-goalie-evidence.js';
 import {achievementService} from './player-achievements.js';
 import {sportingImage} from '../../public/game-report-media.js';
 import {createHmac,timingSafeEqual} from 'node:crypto';
@@ -114,7 +115,7 @@ export function createPlayerIntelligence(options={}){
    const opponentId=input.opponentId?.toLowerCase();if(opponentId&&!isGameId(opponentId)||input._widget&&opponentId&&!input._widget.modules.includes('opponents')||input._widget&&input.recordId&&!input._widget.modules.includes('records'))throw new TypeError('Encounter context');
    let recordMetric=null,recordValue=null;if(input.recordId){const keys={'max-goals':'goals','max-assists':'assists','max-points':'points','max-saves':'saves'};recordMetric=keys[input.recordId];if(!recordMetric)throw new TypeError('Record');const cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);recordValue=cache?.records.items.find(r=>r.id===input.recordId)?.value;if(recordValue===null||recordValue===undefined)throw new TypeError('Unavailable record');}
    const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null,venueId??null]));
-   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit);
+   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit).map(r=>scope.role==='goalie'?{...r,fact:verifiedGoalieFact(r.fact)}:r);
    return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,opponentLogoUrl:sportingImage(r.fact.opponentLogoUrl),score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,points:r.fact.goals!=null&&r.fact.assists!=null?r.fact.goals+r.fact.assists:null,stars:verifiedGameStars(r.fact.evidence),saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
   },
   async rankings(org,input,{preview=false,_resolved=null}={}){

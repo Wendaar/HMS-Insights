@@ -1,5 +1,7 @@
 # Application index — where Codex should look
 
+Current Player Universe data audit: [Real Data Feedback04](player-universe/real-data-feedback-04/ACCEPTANCE.md), [Wootera award/goalie request](player-universe/real-data-feedback-04/WOOTERA-REQUEST.md). Review only; no production deployment or historical correction. BETA remains gated by bounded real-data preparation and actual multi-goalie verification.
+
 Current Player Universe maintenance: [Real Data Feedback03](player-universe/real-data-feedback-03/ACCEPTANCE.md): verified Game Stars, permitted portrait synchronization, scoped team logos and semantic Game Log.
 
 Player Universe latest refinement: [Real Data Feedback02](player-universe/real-data-feedback-02/ACCEPTANCE.md), [Wootera proposal](player-universe/real-data-feedback-02/WOOTERA-INTEGRATION.md).

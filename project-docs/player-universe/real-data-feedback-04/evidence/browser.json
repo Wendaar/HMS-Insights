@@ -1,0 +1,59 @@
+{
+  "source": "synthetic only; actual shared API/SQL/renderer; no production DB or source calls",
+  "cases": [
+    {
+      "label": "desktop",
+      "viewport": 1280,
+      "document": 1280,
+      "tiles": 5,
+      "resultColors": [
+        "rgb(38, 118, 79)",
+        "rgb(82, 97, 110)",
+        "rgb(168, 68, 66)"
+      ],
+      "verifiedGP": "5"
+    },
+    {
+      "label": "tablet",
+      "viewport": 768,
+      "document": 768,
+      "tiles": 5,
+      "resultColors": [
+        "rgb(38, 118, 79)",
+        "rgb(82, 97, 110)",
+        "rgb(168, 68, 66)"
+      ],
+      "verifiedGP": "5"
+    },
+    {
+      "label": "mobile",
+      "viewport": 390,
+      "document": 390,
+      "tiles": 5,
+      "resultColors": [
+        "rgb(38, 118, 79)",
+        "rgb(82, 97, 110)",
+        "rgb(168, 68, 66)"
+      ],
+      "verifiedGP": "5"
+    },
+    {
+      "label": "embed",
+      "viewport": 360,
+      "document": 360,
+      "tiles": 5,
+      "resultColors": [
+        "rgb(38, 118, 79)",
+        "rgb(82, 97, 110)",
+        "rgb(168, 68, 66)"
+      ],
+      "verifiedGP": "5"
+    },
+    {
+      "label": "actual iframe",
+      "viewport": 360,
+      "document": 360
+    }
+  ],
+  "errors": []
+}

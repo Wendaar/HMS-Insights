@@ -1,0 +1,33 @@
+{
+  "method": "Anonymous source dictionary observations across the 18 paired goalie reports; no player identities.",
+  "positions": [
+    {
+      "position": {
+        "name": "Obránce",
+        "short": "O",
+        "isGoalie": null
+      },
+      "observations": 157
+    },
+    {
+      "position": {
+        "name": "Útočník",
+        "short": "Ú",
+        "isGoalie": null
+      },
+      "observations": 269
+    },
+    {
+      "position": {
+        "name": "Gólman",
+        "short": "G",
+        "isGoalie": true
+      },
+      "observations": 36
+    },
+    {
+      "position": null,
+      "observations": 2
+    }
+  ]
+}
