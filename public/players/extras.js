@@ -34,3 +34,8 @@ export function openExtras(root, {org, lang}, query, modules, mount, instance) {
   mount(root, {org, lang, modules, instance, directoryNavigation:true, extras:true,
     onPick:selection.save});
 }
+
+export function extrasName(value) {
+  const parts = value.trim().split(/\s+/);
+  return parts.length >= 2 && parts.every(part => /\p{L}/u.test(part)) ? parts.join(' ') : '';
+}

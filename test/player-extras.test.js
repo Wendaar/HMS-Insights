@@ -28,3 +28,10 @@ test('Extras adds only the opt-in flag to the standard goalie link',()=>{
   link.searchParams.delete('entry');
   assert.equal(link.pathname+link.search,playerDirectoryProfileURL('phm',id,opts));
 });
+
+test('Extras requires a full name before searching',async()=>{
+  const {extrasName}=await import('../public/players/extras.js');
+  for(const input of ['','   ','Jan',' Jan  ','Jan -','12 34'])assert.equal(extrasName(input),'');
+  assert.equal(extrasName('  Jiří   Novák  '),'Jiří Novák');
+  assert.equal(extrasName('Jean-Luc de Vries'),'Jean-Luc de Vries');
+});

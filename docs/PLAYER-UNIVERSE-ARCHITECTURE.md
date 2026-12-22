@@ -140,3 +140,4 @@ Principal risks: old writers deleting new provenance, stale derived ranks after 
 ## PHM HMS Extras (BETA)
 
 Use [Extras](https://public.heromanagementsystem.com/players/phm?entry=extras) in a top-level browser. Add `&reset=1` to forget the choice on this origin and device. Only a card click stores a UUID in `hms:extras:player:phm`. Shared profile links do not select a player. Storage is optional. Public directory and profile publication checks still apply. No login, email matching or private preview access is granted. A missing saved profile (404) returns to selection. Temporary failures keep the choice.
+Use the [HMS Extras HTML block](hms-extras-phm.html) after rollout. It opens a new tab. Search starts only on submitting a first and last name. No directory, contexts or catalog requests run on entry.
