@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {canonicalGoalieEvidence,verifiedGoalieFact} from '../src/domain/player-goalie-evidence.js';
+import {canonicalGoalieEvidence,verifiedGoalieFact,resolveDefaultGoalieEvents} from '../src/domain/player-goalie-evidence.js';
 import {sourcePlayerEvidence,sourceLineupGoalieRole} from '../src/domain/player-source-evidence.js';
 import {refreshPlayerGameEvidence} from '../src/app/player-source-sync.js';
 import {aggregatePlayerFacts,playerOverview} from '../src/domain/player-intelligence.js';
@@ -12,6 +12,19 @@ import {playerDatabase,insertPlayerGame,id} from '../scripts/player-test-support
 const game={homeTeamId:id(20),awayTeamId:id(21),homeScore:2,awayScore:0};
 const roster=[{id:id(50),teamId:id(20),isGoalie:true}];
 const snapshot=()=>({collections:{goals:true,saves:true,penalties:true},goalieRosterVerified:true,scoreWasOverridden:false,events:[{id:'g1',type:'goal',teamId:id(20),allowedBy:{id:id(90)}},{id:'g2',type:'goal',teamId:id(20),allowedBy:{id:id(90)}},{id:'s1',type:'save',teamId:id(20),player:{id:id(50)}},{id:'s2',type:'save',teamId:id(20),player:{id:id(50)}},{id:'p1',type:'penalty',teamId:id(20),player:{id:id(50)},penaltyMinutes:1.75}]});
+test('unique lineup keeper receives only unassigned events on the defending side',()=>{
+ const g={...game,awayScore:1},s={events:[{id:'save',type:'save',teamId:id(20),player:{id:null}},{id:'ga',type:'goal',teamId:id(21),allowedBy:{id:null}},{id:'explicit',type:'save',teamId:id(20),player:{id:id(51)}},{id:'opponent',type:'save',teamId:id(21),player:{id:null}}]};
+ const resolved=resolveDefaultGoalieEvents(g,s,roster);assert.equal(resolved.events[0].player.id,id(50));assert.equal(resolved.events[1].allowedBy.id,id(50));assert.equal(resolved.events[2].player.id,id(51));assert.equal(resolved.events[3].player.id,null);assert.equal(s.events[0].player.id,null);assert.deepEqual(resolveDefaultGoalieEvents(g,resolved,roster),resolved);
+ const ambiguous=resolveDefaultGoalieEvents(g,s,[...roster,{id:id(51),teamId:id(20),isGoalie:true}]);assert.equal(ambiguous.events[0].player.id,null);
+ const corrected=resolveDefaultGoalieEvents(g,resolved,[{id:id(52),teamId:id(20),isGoalie:true}]);assert.equal(corrected.events[0].player.id,id(52));assert.equal(corrected.events[2].player.id,id(51));
+ const revoked=resolveDefaultGoalieEvents(g,resolved,[]);assert.equal(revoked.events[0].player.id,null);assert.equal(revoked.events[2].player.id,id(51));
+});
+test('known bench keeper receives no appearance, result or shutout and does not reset played streak',()=>{
+ const r=[...roster,{id:id(51),teamId:id(20),isGoalie:true}],s=snapshot(),e=canonicalGoalieEvidence(game,s,r);assert.equal(e[id(51)].appearanceKnown,true);assert.equal(e[id(51)].appearanceVerified,false);assert.equal(e[id(51)].winVerified,false);assert.equal(e[id(51)].shutoutVerified,false);
+ const row={game_id:id(100),player_id:id(50),team_id:id(20),role:'goalie',played_on:'2026-10-10',fact:{result:'WIN',saves:2,ga:0,pim:0,evidence:{source:'verified-source',...e[id(50)],pim:0}}};
+ const bench={...row,game_id:id(101),played_on:'2026-10-11',fact:{...row.fact,evidence:{source:'verified-source',...e[id(51)]}}};const p=calculatePerformance([row,bench],{role:'goalie'});assert.equal(p.coverage.benchExcluded,1);assert.equal(p.form.windows[5].metrics.wins,1);
+ const noSaves={...s,events:s.events.filter(x=>x.type!=='save')};const zero=canonicalGoalieEvidence(game,noSaves,roster)[id(50)];assert.equal(zero.appearanceVerified,false);assert.equal(zero.shutoutVerified,false);
+});
 test('canonical goalie appearance requires a positive named sporting event; roster and penalty alone do not count',()=>{
  const s=snapshot();assert.equal(canonicalGoalieEvidence(game,s,roster)[id(50)].appearanceVerified,true);
  s.events=s.events.filter(e=>e.type==='penalty');const e=canonicalGoalieEvidence(game,s,roster)[id(50)];assert.equal(e.appearanceVerified,false);assert.equal(e.pim,1.75);assert.equal(e.winVerified,false);assert.equal(e.shutoutVerified,false);
@@ -34,8 +47,8 @@ test('a report-only roster cannot certify sole goalie; identity-bound HMS lineup
  const s=snapshot();delete s.goalieRosterVerified;assert.equal(canonicalGoalieEvidence(game,s,roster)[id(50)].shutoutVerified,false);
  const raw={status:'FINISHED',startDate:'2026-10-10',HomeTeam:{teamId:id(20)},AwayTeam:{teamId:id(21)},HomeTeamGoals:2,AwayTeamGoals:0,GameStars:[],Lineups:[50,51].map(n=>({Player:{playerId:id(n)},teamId:id(20),ListPosition:{isGoalie:true}}))};
  const metadata=sourcePlayerEvidence({...game,playedOn:'2026-10-10'},raw,roster);assert.equal(metadata.goalieRosterVerified,true);assert.equal(metadata.goalies.length,2);
- const proof=canonicalGoalieEvidence(game,{...s,goalieRosterVerified:true},metadata.goalies)[id(50)];assert.equal(proof.appearanceVerified,true);assert.equal(proof.winVerified,false);assert.equal(proof.shutoutVerified,false);
- raw.Lineups[1].ListPosition=null;assert.equal(sourcePlayerEvidence({...game,playedOn:'2026-10-10'},raw,roster).goalieRosterVerified,false);
+ const proof=canonicalGoalieEvidence(game,{...s,goalieRosterVerified:true},metadata.goalies)[id(50)];assert.equal(proof.appearanceVerified,true);assert.equal(proof.winVerified,true);assert.equal(proof.shutoutVerified,true);
+ raw.Lineups[1].ListPosition=null;assert.equal(sourcePlayerEvidence({...game,playedOn:'2026-10-10'},raw,roster).goalieRosterVerified,true);
 });
 test('bounded metadata correction revokes old goalie proof when the source lineup no longer supports it',async()=>{
  const s={...snapshot(),roster,playerEvidence:{[id(50)]:{appearanceVerified:true,shotsVerified:true,winVerified:true,shutoutVerified:true,pimVerified:true,pim:0}}};let saved;
@@ -43,13 +56,19 @@ test('bounded metadata correction revokes old goalie proof when the source lineu
  await refreshPlayerGameEvidence({id:id(1)},{seasonId:id(10),gameIds:[id(100)]},{sql,repository:{saveMetadata:async()=>{}},fetchPublicGameMetadata:async()=>({status:'FINISHED',startDate:'2026-10-10',HomeTeam:{teamId:id(20)},AwayTeam:{teamId:id(21)},HomeTeamGoals:2,AwayTeamGoals:0,Lineups:[],GameStars:[]})});
  assert.equal(saved.playerEvidence[id(50)].appearanceVerified,false);assert.equal(saved.playerEvidence[id(50)].winVerified,false);assert.equal(saved.playerEvidence[id(50)].shutoutVerified,false);assert.equal(saved.playerEvidence[id(50)].pim,null);
 });
+test('bounded correction recovers an omitted flagged keeper through actual unassigned saves',async()=>{
+ const s={...snapshot(),roster:[],playerEvidence:{}};s.events=s.events.map(e=>e.type==='save'?{...e,player:{id:null}}:e);let saved;
+ const sql={query:async(text,values)=>{if(text.startsWith('select game_id'))return [{game_id:id(100),played_on:'2026-10-10',home_team_id:id(20),away_team_id:id(21),home_score:2,away_score:0,event_snapshot:s}];if(text.startsWith('update games')){saved=JSON.parse(values[3]);return [{game_id:id(100)}];}return [];}};
+ const result=await refreshPlayerGameEvidence({id:id(1)},{seasonId:id(10),gameIds:[id(100)]},{sql,repository:{saveMetadata:async()=>{}},fetchPublicGameMetadata:async()=>({status:'FINISHED',startDate:'2026-10-10',HomeTeam:{teamId:id(20)},AwayTeam:{teamId:id(21)},HomeTeamGoals:2,AwayTeamGoals:0,HomeTeamSaves:2,Lineups:[{Player:{playerId:id(50)},teamId:id(20),ListPosition:{isGoalie:true}}],GameStars:[{playerId:id(50),teamId:id(20)}]})});
+ assert.equal(result.rosterAdded,1);assert.equal(saved.roster[0].id,id(50));assert.equal(saved.playerEvidence[id(50)].attributedSaves,2);assert.equal(saved.playerEvidence[id(50)].appearanceVerified,true);assert.equal(saved.playerEvidence[id(50)].stars,1);
+});
 test('goalie penalties distinguish known zero, unknown duration and missing collection',()=>{
  const s=snapshot();s.events=s.events.filter(e=>e.type==='save');assert.equal(canonicalGoalieEvidence(game,s,roster)[id(50)].pim,0);
  s.events.push({id:'p2',type:'penalty',teamId:id(20),player:{id:id(50)},penaltyMinutes:null});assert.equal(canonicalGoalieEvidence(game,s,roster)[id(50)].pim,null);
  s.collections.penalties=false;assert.equal(canonicalGoalieEvidence(game,s,roster)[id(50)].pimVerified,false);
 });
-test('complete attributed goals can prove zero GA and a solo shutout while saves remain unknown',()=>{
- const s=snapshot();s.events.push({id:'unassigned-save',type:'save',teamId:id(20),player:{id:null}});const e=canonicalGoalieEvidence(game,s,roster)[id(50)];assert.equal(e.appearanceVerified,true);assert.equal(e.shotsVerified,false);assert.equal(e.gaVerified,true);assert.equal(e.attributedGA,0);assert.equal(e.shutoutVerified,true);
+test('complete attributed goals prove zero GA but incomplete saves withhold solo shutout',()=>{
+ const s=snapshot();s.events.push({id:'unassigned-save',type:'save',teamId:id(20),player:{id:null}});const e=canonicalGoalieEvidence(game,s,roster)[id(50)];assert.equal(e.appearanceVerified,true);assert.equal(e.shotsVerified,false);assert.equal(e.gaVerified,true);assert.equal(e.attributedGA,0);assert.equal(e.shutoutVerified,false);
  const f=verifiedGoalieFact({saves:2,ga:0,pim:1.75,evidence:{source:'verified-source',...e}});assert.equal(f.saves,null);assert.equal(f.ga,0);
 });
 test('one shared goalie fact reconciles overview, milestones, form, Fair Play and Trophy Room',()=>{
@@ -68,6 +87,7 @@ test('additive migration projects goalie PIM from verified evidence without a hi
  await pg.query('update games set event_snapshot=$2::jsonb where game_id=$1',[id(100),JSON.stringify(s)]);await pg.query('select player_intelligence_refresh_game($1)',[id(100)]);
  const f=(await pg.query('select fact from player_intelligence_facts where player_id=$1',[id(50)])).rows[0].fact;assert.equal(f.pim,1.75);
  s.playerEvidence[id(50)].pimVerified=false;await pg.query('update games set event_snapshot=$2::jsonb where game_id=$1',[id(100),JSON.stringify(s)]);await pg.query('select player_intelligence_refresh_game($1)',[id(100)]);assert.equal((await pg.query('select fact from player_intelligence_facts where player_id=$1',[id(50)])).rows[0].fact.pim,null);
+ const recovered='abcdefab-1111-4111-8111-111111111151';s.roster=[...roster,{id:recovered.toUpperCase(),teamId:id(20),isGoalie:true,name:'Synthetic reserve'}];await pg.query('update games set event_snapshot=$2::jsonb where game_id=$1',[id(100),JSON.stringify(s)]);await pg.query('select player_intelligence_refresh_game($1)',[id(100)]);assert.equal((await pg.query("select count(*) n from player_intelligence_facts where player_id=$1 and role='goalie'",[recovered])).rows[0].n,1);
  }finally{await pg.close();}
 });
 test('historical Skoda Icerink and both sheets share one tenant-bound physical site',()=>{

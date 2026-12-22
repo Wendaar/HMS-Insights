@@ -29,11 +29,13 @@ export function aggregatePlayerFacts(rows){
   b.firstDate=!b.firstDate||date<b.firstDate?date:b.firstDate;b.lastDate=!b.lastDate||date>b.lastDate?date:b.lastDate;
   for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga','pim']){const value=row.role==='goalie'&&metric==='pim'&&(!['verified-source','synthetic-acceptance'].includes(f.evidence?.source)||f.evidence.pimVerified!==true)?null:validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
   const evidence=f.evidence;
-  if(row.role==='goalie'&&['verified-source','synthetic-acceptance'].includes(evidence?.source)&&evidence.appearanceVerified===true){
-   const values={verifiedAppearances:1};
+  if(row.role==='goalie'&&['verified-source','synthetic-acceptance'].includes(evidence?.source)&&(evidence.appearanceKnown===true||evidence.appearanceVerified===true)){
+   const values={verifiedAppearances:Number(evidence.appearanceVerified===true)};
+   if(evidence.appearanceVerified===true){
    if(evidence.winVerified===true&&['WIN','DRAW','LOSS'].includes(f.result))Object.assign(values,{wins:Number(f.result==='WIN'),draws:Number(f.result==='DRAW'),losses:Number(f.result==='LOSS')});
    if(evidence.shutoutVerified===true&&validCount(f.ga)!==null)values.shutouts=Number(f.ga===0);
    if(evidence.shotsVerified===true&&validCount(f.saves)!==null&&validCount(f.ga)!==null)Object.assign(values,{shotsFaced:Number(f.saves)+Number(f.ga),verifiedSaves:Number(f.saves)});
+   }
    for(const [k,v]of Object.entries(values)){b.counts[k]=(b.counts[k]??0)+v;b.known[k]=(b.known[k]??0)+1;}
   }
   const stars=verifiedGameStars(evidence);if(stars!==null){b.counts.stars=(b.counts.stars??0)+stars;b.known.stars=(b.known.stars??0)+1;}

@@ -1,0 +1,13 @@
+{
+  "command": "node --test",
+  "tests": 824,
+  "passed": 824,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 13326.2479,
+  "environment": "local Windows Node.js 24.24.0, isolated PostgreSQL/PGlite",
+  "productionWrites": 0,
+  "gitDiffCheck": "passed",
+  "browser": "Existing synthetic browser evidence retained; no new hosted browser or production performance claim",
+  "pilot": "10 real source sporting snapshots; replay, semantic rollback and reapplication passed"
+}

@@ -26,6 +26,7 @@ begin
    'pimVerified',g.event_snapshot #> array['playerEvidence',p.player_id::text,'pimVerified'],
    'gaVerified',g.event_snapshot #> array['playerEvidence',p.player_id::text,'gaVerified'],
    'appearanceVerified',g.event_snapshot #> array['playerEvidence',p.player_id::text,'appearanceVerified'],
+   'appearanceKnown',g.event_snapshot #> array['playerEvidence',p.player_id::text,'appearanceKnown'],
    'shotsVerified',g.event_snapshot #> array['playerEvidence',p.player_id::text,'shotsVerified'],
    'timeOnIceVerified',g.event_snapshot #> array['playerEvidence',p.player_id::text,'timeOnIceVerified'],
    'toiSeconds',g.event_snapshot #> array['playerEvidence',p.player_id::text,'toiSeconds'],
@@ -63,7 +64,7 @@ begin
  delete from player_intelligence_facts f where f.game_id=target and not exists (
   select 1 from player_game_stats s where s.game_id=target and s.player_id=f.player_id and f.role='skater'
   union all select 1 from goalie_game_stats k where k.game_id=target and k.player_id=f.player_id and f.role='goalie'
-  union all select 1 from jsonb_array_elements(coalesce(g.event_snapshot->'roster','[]')) r where r->>'id'=f.player_id::text and (case when (r->>'isGoalie')::boolean then 'goalie' else 'skater' end)=f.role
+  union all select 1 from jsonb_array_elements(coalesce(g.event_snapshot->'roster','[]')) r where lower(r->>'id')=f.player_id::text and (case when (r->>'isGoalie')::boolean then 'goalie' else 'skater' end)=f.role
  );
 end $$;
 
