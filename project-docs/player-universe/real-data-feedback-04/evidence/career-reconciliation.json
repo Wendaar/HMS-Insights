@@ -1,0 +1,340 @@
+{
+  "method": "Read-only production baseline, complete pagination of prepared canonical logs; not a full-career HMS census or corrected projections.",
+  "requests": 20,
+  "bytes": 320109,
+  "productionWrites": 0,
+  "results": [
+    {
+      "case": "A",
+      "role": "goalie",
+      "observations": {
+        "value": 55,
+        "state": "known",
+        "basis": "recorded-lineups",
+        "observed": 55
+      },
+      "scanned": 55,
+      "truncated": false,
+      "metrics": {
+        "stars": {
+          "overview": {
+            "value": 1,
+            "state": "partial",
+            "basis": "verified-game-stars",
+            "observed": 4
+          },
+          "log": {
+            "known": 4,
+            "sum": 1
+          }
+        },
+        "pim": {
+          "overview": {
+            "value": null,
+            "state": "unavailable",
+            "basis": "recorded-events",
+            "observed": 0
+          },
+          "log": {
+            "known": 0,
+            "sum": 0
+          }
+        },
+        "saves": {
+          "overview": {
+            "value": 1657,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 55
+          },
+          "log": {
+            "known": 55,
+            "sum": 1657
+          }
+        },
+        "ga": {
+          "overview": {
+            "value": 226,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 55
+          },
+          "log": {
+            "known": 55,
+            "sum": 226
+          }
+        }
+      },
+      "achievementState": "prepared",
+      "starFamily": {
+        "id": "stars",
+        "next": 5,
+        "basis": "recorded-history",
+        "state": "in-progress",
+        "value": 1,
+        "source": "computed",
+        "current": null,
+        "attained": null,
+        "category": "clubs",
+        "excluded": 51,
+        "knownGames": 4,
+        "evidenceNote": "bounded sample; aggregate basis, not complete attainment chronology"
+      },
+      "gameStar": {
+        "id": "GAME_STAR",
+        "basis": "recorded-history; absence is not first-ever proof",
+        "state": "earned",
+        "value": 1,
+        "source": "official-game-star",
+        "attained": 1,
+        "category": "games"
+      }
+    },
+    {
+      "case": "B",
+      "role": "goalie",
+      "observations": {
+        "value": 66,
+        "state": "known",
+        "basis": "recorded-lineups",
+        "observed": 66
+      },
+      "scanned": 66,
+      "truncated": false,
+      "metrics": {
+        "stars": {
+          "overview": {
+            "value": 2,
+            "state": "partial",
+            "basis": "verified-game-stars",
+            "observed": 10
+          },
+          "log": {
+            "known": 10,
+            "sum": 2
+          }
+        },
+        "pim": {
+          "overview": {
+            "value": null,
+            "state": "unavailable",
+            "basis": "recorded-events",
+            "observed": 0
+          },
+          "log": {
+            "known": 0,
+            "sum": 0
+          }
+        },
+        "saves": {
+          "overview": {
+            "value": 1605,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 66
+          },
+          "log": {
+            "known": 66,
+            "sum": 1605
+          }
+        },
+        "ga": {
+          "overview": {
+            "value": 212,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 66
+          },
+          "log": {
+            "known": 66,
+            "sum": 212
+          }
+        }
+      },
+      "achievementState": "prepared",
+      "starFamily": {
+        "id": "stars",
+        "next": 5,
+        "basis": "recorded-history",
+        "state": "in-progress",
+        "value": 2,
+        "source": "computed",
+        "current": null,
+        "attained": null,
+        "category": "clubs",
+        "excluded": 56,
+        "knownGames": 10,
+        "evidenceNote": "bounded sample; aggregate basis, not complete attainment chronology"
+      },
+      "gameStar": {
+        "id": "GAME_STAR",
+        "basis": "recorded-history; absence is not first-ever proof",
+        "state": "earned",
+        "value": 2,
+        "source": "official-game-star",
+        "attained": 1,
+        "category": "games"
+      }
+    },
+    {
+      "case": "C",
+      "role": "goalie",
+      "observations": {
+        "value": 135,
+        "state": "known",
+        "basis": "recorded-lineups",
+        "observed": 135
+      },
+      "scanned": 135,
+      "truncated": false,
+      "metrics": {
+        "stars": {
+          "overview": {
+            "value": 8,
+            "state": "partial",
+            "basis": "verified-game-stars",
+            "observed": 35
+          },
+          "log": {
+            "known": 35,
+            "sum": 8
+          }
+        },
+        "pim": {
+          "overview": {
+            "value": null,
+            "state": "unavailable",
+            "basis": "recorded-events",
+            "observed": 0
+          },
+          "log": {
+            "known": 0,
+            "sum": 0
+          }
+        },
+        "saves": {
+          "overview": {
+            "value": 3757,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 135
+          },
+          "log": {
+            "known": 135,
+            "sum": 3757
+          }
+        },
+        "ga": {
+          "overview": {
+            "value": 482,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 135
+          },
+          "log": {
+            "known": 135,
+            "sum": 482
+          }
+        }
+      },
+      "achievementState": "prepared",
+      "starFamily": {
+        "id": "stars",
+        "next": 10,
+        "basis": "recorded-history",
+        "state": "earned",
+        "value": 8,
+        "source": "computed",
+        "current": null,
+        "attained": 5,
+        "category": "clubs",
+        "excluded": 100,
+        "knownGames": 35,
+        "evidenceNote": "bounded sample; aggregate basis, not complete attainment chronology"
+      },
+      "gameStar": {
+        "id": "GAME_STAR",
+        "basis": "recorded-history; absence is not first-ever proof",
+        "state": "earned",
+        "value": 8,
+        "source": "official-game-star",
+        "attained": 1,
+        "category": "games"
+      }
+    },
+    {
+      "case": "D",
+      "role": "skater",
+      "observations": {
+        "value": 213,
+        "state": "known",
+        "basis": "recorded-lineups",
+        "observed": 213
+      },
+      "scanned": 213,
+      "truncated": false,
+      "metrics": {
+        "stars": {
+          "overview": {
+            "value": 11,
+            "state": "partial",
+            "basis": "verified-game-stars",
+            "observed": 127
+          },
+          "log": {
+            "known": 127,
+            "sum": 11
+          }
+        },
+        "pim": {
+          "overview": {
+            "value": 50.75,
+            "state": "known",
+            "basis": "recorded-events",
+            "observed": 213
+          },
+          "log": {
+            "known": 213,
+            "sum": 50.75
+          }
+        },
+        "saves": {
+          "log": {
+            "known": 0,
+            "sum": 0
+          }
+        },
+        "ga": {
+          "log": {
+            "known": 0,
+            "sum": 0
+          }
+        }
+      },
+      "achievementState": "prepared",
+      "starFamily": {
+        "id": "stars",
+        "next": 20,
+        "basis": "recorded-history",
+        "state": "earned",
+        "value": 11,
+        "source": "computed",
+        "current": null,
+        "attained": 10,
+        "category": "clubs",
+        "excluded": 86,
+        "knownGames": 127,
+        "evidenceNote": "bounded sample; aggregate basis, not complete attainment chronology"
+      },
+      "gameStar": {
+        "id": "GAME_STAR",
+        "basis": "recorded-history; absence is not first-ever proof",
+        "state": "earned",
+        "value": 11,
+        "source": "official-game-star",
+        "attained": 1,
+        "category": "games"
+      }
+    }
+  ]
+}

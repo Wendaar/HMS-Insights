@@ -1,0 +1,8 @@
+{
+  "command": "node --test",
+  "tests": 820,
+  "passed": 820,
+  "failed": 0,
+  "durationMs": 15310.9005,
+  "environment": "local isolated PGlite / synthetic fixtures; no production DB or deployment"
+}

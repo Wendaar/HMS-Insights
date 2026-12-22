@@ -1,5 +1,7 @@
 import {isGameId} from '../domain/game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
+import {publicGoalDetails} from '../domain/goal-details.js';
+import {canonicalGoalieEvidence} from '../domain/player-goalie-evidence.js';
 
 export const publicPilotVersion='public-report-pilot.1';
 const uuid=v=>{if(!isGameId(v))throw new TypeError('Invalid sporting identity');return v.toLowerCase();};
@@ -40,5 +42,11 @@ export function publicReportAnalysis(report,{organizationId,season,fixture,teamI
  const game={gameId,organizationId:uuid(organizationId),competitionId,competitionName:label(report.competition),seasonId,seasonName:label(report.season),groupId:uuid(report.groupId),groupName:label(report.group),phaseId:uuid(report.phaseId),phaseName:label(report.phase),status:'FINISHED',playedOn:fixture.date,startedAt:fixture.date+'T'+clock+(clock.length===5?':00':'')+'Z',homeTeamId:home,awayTeamId:away,homeScore:count(report.home.score),awayScore:count(report.away.score),scoreWasOverridden:report.provenance?.scoreWasOverridden===true,players:roster.map(p=>({playerId:p.id})),playerStats,goalieStats,
   eventSnapshot:{version:1,clockBasis:null,collections:{goals,penalties,saves},roster,events,playerEvidenceSource:'verified-source',playerEvidence,pilotProvenance:{adapter:publicPilotVersion,source:'public-game-report',reportId:gameId,sourceUpdatedAt:label(report.provenance?.updatedAt),goalieEligibility:'unverified',portraits:'withheld',starsSource:stars===null?null:'anonymous-public-game-Stars'}},
   teamStats:[['HOME',report.home,report.away],['AWAY',report.away,report.home]].map(([side,t,op])=>({teamId:uuid(t.id),teamName:label(t.name),side,goals:t.score,goalsAgainst:op.score,scoreDifference:t.score-op.score,lineupSize:count(t.lineupSize)??0,result:t.score>op.score?'WIN':t.score<op.score?'LOSS':'DRAW',logoUrl:sportingImage(t.logoUrl),logoTemplateUrl:null,primaryColor:/^#[\da-f]{6}$/i.test(t.color??'')?t.color:null,secondaryColor:null}))};
+ // Preserve categorical goal data already verified by the shared Game Report.
+ const reportEvents=Array.isArray(timeline?.events)?timeline.events.filter(e=>['goal','penalty','save'].includes(e.type)):[];
+ for(const [index,event]of game.eventSnapshot.events.entries())if(event.type==='goal')event.details=publicGoalDetails(reportEvents[index]?.details);
+ game.eventSnapshot.scoreWasOverridden=game.scoreWasOverridden;
+ const goalieEvidence=canonicalGoalieEvidence(game,game.eventSnapshot,roster);
+ for(const [id,proof]of Object.entries(goalieEvidence))playerEvidence[id]={...playerEvidence[id],...proof};
  return {game,priklepy:[]};
 }

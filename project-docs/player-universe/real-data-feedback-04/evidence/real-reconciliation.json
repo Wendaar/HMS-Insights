@@ -1,0 +1,849 @@
+{
+  "method": "Offline replay of bounded live public Game Reports through shared publicReportAnalysis, overview, performance and Achievement Engine; before disables the former missing goalie proof/PIM and categorical details. This is a sample replay, not changed production projections or a full-career census. After uses identity-bound complete HMS goalie lineups for sole-goalie eligibility; a missing position remains unknown. Null isGoalie with explicit O/Ú codes is a verified skater role. Before is the frozen legacy replay. Rates/counts remain partial where proof is incomplete.",
+  "sourceReads": {
+    "first": {
+      "requests": 47,
+      "bytes": 2357357
+    },
+    "supplement": {
+      "requests": 55,
+      "bytes": 1896894
+    },
+    "career": {
+      "requests": 20,
+      "bytes": 320109
+    }
+  },
+  "productionWrites": 0,
+  "results": [
+    {
+      "case": "A",
+      "role": "goalie",
+      "sampleGames": 6,
+      "sourceStars": 3,
+      "sourcePIM": 0,
+      "before": {
+        "overview": {
+          "appearances": 6,
+          "saves": 227,
+          "ga": 18,
+          "pim": null,
+          "stars": 3,
+          "verifiedAppearances": null,
+          "shotsFaced": null,
+          "wins": null,
+          "draws": null,
+          "losses": null,
+          "shutouts": null,
+          "savePercentage": null,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "milestones": {
+          "saves": 227,
+          "stars": 3
+        },
+        "fairPlay": {
+          "pim": null,
+          "known": 0,
+          "excluded": 6,
+          "clean": 0,
+          "cleanPercentage": null,
+          "pimPerKnownGame": null,
+          "streak": {
+            "current": 0,
+            "best": 0,
+            "occurrences": 0
+          },
+          "next": null
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          },
+          "goal-target": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": null
+          },
+          {
+            "metric": "wins",
+            "value": null
+          },
+          {
+            "metric": "stars",
+            "value": 3
+          },
+          {
+            "metric": "saves",
+            "value": null
+          },
+          {
+            "metric": "shutouts",
+            "value": null
+          }
+        ]
+      },
+      "after": {
+        "overview": {
+          "appearances": 6,
+          "saves": 227,
+          "ga": 18,
+          "pim": 0,
+          "stars": 3,
+          "verifiedAppearances": 6,
+          "shotsFaced": 245,
+          "wins": 3,
+          "draws": 0,
+          "losses": 2,
+          "shutouts": 0,
+          "savePercentage": 92.65306122448979,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "overviewCoverage": {
+          "appearances": {
+            "state": "known",
+            "known": 6
+          },
+          "saves": {
+            "state": "known",
+            "known": 6
+          },
+          "ga": {
+            "state": "known",
+            "known": 6
+          },
+          "pim": {
+            "state": "partial",
+            "known": 5
+          },
+          "stars": {
+            "state": "known",
+            "known": 6
+          },
+          "verifiedAppearances": {
+            "state": "known",
+            "known": 6
+          },
+          "shotsFaced": {
+            "state": "known",
+            "known": 6
+          },
+          "wins": {
+            "state": "partial",
+            "known": 5
+          },
+          "draws": {
+            "state": "partial",
+            "known": 5
+          },
+          "losses": {
+            "state": "partial",
+            "known": 5
+          },
+          "shutouts": {
+            "state": "partial",
+            "known": 5
+          },
+          "savePercentage": {
+            "state": "known",
+            "known": 6
+          },
+          "gaa": {
+            "state": "unavailable",
+            "known": 0
+          },
+          "timeOnIce": {
+            "state": "unavailable",
+            "known": 0
+          }
+        },
+        "milestones": {
+          "saves": 227,
+          "appearances": 6,
+          "stars": 3,
+          "wins": 3,
+          "shutouts": 0
+        },
+        "fairPlay": {
+          "pim": 0,
+          "known": 5,
+          "excluded": 1,
+          "clean": 5,
+          "cleanPercentage": 100,
+          "pimPerKnownGame": 0,
+          "streak": {
+            "current": 0,
+            "best": 5,
+            "occurrences": 1
+          },
+          "next": {
+            "value": 0,
+            "attained": null,
+            "next": 5,
+            "remaining": 5,
+            "progress": 0
+          }
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": true,
+            "events": 18,
+            "classified": 17
+          },
+          "goal-target": {
+            "available": true,
+            "events": 18,
+            "classified": 18
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": 6
+          },
+          {
+            "metric": "wins",
+            "value": 3
+          },
+          {
+            "metric": "stars",
+            "value": 3
+          },
+          {
+            "metric": "saves",
+            "value": 227
+          },
+          {
+            "metric": "shutouts",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "B",
+      "role": "goalie",
+      "sampleGames": 6,
+      "sourceStars": 2,
+      "sourcePIM": 3.5,
+      "before": {
+        "overview": {
+          "appearances": 6,
+          "saves": 114,
+          "ga": 18,
+          "pim": null,
+          "stars": 2,
+          "verifiedAppearances": null,
+          "shotsFaced": null,
+          "wins": null,
+          "draws": null,
+          "losses": null,
+          "shutouts": null,
+          "savePercentage": null,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "milestones": {
+          "stars": 2,
+          "saves": 114
+        },
+        "fairPlay": {
+          "pim": null,
+          "known": 0,
+          "excluded": 6,
+          "clean": 0,
+          "cleanPercentage": null,
+          "pimPerKnownGame": null,
+          "streak": {
+            "current": 0,
+            "best": 0,
+            "occurrences": 0
+          },
+          "next": null
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          },
+          "goal-target": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": null
+          },
+          {
+            "metric": "wins",
+            "value": null
+          },
+          {
+            "metric": "stars",
+            "value": 2
+          },
+          {
+            "metric": "saves",
+            "value": null
+          },
+          {
+            "metric": "shutouts",
+            "value": null
+          }
+        ]
+      },
+      "after": {
+        "overview": {
+          "appearances": 6,
+          "saves": 114,
+          "ga": 18,
+          "pim": 3.5,
+          "stars": 2,
+          "verifiedAppearances": 6,
+          "shotsFaced": 132,
+          "wins": 2,
+          "draws": 1,
+          "losses": 3,
+          "shutouts": 1,
+          "savePercentage": 86.36363636363636,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "overviewCoverage": {
+          "appearances": {
+            "state": "known",
+            "known": 6
+          },
+          "saves": {
+            "state": "partial",
+            "known": 5
+          },
+          "ga": {
+            "state": "known",
+            "known": 6
+          },
+          "pim": {
+            "state": "partial",
+            "known": 5
+          },
+          "stars": {
+            "state": "known",
+            "known": 6
+          },
+          "verifiedAppearances": {
+            "state": "known",
+            "known": 6
+          },
+          "shotsFaced": {
+            "state": "partial",
+            "known": 5
+          },
+          "wins": {
+            "state": "known",
+            "known": 6
+          },
+          "draws": {
+            "state": "known",
+            "known": 6
+          },
+          "losses": {
+            "state": "known",
+            "known": 6
+          },
+          "shutouts": {
+            "state": "known",
+            "known": 6
+          },
+          "savePercentage": {
+            "state": "partial",
+            "known": 5
+          },
+          "gaa": {
+            "state": "unavailable",
+            "known": 0
+          },
+          "timeOnIce": {
+            "state": "unavailable",
+            "known": 0
+          }
+        },
+        "milestones": {
+          "stars": 2,
+          "appearances": 6,
+          "saves": 114,
+          "wins": 2,
+          "shutouts": 1
+        },
+        "fairPlay": {
+          "pim": 3.5,
+          "known": 5,
+          "excluded": 1,
+          "clean": 3,
+          "cleanPercentage": 60,
+          "pimPerKnownGame": 0.7,
+          "streak": {
+            "current": 0,
+            "best": 2,
+            "occurrences": 1
+          },
+          "next": {
+            "value": 0,
+            "attained": null,
+            "next": 5,
+            "remaining": 5,
+            "progress": 0
+          }
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": true,
+            "events": 18,
+            "classified": 18
+          },
+          "goal-target": {
+            "available": true,
+            "events": 18,
+            "classified": 18
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": 6
+          },
+          {
+            "metric": "wins",
+            "value": 2
+          },
+          {
+            "metric": "stars",
+            "value": 2
+          },
+          {
+            "metric": "saves",
+            "value": 114
+          },
+          {
+            "metric": "shutouts",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "C",
+      "role": "goalie",
+      "sampleGames": 6,
+      "sourceStars": 1,
+      "sourcePIM": 0,
+      "before": {
+        "overview": {
+          "appearances": 6,
+          "saves": 116,
+          "ga": 9,
+          "pim": null,
+          "stars": 1,
+          "verifiedAppearances": null,
+          "shotsFaced": null,
+          "wins": null,
+          "draws": null,
+          "losses": null,
+          "shutouts": null,
+          "savePercentage": null,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "milestones": {
+          "saves": 116,
+          "stars": 1
+        },
+        "fairPlay": {
+          "pim": null,
+          "known": 0,
+          "excluded": 6,
+          "clean": 0,
+          "cleanPercentage": null,
+          "pimPerKnownGame": null,
+          "streak": {
+            "current": 0,
+            "best": 0,
+            "occurrences": 0
+          },
+          "next": null
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          },
+          "goal-target": {
+            "available": false,
+            "events": 0,
+            "classified": 0
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": null
+          },
+          {
+            "metric": "wins",
+            "value": null
+          },
+          {
+            "metric": "stars",
+            "value": 1
+          },
+          {
+            "metric": "saves",
+            "value": null
+          },
+          {
+            "metric": "shutouts",
+            "value": null
+          }
+        ]
+      },
+      "after": {
+        "overview": {
+          "appearances": 6,
+          "saves": 116,
+          "ga": 9,
+          "pim": 0,
+          "stars": 1,
+          "verifiedAppearances": 6,
+          "shotsFaced": 125,
+          "wins": 5,
+          "draws": 1,
+          "losses": 0,
+          "shutouts": 2,
+          "savePercentage": 92.8,
+          "gaa": null,
+          "timeOnIce": null
+        },
+        "overviewCoverage": {
+          "appearances": {
+            "state": "known",
+            "known": 6
+          },
+          "saves": {
+            "state": "known",
+            "known": 6
+          },
+          "ga": {
+            "state": "known",
+            "known": 6
+          },
+          "pim": {
+            "state": "known",
+            "known": 6
+          },
+          "stars": {
+            "state": "known",
+            "known": 6
+          },
+          "verifiedAppearances": {
+            "state": "known",
+            "known": 6
+          },
+          "shotsFaced": {
+            "state": "known",
+            "known": 6
+          },
+          "wins": {
+            "state": "known",
+            "known": 6
+          },
+          "draws": {
+            "state": "known",
+            "known": 6
+          },
+          "losses": {
+            "state": "known",
+            "known": 6
+          },
+          "shutouts": {
+            "state": "known",
+            "known": 6
+          },
+          "savePercentage": {
+            "state": "known",
+            "known": 6
+          },
+          "gaa": {
+            "state": "unavailable",
+            "known": 0
+          },
+          "timeOnIce": {
+            "state": "unavailable",
+            "known": 0
+          }
+        },
+        "milestones": {
+          "shutouts": 2,
+          "appearances": 6,
+          "saves": 116,
+          "wins": 5,
+          "stars": 1
+        },
+        "fairPlay": {
+          "pim": 0,
+          "known": 6,
+          "excluded": 0,
+          "clean": 6,
+          "cleanPercentage": 100,
+          "pimPerKnownGame": 0,
+          "streak": {
+            "current": 6,
+            "best": 6,
+            "occurrences": 1
+          },
+          "next": {
+            "value": 6,
+            "attained": 5,
+            "next": 10,
+            "remaining": 4,
+            "progress": 0.6
+          }
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": true,
+            "events": 9,
+            "classified": 9
+          },
+          "goal-target": {
+            "available": true,
+            "events": 9,
+            "classified": 9
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": 6
+          },
+          {
+            "metric": "wins",
+            "value": 5
+          },
+          {
+            "metric": "stars",
+            "value": 1
+          },
+          {
+            "metric": "saves",
+            "value": 116
+          },
+          {
+            "metric": "shutouts",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "D",
+      "role": "skater",
+      "sampleGames": 4,
+      "sourceStars": 0,
+      "sourcePIM": 0,
+      "before": {
+        "overview": {
+          "appearances": 4,
+          "goals": 3,
+          "assists": 4,
+          "pim": 0,
+          "stars": 0,
+          "points": 7
+        },
+        "milestones": {
+          "appearances": 4,
+          "assists": 4,
+          "points": 7,
+          "goals": 3,
+          "wins": 3,
+          "stars": 0
+        },
+        "fairPlay": {
+          "pim": 0,
+          "known": 4,
+          "excluded": 0,
+          "clean": 4,
+          "cleanPercentage": 100,
+          "pimPerKnownGame": 0,
+          "streak": {
+            "current": 4,
+            "best": 4,
+            "occurrences": 1
+          },
+          "next": {
+            "value": 4,
+            "attained": null,
+            "next": 5,
+            "remaining": 1,
+            "progress": 0.8
+          }
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": true,
+            "events": 3,
+            "classified": 0
+          },
+          "goal-target": {
+            "available": true,
+            "events": 3,
+            "classified": 0
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": 4
+          },
+          {
+            "metric": "wins",
+            "value": 3
+          },
+          {
+            "metric": "goals",
+            "value": 3
+          },
+          {
+            "metric": "assists",
+            "value": 4
+          },
+          {
+            "metric": "points",
+            "value": 7
+          },
+          {
+            "metric": "stars",
+            "value": 0
+          }
+        ]
+      },
+      "after": {
+        "overview": {
+          "appearances": 4,
+          "goals": 3,
+          "assists": 4,
+          "pim": 0,
+          "stars": 0,
+          "points": 7
+        },
+        "overviewCoverage": {
+          "appearances": {
+            "state": "known",
+            "known": 4
+          },
+          "goals": {
+            "state": "known",
+            "known": 4
+          },
+          "assists": {
+            "state": "known",
+            "known": 4
+          },
+          "pim": {
+            "state": "known",
+            "known": 4
+          },
+          "stars": {
+            "state": "known",
+            "known": 4
+          },
+          "points": {
+            "state": "known",
+            "known": 4
+          }
+        },
+        "milestones": {
+          "appearances": 4,
+          "assists": 4,
+          "points": 7,
+          "goals": 3,
+          "wins": 3,
+          "stars": 0
+        },
+        "fairPlay": {
+          "pim": 0,
+          "known": 4,
+          "excluded": 0,
+          "clean": 4,
+          "cleanPercentage": 100,
+          "pimPerKnownGame": 0,
+          "streak": {
+            "current": 4,
+            "best": 4,
+            "occurrences": 1
+          },
+          "next": {
+            "value": 4,
+            "attained": null,
+            "next": 5,
+            "remaining": 1,
+            "progress": 0.8
+          }
+        },
+        "maps": {
+          "scoring-dna": {
+            "available": true,
+            "events": 3,
+            "classified": 3
+          },
+          "goal-target": {
+            "available": true,
+            "events": 3,
+            "classified": 3
+          }
+        },
+        "clubs": [
+          {
+            "metric": "appearances",
+            "value": 4
+          },
+          {
+            "metric": "wins",
+            "value": 3
+          },
+          {
+            "metric": "goals",
+            "value": 3
+          },
+          {
+            "metric": "assists",
+            "value": 4
+          },
+          {
+            "metric": "points",
+            "value": 7
+          },
+          {
+            "metric": "stars",
+            "value": 0
+          }
+        ]
+      }
+    }
+  ],
+  "totalSourceRequests": 122,
+  "totalSourceBytes": 4574360
+}

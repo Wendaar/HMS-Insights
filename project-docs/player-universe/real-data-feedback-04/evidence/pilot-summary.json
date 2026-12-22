@@ -1,0 +1,4460 @@
+{
+  "environment": "fresh local PostgreSQL/PGlite; no remote DB connection",
+  "games": 10,
+  "organisations": [
+    "PHM",
+    "EUCHL"
+  ],
+  "baseline": "real report snapshots replayed into the legacy missing-evidence state, not a production DB clone",
+  "statisticalOnly": true,
+  "affectedIdentities": 229,
+  "semanticComparison": "facts, overview, current-generation modules, achievement projections and occurrences; inactive cache generations excluded",
+  "before": [
+    {
+      "case": 1,
+      "org": "PHM",
+      "tags": [
+        "goalie-pim",
+        "loss"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "org": "PHM",
+      "tags": [
+        "goalie-pim",
+        "loss"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "org": "PHM",
+      "tags": [
+        "shutout",
+        "game-star"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "org": "EUCHL",
+      "tags": [
+        "owner-confirmed-bench",
+        "source-conflict",
+        "org-isolation"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 3,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "org": "PHM",
+      "tags": [
+        "historical-icerink"
+      ],
+      "keepers": []
+    },
+    {
+      "case": 6,
+      "org": "PHM",
+      "tags": [
+        "missing-goalie-row",
+        "official-gap",
+        "ambiguous-two-flagged-no-default"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "org": "PHM",
+      "tags": [
+        "missing-goalie-row",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "shutout",
+        "game-star",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "unassigned-ga",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "draw",
+        "official-gap",
+        "ambiguous-two-flagged-no-default"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": null,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "case": 1,
+      "org": "PHM",
+      "tags": [
+        "goalie-pim",
+        "loss"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 41,
+          "ga": 5,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "WIN"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 20,
+          "ga": 6,
+          "pim": 1.75,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "org": "PHM",
+      "tags": [
+        "goalie-pim",
+        "loss"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 29,
+          "ga": 3,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "WIN"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 22,
+          "ga": 4,
+          "pim": 1.75,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "org": "PHM",
+      "tags": [
+        "shutout",
+        "game-star"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 13,
+          "ga": 0,
+          "pim": 0,
+          "stars": 1,
+          "winEligible": true,
+          "shutout": 1,
+          "eligibleTeamResult": "WIN"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 31,
+          "ga": 4,
+          "pim": 0,
+          "stars": 1,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "org": "EUCHL",
+      "tags": [
+        "owner-confirmed-bench",
+        "source-conflict",
+        "org-isolation"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": null,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 3,
+          "appearance": 1,
+          "saves": 34,
+          "ga": 6,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "org": "PHM",
+      "tags": [
+        "historical-icerink"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 0,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": 0,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "org": "PHM",
+      "tags": [
+        "missing-goalie-row",
+        "official-gap",
+        "ambiguous-two-flagged-no-default"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 31,
+          "ga": 3,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "WIN"
+        },
+        {
+          "actor": 3,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "org": "PHM",
+      "tags": [
+        "missing-goalie-row",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 6,
+          "ga": 1,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "WIN"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 35,
+          "ga": 5,
+          "pim": 0,
+          "stars": 1,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "shutout",
+        "game-star",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 39,
+          "ga": 3,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 32,
+          "ga": 0,
+          "pim": null,
+          "stars": 1,
+          "winEligible": true,
+          "shutout": 1,
+          "eligibleTeamResult": "WIN"
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "unassigned-ga",
+        "official-gap"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": 1,
+          "saves": 43,
+          "ga": 5,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "LOSS"
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 24,
+          "ga": 3,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "WIN"
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "org": "PHM",
+      "tags": [
+        "unassigned-saves",
+        "draw",
+        "official-gap",
+        "ambiguous-two-flagged-no-default"
+      ],
+      "keepers": [
+        {
+          "actor": 1,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        },
+        {
+          "actor": 2,
+          "appearance": 1,
+          "saves": 30,
+          "ga": 2,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": true,
+          "shutout": 0,
+          "eligibleTeamResult": "DRAW"
+        },
+        {
+          "actor": 3,
+          "appearance": null,
+          "saves": null,
+          "ga": null,
+          "pim": 0,
+          "stars": 0,
+          "winEligible": false,
+          "shutout": null,
+          "eligibleTeamResult": null
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "case": 1,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 1,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 1,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 1,
+      "metric": "pim",
+      "passed": true
+    },
+    {
+      "case": 1,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metric": "pim",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "metric": "stars",
+      "passed": true
+    },
+    {
+      "case": 3,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 4,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 6,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 7,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 8,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 9,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "appearance",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "saves",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "ga",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "shutout",
+      "passed": true
+    },
+    {
+      "case": 10,
+      "metric": "eligibleTeamResult",
+      "passed": true
+    }
+  ],
+  "rosterAdditions": 6,
+  "replayNoop": true,
+  "rollbackSemanticMatch": true,
+  "reapplySemanticMatch": true,
+  "foreignTenantUnchanged": true,
+  "aliasVerified": true,
+  "metrics": {
+    "sql": 7457,
+    "bytes": 83881106,
+    "metadataLoads": 30,
+    "upstreamRequests": 0,
+    "productionWrites": 0,
+    "portraitWrites": 0,
+    "batches": [
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 52.51880000000028
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.72109999999975
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.983200000000124
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.827300000000378
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.298299999999927
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 32.07880000000023
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.88169999999991
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 37.41370000000006
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.34519999999975
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.26859999999988
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.82360000000017
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 38.36730000000034
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.8436999999999
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.816499999999905
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.439300000000003
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.07629999999972
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.021299999999883
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.91610000000037
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 69.89920000000029
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.78269999999975
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 40.571899999999914
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 34.018299999999726
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 38.82310000000007
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.142299999999977
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.33550000000014
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.746900000000096
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.5003999999999
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.230399999999918
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.463200000000143
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.03949999999986
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.434099999999944
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.86830000000009
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.12940000000026
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.7199999999998
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.215699999999742
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.196100000000115
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.629799999999705
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 35.37699999999995
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.072699999999713
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.221500000000106
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.929299999999785
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.452999999999975
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.60719999999992
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.7815999999998
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.517300000000432
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.78690000000006
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.30040000000008
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.953399999999874
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 39.384000000000015
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.341199999999844
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.369700000000194
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.443499999999858
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.5337999999997
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.79379999999992
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.838900000000194
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.22330000000011
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.64509999999973
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.80139999999983
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.98140000000012
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 38.54939999999988
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.639599999999973
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.66269999999986
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 67.16589999999997
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.012300000000323
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 32.7520999999997
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 32.1228000000001
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 34.55540000000019
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.97190000000046
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 34.92239999999947
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.315200000000004
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.158900000000358
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 34.42209999999977
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.573500000000422
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.778800000000047
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 37.79820000000018
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.118599999999788
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.887300000000323
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.870699999999488
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.684400000000096
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.960299999999734
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.805099999999584
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.105400000000373
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.58390000000054
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.71190000000024
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 44.01209999999992
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.45300000000043
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.513699999999517
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.24079999999958
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.1233000000002
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.856700000000274
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.375600000000304
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.827699999999822
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.74239999999918
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.944499999999607
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.040899999999965
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.536000000000058
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.464100000000144
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 37.6275999999998
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.049599999999373
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.14379999999983
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.518699999999626
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.35570000000007
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.315599999999904
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.833700000000135
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.65650000000005
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.228500000000167
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 65.59820000000036
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.886099999999715
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.587000000000444
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.603799999999865
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.36279999999988
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.888200000000325
+      },
+      {
+        "stage": "baseline-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.4983000000002
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 38.69869999999992
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.96810000000005
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.40180000000055
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.105000000000473
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.67410000000018
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.393200000000434
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.849599999999555
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 36.25829999999951
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.748399999999492
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.79910000000018
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 35.16480000000047
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.561999999999898
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 48.71429999999964
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.61279999999988
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.26010000000042
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.12039999999979
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.377800000000207
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.66269999999986
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.006800000000112
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.316499999999905
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.1279999999997
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 33.85529999999926
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.615999999999985
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.7541999999994
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.144499999999425
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.992699999999786
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 37.36750000000029
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.592500000000655
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.603699999999662
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.16440000000057
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.67739999999958
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.698300000000017
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 65.74189999999999
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.703099999999722
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.466300000000047
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.7450000000008
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.70010000000002
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.43920000000071
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.245299999999588
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.578300000000127
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.115099999999984
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.368399999999383
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.4362000000001
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 42.4950000000008
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.027799999999843
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.366899999999987
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.353299999999763
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.20510000000013
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.328700000000026
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 34.43990000000031
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.60649999999987
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.81710000000021
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.746000000000095
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.95890000000054
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.823699999999917
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.257399999999507
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.319899999999507
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.212499999999636
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.63420000000042
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.769400000000132
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.16989999999987
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 37.84439999999995
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.33599999999933
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.79200000000037
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.995499999999993
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 32.35769999999957
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.96010000000024
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.59400000000005
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.949799999999414
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.44300000000021
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.374399999999696
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.944300000000112
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 35.25590000000011
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.670200000000477
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.798399999999674
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 62.97139999999945
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 30.18500000000131
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.63680000000022
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.625700000000506
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.672899999999572
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.1791000000012
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.767100000000937
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 43.76889999999912
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.084500000000844
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.9338000000007
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 56.36110000000008
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.495199999999386
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.984300000000076
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.177700000000186
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 1,
+        "sql": 10,
+        "ms": 17.750899999999092
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.042999999999665
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.488600000000588
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.551899999998568
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.29989999999998
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.091200000000754
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.580400000000736
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.941200000001118
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.66530000000057
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.81579999999849
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.933399999999892
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.829400000000533
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.486000000000786
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.616500000000087
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.39680000000044
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.903299999999945
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.15810000000056
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.385200000000623
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.679700000000594
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.502300000000105
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.97899999999936
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 51.67820000000029
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.023700000001554
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.318199999999706
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.779900000001362
+      },
+      {
+        "stage": "after-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.886399999999412
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.165899999999965
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0120000000006257
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.07970000000023
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9974999999994907
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0136999999995169
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0160999999989144
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.041799999999057
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.06210000000101
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0155000000013388
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9676999999992404
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.985899999999674
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9783000000006723
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9743999999991502
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.94629999999961
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9629000000004453
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9655000000002474
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0306000000000495
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0650000000005093
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.1009000000012747
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.6561000000001513
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.346800000001167
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.2857999999996537
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0843999999997322
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9994000000006054
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.084100000000035
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9853999999995722
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.2658999999985099
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0774000000001251
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 3.2083000000002357
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.6393000000007305
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.2788000000000466
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.2160000000003492
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0173999999988155
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.969199999999546
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0511999999998807
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9840000000003783
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9663000000000466
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9693000000006577
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9734000000007654
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9915000000000873
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0664000000015221
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9605000000010477
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9935999999997875
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9745999999995547
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9904999999998836
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9845000000004802
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9984999999996944
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9971999999997934
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9883000000008906
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.013200000001234
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9895999999989726
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9945999999999913
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9770000000007713
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9819000000006781
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9565999999995256
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9737999999997555
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.936200000000099
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9699000000000524
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9979000000002998
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9717000000000553
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9549999999999272
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9632999999994354
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9444000000003143
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9587000000010448
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9529999999995198
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9606000000003405
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9367000000002008
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0302000000010594
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9259000000001834
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9523000000008324
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9659999999985303
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9125999999996566
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9081000000005588
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9063999999998487
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9214000000010856
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9182000000000698
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9146999999993568
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0599999999994907
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0481999999992695
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9420999999983906
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9782999999988533
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0262999999995372
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9972999999990861
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9695000000010623
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9389999999984866
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.956000000000131
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9962999999988824
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9498999999996158
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9499999999989086
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 1,
+        "sql": 3,
+        "ms": 0.908900000000358
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9472999999998137
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9552000000003318
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9447999999993044
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9361000000008062
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9562000000005355
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.969199999999546
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.009700000000521
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9704000000001543
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9567000000006374
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9349999999994907
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9483999999993102
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9891000000006898
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9524000000001251
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.959499999999025
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.942799999998897
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9433999999982916
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9530000000013388
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.936200000000099
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0087000000003172
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9543999999987136
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0407999999988533
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.2217000000000553
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.7381999999997788
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 1.0711000000010245
+      },
+      {
+        "stage": "replay-prepare",
+        "identities": 2,
+        "sql": 3,
+        "ms": 0.9909000000006927
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.359599999999773
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 66.10850000000028
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.805200000000696
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.26879999999983
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.014800000000832
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.879399999999805
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.775100000000748
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 34.03520000000026
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.89600000000064
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.039599999998245
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.0036999999993
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 31.530500000000757
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.514999999999418
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.22109999999884
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.335699999999633
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.94640000000072
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.441399999999703
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.316799999998693
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.722599999999147
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.70679999999993
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 31.3737000000001
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.519800000000032
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 34.5617000000002
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 51.07879999999932
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.44510000000082
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.302299999999377
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.58770000000004
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.807600000000093
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.03690000000097
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.069099999998798
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.46719999999914
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.80789999999979
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.812400000000707
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.927700000000186
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.708999999998923
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.77560000000085
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.759899999999107
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.03819999999905
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.554599999999482
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.822199999998702
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.448699999999008
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.136899999999514
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.86739999999918
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.43999999999869
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.264900000000125
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.588399999998728
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 63.519500000000335
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.251399999999194
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 33.57890000000043
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.314000000000306
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.507300000001123
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.558500000001004
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.663399999999456
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.398299999998926
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 61.20920000000115
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.252699999999095
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.243000000000393
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.51000000000022
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.273700000001554
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.785100000000966
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.88509999999951
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.085399999999936
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.64389999999912
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.92370000000119
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 30.26599999999962
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 32.827799999999115
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.093599999998332
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.262500000000728
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.194499999999607
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.63390000000072
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.53690000000097
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 32.71350000000166
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.56630000000041
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.054200000000492
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.398400000000038
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.683899999999994
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.286299999999756
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.995100000000093
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.366500000000087
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.020000000000437
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.174999999999272
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.410400000000664
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.695099999999
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.61319999999978
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 32.170099999999366
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.502199999998993
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.97739999999976
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.278199999998833
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 60.21819999999934
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.990600000000995
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 67.27160000000003
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.099500000000262
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.885299999999916
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.16309999999976
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.714900000000853
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.733900000001086
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.20340000000033
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.084799999998722
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 19.342599999999948
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.59820000000036
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.383499999999913
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.326199999999517
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.616900000000896
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.51000000000022
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.75039999999899
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.565499999998792
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.202500000001237
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.281300000000556
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.02930000000015
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.172199999999066
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.480100000000675
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.002000000000407
+      },
+      {
+        "stage": "rollback-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.51299999999901
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.243599999999788
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.656600000000253
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.048800000000483
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.94210000000021
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.264800000000832
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.837999999999738
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.82629999999881
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 31.776599999999235
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.091700000000856
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.527899999999136
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.63509999999951
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.340299999999843
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 33.71720000000096
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.36999999999898
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.696799999999712
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.787200000000666
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.266900000000533
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.33219999999892
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.422099999999773
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 98.01280000000042
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.075600000000122
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 33.063200000000506
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.329400000000533
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 31.375600000001214
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.223500000000058
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.467999999998938
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.807999999999083
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.878199999999197
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.545099999999366
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.941100000000006
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.850000000000364
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.36959999999999
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.40139999999883
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.61110000000008
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.280699999999342
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.534300000001167
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.246399999999994
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.909999999999854
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.79110000000037
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.679399999999077
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.435300000001007
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.113900000000285
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.22689999999966
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.854599999998754
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.25680000000102
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.677600000000893
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.343299999998635
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.02980000000025
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.394500000000335
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 32.25290000000132
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.113100000000486
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.30539999999928
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.493900000001304
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.020000000000437
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.72059999999874
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.687799999999697
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.171399999999267
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.447400000000926
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.21020000000135
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.80580000000009
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.010299999999916
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 69.1322999999993
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.979299999999057
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.40099999999984
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 68.49059999999918
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 31.598100000001068
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 29.214399999998932
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.220899999998437
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.75459999999839
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 37.47110000000066
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.233299999999872
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 26.970400000000154
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 33.38720000000103
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.045900000000984
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.961699999999837
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.827800000000934
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 28.990600000000995
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.613499999999476
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.771600000000035
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.7400000000016
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.35699999999997
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.77049999999872
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.89140000000043
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 27.84269999999742
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.93539999999848
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 16,
+        "ms": 56.10280000000057
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.725399999999354
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.410600000002887
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.445999999999913
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 1,
+        "sql": 10,
+        "ms": 17.216700000000856
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.13430000000153
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.169699999998556
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.36290000000008
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.12709999999788
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.060899999996764
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.654200000000856
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.528000000002066
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.713700000000244
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.22479999999996
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 20.707099999999627
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.65700000000288
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.28770000000077
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.014099999996688
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.05240000000049
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.095799999999144
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 22.323300000000017
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.177999999999884
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 23.564800000000105
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.9945000000007
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 21.366800000003423
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 63.77779999999984
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 34.47429999999804
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 24.502400000001217
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 25.387299999998504
+      },
+      {
+        "stage": "final-prepare",
+        "identities": 2,
+        "sql": 15,
+        "ms": 66.056700000001
+      }
+    ],
+    "stages": {
+      "setup": {
+        "sql": 2,
+        "bytes": 5783,
+        "sqlMs": 1.2916000000000167
+      },
+      "seed": {
+        "sql": 69,
+        "bytes": 325142,
+        "sqlMs": 62.90639999999962
+      },
+      "baseline-prepare": {
+        "sql": 1706,
+        "bytes": 16169289,
+        "sqlMs": 2086.069400000008
+      },
+      "verification": {
+        "sql": 24,
+        "bytes": 559480,
+        "sqlMs": 50.422099999997954
+      },
+      "snapshot": {
+        "sql": 35,
+        "bytes": 14112877,
+        "sqlMs": 2639.5858999999955
+      },
+      "migration": {
+        "sql": 0,
+        "bytes": 0,
+        "sqlMs": 0
+      },
+      "correction": {
+        "sql": 30,
+        "bytes": 827913,
+        "sqlMs": 106.64629999999761
+      },
+      "after-prepare": {
+        "sql": 1731,
+        "bytes": 16654706,
+        "sqlMs": 1966.5790000000125
+      },
+      "replay": {
+        "sql": 20,
+        "bytes": 899085,
+        "sqlMs": 14.2549999999992
+      },
+      "replay-prepare": {
+        "sql": 349,
+        "bytes": 66825,
+        "sqlMs": 118.97089999999662
+      },
+      "rollback": {
+        "sql": 24,
+        "bytes": 607845,
+        "sqlMs": 78.46929999999338
+      },
+      "rollback-prepare": {
+        "sql": 1706,
+        "bytes": 16169436,
+        "sqlMs": 1883.2959000000337
+      },
+      "reapply": {
+        "sql": 30,
+        "bytes": 827913,
+        "sqlMs": 101.27280000000246
+      },
+      "final-prepare": {
+        "sql": 1731,
+        "bytes": 16654812,
+        "sqlMs": 1977.0378999999502
+      }
+    },
+    "migrationMs": 0.8776000000007116,
+    "elapsedMs": 16715.631699999998
+  },
+  "sourceCapture": {
+    "requests": 20,
+    "responseBytes": 655488,
+    "localMetadataLoadsAreNotNetwork": true
+  },
+  "executionBase": "f20811ec5a6f7e61e1d454b2254b103f4c6fdcd7",
+  "artifactHashFormat": "sha256 of UTF-8 repository text normalized to LF",
+  "artifactSha256": {
+    "scripts/player-evidence-pilot.mjs": "467ea57d71fed89d3f033b78576fa90e1809dadebb41e30d14326cbb70bb0fce",
+    "db/migrations/015_player_goalie_evidence.sql": "76f8ced69605968a5737b9e7d452b2651d86c78a5d5c142bc12576c8518e1910",
+    "src/app/player-source-sync.js": "db123df1b527878dc664f6ae43e335ced753060e8cdb3831fb242d053f740126",
+    "src/domain/player-goalie-evidence.js": "736b5b00ba2e7246a03d973a3cec2f9f40da554a44023c8043df5582027f9a43",
+    "src/domain/player-source-evidence.js": "b0b8cf3e2023ddf62170ad58b66e9c5e48ee85a75e218993c1028a1efa6940b4",
+    "src/hms/normalize.js": "f090e056d399b355a19954c6b866621e569e7b5f0cecf465d97b32e2901490b0"
+  }
+}
