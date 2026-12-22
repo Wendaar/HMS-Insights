@@ -7,6 +7,9 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 if(process.env.VERCEL_ENV==='production'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE||'').includes('[hms-short-links-release]')){
  const {migrateShortLinks}=await import('./migrate-short-links.mjs');await migrateShortLinks();
 }
+if(process.env.VERCEL_ENV==='production' && process.env.HMS_EVIDENCE_PHASE){
+ const {runEvidenceRelease}=await import('./player-evidence-release.mjs');await runEvidenceRelease();
+}
 await buildMediaCatalog(root);
 await build({absWorkingDir:root,entryPoints:['src/browser/media-blob-upload.js'],outfile:'public/media-mapping/blob-client.js',bundle:true,platform:'browser',format:'esm',target:['es2020'],minify:true,legalComments:'eof'});
 console.log('Media catalog and direct Blob upload client built.');

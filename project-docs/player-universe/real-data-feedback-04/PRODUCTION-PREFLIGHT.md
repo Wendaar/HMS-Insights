@@ -1,0 +1,13 @@
+# Production build preflight — stopped before mutation
+
+2026-12-22, existing production project, staged deployment `dpl_BTBjp9rcNwrNnBMvxKRFE9keC9Vz`, `--prod --skip-domain`. The new fixed 015 runner reuses the established build hook. Its preflight phase executes read-only repeatable-read transactions; it does not apply the migration. Build inputs contain only the frozen manifest and an ephemeral backup **public** key. The private key remains outside the repository/deployment. No DATABASE_URL was exported and no persistent environment variable was added.
+
+Actual PostgreSQL preflight returned: seven owned finished games, **147 identities, 9,753 career facts, maximum 303 facts per identity**, database `neondb`, role `neondb_owner`, `transaction_read_only=on`, one active and zero blocked sessions. These checks pass the frozen scope/row/pressure limits. Original cases 4/6/10 remain excluded. The owner's later confirmation that Berka played both PHM games is recorded; no automatic allocation was added.
+
+The next SELECT, estimating the encoded size of the consistent private rollback package, reached **statement_timeout=10s**, SQLSTATE **57014**, at 22:28:04 UTC. Execution stopped without retry, timeout increase, DDL, correction, canary or alias assignment. No backup package was emitted, so no migration receipt can be approved. The timeout is a real failed preflight gate; migration must remain blocked.
+
+The current backup SELECT aggregates the affected identities' prepared module/achievement payloads into a single JSON document. The appropriate follow-up is bounded per-table/per-identity backup sizing and extraction with a consistent-snapshot/concurrency protocol, preserving exact recoverability. Do not retry the same large aggregate or remove modules from rollback verification merely to pass. Provider recovery/compute checks also remain outstanding. A build failure blocks promotion but does not substitute for rollback after committed writes.
+
+Local verification: **827/827 tests pass** (`node --test`, 16,182 ms). New tests execute the checksum-pinned function body in PostgreSQL, verify authenticated encrypted-backup round trip and tamper rejection, and deny nonproduction context. Those synthetic backup tests do not establish that the real production package was captured or restored.
+
+No merge or public promotion occurred. The runner's migration phase additionally requires a recent verified-backup/provider-preflight receipt and an unchanged old-function hash. Production DDL/data remain untouched. This checkpoint supersedes earlier access-blocker wording: the existing server-side access works; backup-query boundedness is the current blocker.
