@@ -26,6 +26,6 @@ export async function refreshPlayerGameEvidence(config,{seasonId,gameIds}={},opt
  const next={...resolved,roster:nextRoster,playerEvidenceSource:'verified-source',playerEvidence:evidence,playerMetadataRevision:prepared.revision};
  const updated=await sql.query(`update games set event_snapshot=$4::jsonb where organization_id=$1::uuid and game_id=$2::uuid and event_snapshot=$3::jsonb and event_snapshot is distinct from $4::jsonb returning game_id`,[config.id,g.game_id,JSON.stringify(snapshot),JSON.stringify(next)]);
  if(updated.length)await sql.query('select player_intelligence_refresh_game($1::uuid)',[g.game_id]);
- const metadata=prepared.players.filter(p=>p.portraitUrl).map(p=>({playerId:p.playerId,portraitUrl:p.portraitUrl,source:'hms-public-game'}));if(metadata.length)await options.repository.saveMetadata(config.id,metadata);
- return {processed:1,changed:updated.length,rosterAdded:additions.length,starsKnown:prepared.starsKnown,gameId:g.game_id,playerIds:updated.length?[...new Set([...roster,...prepared.goalies].map(p=>p.id.toLowerCase()))]:[],metadata:metadata.length};
+ const metadata=prepared.players.filter(p=>p.portraitUrl).map(p=>({playerId:p.playerId,portraitUrl:p.portraitUrl,source:'hms-public-game'}));if(metadata.length&&!options.statisticalOnly)await options.repository.saveMetadata(config.id,metadata);
+ return {processed:1,changed:updated.length,rosterAdded:additions.length,starsKnown:prepared.starsKnown,gameId:g.game_id,playerIds:updated.length?[...new Set([...roster,...prepared.goalies].map(p=>p.id.toLowerCase()))]:[],metadata:metadata.length,metadataWritten:options.statisticalOnly?0:metadata.length};
 }
