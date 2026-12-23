@@ -75,7 +75,7 @@ test('existing transactional importer replays/corrects snapshots and CAS cannot 
   const player=analysis.game.playerStats.find(p=>p.goals>0),before=await repo.state(org,player.playerId),count=(await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n;
   await Promise.all([persistAnalysisPostgres(analysis,opts),persistAnalysisPostgres(analysis,opts)]);await repo.drain(org,{limit:50});
   assert.equal((await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n,count);assert.deepEqual((await repo.state(org,player.playerId)).projection.buckets,before.projection.buckets);
-  let raced=false;const raceSql={query:async(t,v)=>{if(!raced&&t.startsWith('update player_intelligence_state set projection')){raced=true;await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);}return sql.query(t,v);}};
+  let raced=false;const raceSql={query:async(t,v)=>{if(!raced&&t.startsWith('with guard as materialized(select st.player_id')){raced=true;await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);}return sql.query(t,v);}};
   await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);
   const worker=playerRepository({sql:raceSql,env:playerTestEnv});assert.equal((await worker.drain(org,{limit:50})).saved,0);
   const dirty=await repo.state(org,player.playerId);assert.notEqual(dirty.generation,dirty.cached_generation);await repo.drain(org,{limit:50});

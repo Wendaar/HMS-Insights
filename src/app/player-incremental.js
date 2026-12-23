@@ -1,6 +1,6 @@
 import {playerRepository} from '../infrastructure/player-intelligence-repository.js';
 import {achievementRepository} from '../infrastructure/player-achievements-repository.js';
-import {organizationConfig} from './organizations.js';
+import {organizationConfig,organizationForId} from './organizations.js';
 import {playerAccessMode} from '../security/player-access.js';
 import {neon} from '@neondatabase/serverless';
 import {createPlayerIntelligence} from './player-intelligence.js';
@@ -8,15 +8,15 @@ import {createPlayerIntelligence} from './player-intelligence.js';
 // generations/leases survive interruption; never called by player reads.
 export async function refreshImportedPlayers(analysis,options={}){
  if(Date.now()>=(options.preparationDeadline??Infinity))return {queued:true};
- const env=options.env??process.env,config=organizationConfig('phm',env),org=analysis.game.organizationId;
+ const env=options.env??process.env,org=analysis.game.organizationId,config=organizationForId(org,env);
  const repository=options.playerRepository??playerRepository(options);
- if(playerAccessMode(env)!=='owner'||org.toLowerCase()!==config.id.toLowerCase())return repository.drain(org,{limit:50});
  const playerIds=[...new Set([...(analysis.game.playerStats??[]),...(analysis.game.goalieStats??[]),...(analysis.game.players??[])].map(p=>p.playerId).filter(Boolean))].slice(0,100);
  if(!playerIds.length)return {processed:0};
+ if(!config||playerAccessMode(env)==='off')return repository.drain(org,{limit:50,playerIds});
  if(repository.saveMetadata&&analysis.game.eventSnapshot?.playerMetadataRevision)await repository.saveMetadata(org,(analysis.game.players??[]).filter(p=>p.playerImageUrl).map(p=>({playerId:p.playerId,portraitUrl:p.playerImageUrl,source:'hms-imported-player'})));
  const statistics=await repository.drain(org,{limit:50,playerIds}),ach=options.achievementRepository??achievementRepository(options),started=Date.now();let prepared=0;
  // At most fifty affected people and fifteen seconds, no organization rebuild.
- for(let i=0;i<Math.min(50,playerIds.length)&&Date.now()-started<12000&&Date.now()+1000<(options.preparationDeadline??Infinity);i+=5){const batch=await ach.drain(org,{playerIds:playerIds.slice(i,i+5),orgCode:'PHM',limit:5,timeBudgetMs:Math.max(1000,Math.min(15000-(Date.now()-started),(options.preparationDeadline??Infinity)-Date.now()))});prepared+=batch.saved;if(batch.results.some(r=>!r.saved))break;}
+ for(let i=0;i<Math.min(50,playerIds.length)&&Date.now()-started<12000&&Date.now()+1000<(options.preparationDeadline??Infinity);i+=5){const batch=await ach.drain(org,{playerIds:playerIds.slice(i,i+5),orgCode:config.code,limit:5,timeBudgetMs:Math.max(1000,Math.min(15000-(Date.now()-started),(options.preparationDeadline??Infinity)-Date.now()))});prepared+=batch.saved;if(batch.results.some(r=>!r.saved))break;}
  return {statistics,achievements:prepared};
 }
 export async function dailyPlayerPreparation(options={}){

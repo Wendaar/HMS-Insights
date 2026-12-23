@@ -13,8 +13,8 @@ export function achievementRepository({env=process.env,sql,loadAwardAssignments}
  const api={
   async read(org,player,scope,{preview=false}={}){
    return (await query(`select s.generation,coalesce(p.public,false) as public,
-    case when s.generation=a.generation and j.source_generation=a.source_generation and a.model_version=$5 then a.projection else null end as projection,
-    a.prepared_at from player_intelligence_state s
+    case when s.generation=a.generation and j.source_generation=a.source_generation then a.projection else null end as projection,
+    a.model_version is distinct from $5 as stale,a.prepared_at from player_intelligence_state s
     left join player_intelligence_publications p on p.organization_id=s.organization_id and p.player_id=s.player_id and p.namespace=$4
     left join player_achievement_jobs j on j.organization_id=s.organization_id and j.player_id=s.player_id
     left join player_achievement_projections a on a.organization_id=s.organization_id and a.player_id=s.player_id and a.scope_key=$3

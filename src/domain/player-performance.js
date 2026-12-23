@@ -1,9 +1,10 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
 import {verifiedGameStars} from './player-source-evidence.js';
 import {calculateHockey,hockeyModules} from './player-hockey.js';
 import {playerScope,scopeKey,dimensions,validCount} from './player-intelligence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const performanceVersion='player-performance-feedback-01.1';
+export const performanceVersion='player-performance-recorded-v2';
 export const performanceModules=[...hockeyModules,'form','milestones','records','development','fair-play','opponents'];
 export const metricLadders={appearances:[5,10,15,20,25,30,40,50,75,100,125,150,200,250,300,400,500,750,1000],goals:[1,5,10,15,20,25,30,40,50,75,100,150,200],assists:[1,5,10,20,30,40,50,75,100,150],points:[1,5,10,20,25,30,40,50,75,100,150,200,250],wins:[1,5,10,15,20,25,30,40,50,75,100],stars:[1,3,5,10,15,20,25,50],saves:[25,50,100,200,300,400,500,750,1000],shutouts:[1,3,5,10,15,20],clean:[5,10,15,20,25,30,50]};
 export function nextMilestone(value,metric){
@@ -15,7 +16,7 @@ const sum=(a,key)=>a.reduce((n,g)=>n+(g[key]??0),0),known=(a,key)=>a.filter(g=>g
 const count=value=>typeof value==='number'||typeof value==='string'&&value.trim()?validCount(value):null;
 export function chronologicalStreak(games,predicate){let current=0,best=0,start=null,end=null,occurrences=0,segments=[];const finish=()=>{if(current>best){best=current;occurrences=0;segments=[];}if(current&&current===best){occurrences++;if(segments.length<3)segments.push({firstGameId:start,lastGameId:end});}};for(const g of games){if(predicate(g)===true){if(!current)start=g.gameId;current++;end=g.gameId;}else{finish();current=0;}}finish();return {current,best,firstGameId:segments[0]?.firstGameId??null,lastGameId:segments[0]?.lastGameId??null,occurrences,segments};}
 function normalized(row){
- const f=row.fact,e=f.evidence??{},verified=['verified-source','synthetic-acceptance'].includes(e.source),goalie=row.role==='goalie';
+ const f=recordedPlayerFact(row.fact,row.role),e=f.evidence??{},verified=['verified-source','synthetic-acceptance'].includes(e.source),goalie=row.role==='goalie';
  const shots=count(f.saves)!==null&&count(f.ga)!==null;
  const g={gameId:row.game_id,date:String(row.played_on).slice(0,10),startedAt:String(row.started_at??row.played_on),role:row.role,seasonId:row.season_id,season:String(f.season??''),teamId:row.team_id,opponentId:isGameId(f.opponentId)?f.opponentId.toLowerCase():null,opponent:String(f.opponent??'').slice(0,160),opponentLogoUrl:sportingImage(f.opponentLogoUrl),result:['WIN','DRAW','LOSS'].includes(f.result)?f.result:null,reportUrl:f.reportVerified===true?'/game-center/'+row.game_id:null,appearance:1,goals:goalie?null:count(f.goals),assists:goalie?null:count(f.assists),pim:count(f.pim),saves:count(f.saves),ga:count(f.ga),stars:verifiedGameStars(e),shutouts:count(f.ga)!==null?Number(count(f.ga)===0):null,toi:verified&&e.timeOnIceVerified===true&&count(e.toiSeconds)>0?Number(e.toiSeconds):null,shots:shots?Number(f.saves)+Number(f.ga):null};
  g.points=g.goals!==null&&g.assists!==null?g.goals+g.assists:null;g.wins=g.result===null?null:Number(g.result==='WIN');g.savePercentage=shots&&g.shots>0?100*g.saves/g.shots:null;g.gaa=g.toi!==null&&g.ga!==null?g.ga*3600/g.toi:null;return g;

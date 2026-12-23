@@ -1,3 +1,4 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
 import {verifiedGoalieFact} from './player-goalie-evidence.js';
 import {reviewedVenue,venueRegistryVersion} from './venue-registry.js';
 import {sportingImage} from '../../public/game-report-media.js';
@@ -17,7 +18,7 @@ export function calculateHockey(rows,scope){
  const buckets=Object.fromEntries(['ALL',...situations].map(s=>[s,{events:0,origin:Object.fromEntries(SHOT_ZONES.map(z=>[z.code,0])),target:Object.fromEntries(NET_ZONES.map(z=>[z.code,0]))}]));
  for(const r of rows){
   if(seenGames.has(r.game_id))throw new Error('Duplicate canonical hockey game');seenGames.add(r.game_id);
-  const f=r.fact??{},snapshot=r.event_snapshot??{},appearance=true;
+  const f=recordedPlayerFact(r.fact,r.role),snapshot=r.event_snapshot??{},appearance=true;
   if(appearance)eligibleGames++;
   const stats={goals:number(f.goals),assists:number(f.assists),points:number(f.goals)!==null&&number(f.assists)!==null?f.goals+f.assists:null,saves:goalie?number(f.saves):null,ga:goalie&&appearance?number(f.ga):null};
   const venueId=isGameId(r.venue_id)?r.venue_id.toLowerCase():null;

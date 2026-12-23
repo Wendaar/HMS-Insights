@@ -1,7 +1,8 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
 import {verifiedGameStars} from './player-source-evidence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const playerModelVersion='player-intelligence-v1.1';
+export const playerModelVersion='player-intelligence-recorded-v2';
 export const dimensions=['competitionId','seasonId','groupId','phaseId','teamId'];
 const text=v=>typeof v==='string'?v.slice(0,200):'';
 export const validCount=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
@@ -20,7 +21,7 @@ export function aggregatePlayerFacts(rows){
  const buckets=new Map(),seen=new Set();let identity=null;
  for(const row of rows){
   const key=row.game_id+'|'+row.role;if(seen.has(key))throw new Error('Duplicate canonical contribution');seen.add(key);
-  const f=row.fact,scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
+  const f=recordedPlayerFact(row.fact,row.role),scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
   const bucketKey=JSON.stringify({...scope,role:row.role});
   let b=buckets.get(bucketKey);
   if(!b){b={...scope,role:row.role,competition:text(f.competition),season:text(f.season),group:text(f.group),phase:text(f.phase),team:text(f.team),teamLogoUrl:sportingImage(f.teamLogoUrl),color:/^#[\da-f]{6}$/i.test(f.color??'')?f.color:null,games:0,counts:{},known:{},firstDate:null,lastDate:null};buckets.set(bucketKey,b);}
@@ -66,5 +67,5 @@ export function profileProjection(cube,scope,{playerId,organisationId,generation
  const breakdown=buckets.slice(breakdownOffset,breakdownOffset+10).map(b=>({...Object.fromEntries([...dimensions,'competition','season','group','phase','team','teamLogoUrl'].map(k=>[k,b[k]])),overview:playerOverview([b],scope.role)}));
  const teamBuckets=cube.buckets.filter(b=>matchesScope(b,{...scope,teamId:undefined})&&dimensions.every(k=>!contextConstraints[k]||b[k]===contextConstraints[k]));
  const teams=[...new Map(teamBuckets.sort((a,b)=>a.lastDate.localeCompare(b.lastDate)).map(b=>[b.teamId,{teamId:b.teamId,name:b.team,logoUrl:b.teamLogoUrl,color:b.color}])).values()].sort((a,b)=>Number(b.teamId===identity?.teamId)-Number(a.teamId===identity?.teamId));
- return {teams:teams.slice(0,50),teamsTruncated:teams.length>50,schemaVersion:1,modelVersion:playerModelVersion,identity:{...identity,playerId,portraitUrl:portraitAllowed?(cube.metadata&&Object.hasOwn(cube.metadata,'portraitUrl')?cube.metadata.portraitUrl:identity?.portraitUrl):null},scope:{...scope,organisationId},generation:Number(generation),policyRevision:Number(policyRevision),overview,contexts:contexts.slice(0,25),contextsNextOffset:contexts.length>25?25:null,breakdown,breakdownNextOffset:buckets.length>breakdownOffset+10?breakdownOffset+10:null,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,usable:buckets.reduce((n,b)=>n+(b.usable??0),0),excluded:(overview.appearances.value??0)-buckets.reduce((n,b)=>n+(b.usable??0),0),basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'overview',state:'known'},{id:'breakdown',state:'known'},{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
+ return {teams:teams.slice(0,50),teamsTruncated:teams.length>50,schemaVersion:1,modelVersion:playerModelVersion,identity:{...identity,playerId,portraitUrl:portraitAllowed?(cube.metadata&&Object.hasOwn(cube.metadata,'portraitUrl')?cube.metadata.portraitUrl:identity?.portraitUrl):null},scope:{...scope,organisationId},generation:Number(generation),sourceGeneration:Number(cube.sourceGeneration??0),policyRevision:Number(policyRevision),overview,contexts:contexts.slice(0,25),contextsNextOffset:contexts.length>25?25:null,breakdown,breakdownNextOffset:buckets.length>breakdownOffset+10?breakdownOffset+10:null,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,usable:buckets.reduce((n,b)=>n+(b.usable??0),0),excluded:(overview.appearances.value??0)-buckets.reduce((n,b)=>n+(b.usable??0),0),basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'overview',state:'known'},{id:'breakdown',state:'known'},{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
 }

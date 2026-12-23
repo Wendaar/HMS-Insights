@@ -1,0 +1,172 @@
+{
+  "inventory": {
+    "at": "2026-12-23T11:34:12.904Z",
+    "readOnly": true,
+    "active": 1,
+    "blocked": 0,
+    "databaseBytes": 3130171392,
+    "organizations": [
+      {
+        "code": "EUCHL",
+        "profiles": 79,
+        "currentRecordedConvention": 0,
+        "games": 3,
+        "facts": 129,
+        "seasons": [
+          {
+            "season": "2026-2027",
+            "games": 2,
+            "knownMissingStarOrPenaltySources": 0
+          },
+          {
+            "season": "2026-2027",
+            "games": 1,
+            "knownMissingStarOrPenaltySources": 1
+          }
+        ],
+        "moduleProjections": 1700,
+        "achievementProjections": 0
+      },
+      {
+        "code": "BNHLH",
+        "profiles": 346,
+        "currentRecordedConvention": 0,
+        "games": 25,
+        "facts": 589,
+        "seasons": [
+          {
+            "season": "2026-2027",
+            "games": 25,
+            "knownMissingStarOrPenaltySources": 0
+          }
+        ],
+        "moduleProjections": 6670,
+        "achievementProjections": 0
+      },
+      {
+        "code": "PHM",
+        "profiles": 2693,
+        "currentRecordedConvention": 0,
+        "games": 3137,
+        "facts": 79642,
+        "seasons": [
+          {
+            "season": "2022-2023",
+            "games": 494,
+            "knownMissingStarOrPenaltySources": 8
+          },
+          {
+            "season": "2024-2025",
+            "games": 746,
+            "knownMissingStarOrPenaltySources": 746
+          },
+          {
+            "season": "2023-2024",
+            "games": 677,
+            "knownMissingStarOrPenaltySources": 9
+          },
+          {
+            "season": "2025-2026",
+            "games": 817,
+            "knownMissingStarOrPenaltySources": 816
+          },
+          {
+            "season": "2026-2027",
+            "games": 401,
+            "knownMissingStarOrPenaltySources": 310
+          },
+          {
+            "season": "2026-2027",
+            "games": 2,
+            "knownMissingStarOrPenaltySources": 1
+          }
+        ],
+        "moduleProjections": 171421,
+        "achievementProjections": 83803
+      }
+    ],
+    "totalProfiles": 3118,
+    "totalGames": 3165,
+    "note": "Source counts are a lower bound before the additional missing-lineup completeness predicate; planned source cap covers all existing games."
+  },
+  "pilot": {
+    "environment": "isolated PGlite, actual source game/report fixtures, actual shared repositories and application APIs; sampled histories only",
+    "games": 10,
+    "organizations": [
+      {
+        "org": "PHM",
+        "games": 8,
+        "profiles": 178,
+        "roles": 178,
+        "assertions": 178,
+        "sourceExceptions": 0
+      },
+      {
+        "org": "EUCHL",
+        "games": 1,
+        "profiles": 50,
+        "roles": 50,
+        "assertions": 50,
+        "sourceExceptions": 0
+      },
+      {
+        "org": "BNHLH",
+        "games": 1,
+        "profiles": 21,
+        "roles": 21,
+        "assertions": 21,
+        "sourceExceptions": 0
+      }
+    ],
+    "sourceReads": 10,
+    "factsBefore": 279,
+    "factsAfter": 282,
+    "metrics": {
+      "queries": 2826,
+      "bytes": 18699283,
+      "upstream": 0,
+      "maxBatchBytes": 334217,
+      "maxBatchQueries": 11
+    },
+    "networkRequests": 5,
+    "networkBytes": 208136,
+    "productionWrites": 0
+  },
+  "deepPreparation": [
+    {
+      "case": "hadrbolec",
+      "metrics": {
+        "queries": 14,
+        "bytes": 3486902,
+        "sqlMs": 154.57149999999956
+      }
+    },
+    {
+      "case": "urban",
+      "metrics": {
+        "queries": 14,
+        "bytes": 1008601,
+        "sqlMs": 46.39050000000043
+      }
+    }
+  ],
+  "browser": {
+    "environment": "isolated real-source replay, shared production calculations/renderers; no production writes",
+    "checks": [
+      {
+        "width": 1280,
+        "viewport": 1280,
+        "document": 1280
+      },
+      {
+        "width": 390,
+        "viewport": 390,
+        "document": 390
+      }
+    ],
+    "errors": []
+  },
+  "tests": 846,
+  "productionWrites": 0,
+  "productionPromotion": false
+}

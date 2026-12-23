@@ -1,10 +1,11 @@
+import {recordedPlayerFact} from '../domain/player-recorded-fact.js';
 import {verifiedGameStars} from '../domain/player-source-evidence.js';
 import {achievementService} from './player-achievements.js';
 import {sportingImage} from '../../public/game-report-media.js';
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {organizationConfig} from './organizations.js';
 import {playerRepository} from '../infrastructure/player-intelligence-repository.js';
-import {playerScope,scopeKey,profileProjection,validCount,dimensions} from '../domain/player-intelligence.js';
+import {playerScope,scopeKey,profileProjection,validCount,dimensions,playerModelVersion} from '../domain/player-intelligence.js';
 import {isGameId} from '../domain/game-summary.js';
 import {officialPlayers,rankLeaders} from '../../public/widgets/statistics.js';
 import {pointRanks} from '../domain/player-rankings.js';
@@ -48,7 +49,7 @@ export function createPlayerIntelligence(options={}){
   if(!state||!preview&&!state.public)throw new PlayerError(404,'Player is not published.');
   if(Number(state.generation)!==Number(state.cached_generation))throw new PlayerError(503,'Profile is being refreshed.');
   if(!state.projection?.identity)throw new PlayerError(404,'No recorded player history.');
-  const scope=playerScope({...input,role:input.role??(state.projection.buckets.some(b=>b.role==='skater')?'skater':'goalie')}),context={playerId,organisationId:config.id.toLowerCase(),generation:Number(state.generation),policyRevision:Number(state.policy_revision),portraitAllowed:state.portrait_allowed,aggregatedAt:iso(state.aggregated_at)};
+  const scope=playerScope({...input,role:input.role??(state.projection.buckets.some(b=>b.role==='skater')?'skater':'goalie')}),context={playerId,organisationId:config.id.toLowerCase(),generation:Number(state.generation),policyRevision:Number(state.policy_revision),portraitAllowed:state.portrait_allowed,aggregatedAt:iso(state.aggregated_at),dirty:state.projection.modelVersion!==playerModelVersion||Number(state.projection.sourceGeneration??0)!==Number(state.current_source_generation??0)};
   const profile=profileProjection(state.projection,scope,{...context,contextConstraints:input._widget?.scope});
   return {config,state,scope,profile,playerId};
  }
@@ -94,7 +95,7 @@ export function createPlayerIntelligence(options={}){
      modules[id]={...cache.opponents,items:all.slice(offset,offset+limit).map(tied),favourites:best.map(tied),toughest:tough.map(tied),automatic,smallSample:minimum<3,minimumGames:minimum,nextOffset:all.length>offset+limit?offset+limit:null,frequent:all.slice(0,3),teamResults:all.filter(p=>p.resultKnown>=minimum).sort((a,b)=>b.winPercentage-a.winPercentage||a.opponentId.localeCompare(b.opponentId)).slice(0,3)};
     }else modules[id]=cache[id];
    }
-   const result={schemaVersion:2,modelVersion:performanceVersion,generation:profile.generation,policyRevision:profile.policyRevision,scope,coverage:cache.coverage,modules};if(Buffer.byteLength(JSON.stringify(result))>60000)throw new PlayerError(503,'Module payload bound');return result;
+   const result={schemaVersion:2,modelVersion:performanceVersion,generation:profile.generation,policyRevision:profile.policyRevision,scope,coverage:cache.coverage,sourceGeneration:Number(cache.sourceGeneration??0),freshness:{stale:profile.freshness.stale||cache.ruleVersion!==performanceVersion},modules};if(Buffer.byteLength(JSON.stringify(result))>60000)throw new PlayerError(503,'Module payload bound');return result;
   },
   async encounters(org,input,policy){return this.games(org,input,policy);},
   async search(org,input,{preview=false,owner=false}={}){
@@ -108,14 +109,14 @@ export function createPlayerIntelligence(options={}){
    if(input._widget?.playerSelection.mode!=='search')throw new TypeError('Directory context required');const config=orgConfig(org),offset=Number(input.offset??0),limit=Number(input.limit??100);if(!Number.isInteger(offset)||offset<0||offset>3000||!Number.isInteger(limit)||limit<1||limit>100)throw new TypeError('Directory bounds');const scope=playerScope(input);if(!input.role)delete scope.role;const rows=await repository.directoryContexts(config.id,scope,{offset,limit,seasonIds:input._siteSeasonIds??null,manage:owner&&preview&&playerAccessMode(env)==='owner'});return {schemaVersion:1,items:rows.slice(0,limit),nextOffset:rows.length>limit&&offset+limit<=3000?offset+limit:null,truncated:rows.length>limit&&offset+limit>3000};
   },
   async games(org,input,{preview=false}={}){
-   const {config,scope,profile,playerId}=await resolve(org,input,preview),limit=Number(input.limit??20);
+   const {config,state,scope,profile,playerId}=await resolve(org,input,preview),limit=Number(input.limit??20);
    if(!Number.isInteger(limit)||limit<1||limit>50)throw new TypeError('Invalid page');
    const venueId=input.venueId?.toLowerCase();if(venueId&&(!isGameId(venueId)||input._widget&&!input._widget.modules.includes('hockey-world')))throw new TypeError('Venue context');
    const opponentId=input.opponentId?.toLowerCase();if(opponentId&&!isGameId(opponentId)||input._widget&&opponentId&&!input._widget.modules.includes('opponents')||input._widget&&input.recordId&&!input._widget.modules.includes('records'))throw new TypeError('Encounter context');
    let recordMetric=null,recordValue=null;if(input.recordId){const keys={'max-goals':'goals','max-assists':'assists','max-points':'points','max-saves':'saves'};recordMetric=keys[input.recordId];if(!recordMetric)throw new TypeError('Record');const cache=await repository.modules(config.id,playerId,scopeKey(scope),profile.generation);recordValue=cache?.records.items.find(r=>r.id===input.recordId)?.value;if(recordValue===null||recordValue===undefined)throw new TypeError('Unavailable record');}
-   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,profile.policyRevision,opponentId??null,input.recordId??null,venueId??null]));
-   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit);
-   return {schemaVersion:1,generation:profile.generation,items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,opponentLogoUrl:sportingImage(r.fact.opponentLogoUrl),score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,points:r.fact.goals!=null&&r.fact.assists!=null?r.fact.goals+r.fact.assists:null,stars:verifiedGameStars(r.fact.evidence),saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
+   const codec=cursorCodec(config,JSON.stringify([config.id,playerId,scopeKey(scope),profile.generation,Number(state.current_source_generation??0),profile.policyRevision,opponentId??null,input.recordId??null,venueId??null]));
+   const rows=await repository.games(config.id,playerId,scope,{limit,last:input.cursor?codec.decode(input.cursor):null,opponentId,recordMetric,recordValue,venueId}),items=rows.slice(0,limit).map(r=>({...r,fact:recordedPlayerFact(r.fact,scope.role)}));
+   return {schemaVersion:1,generation:profile.generation,sourceGeneration:Number(state.current_source_generation??0),items:items.map(r=>({gameId:r.game_id,date:r.played_on,team:r.fact.team,opponent:r.fact.opponent,opponentLogoUrl:sportingImage(r.fact.opponentLogoUrl),score:r.fact.score,result:r.fact.result,goals:r.fact.goals??null,assists:r.fact.assists??null,pim:r.fact.pim??null,points:r.fact.goals!=null&&r.fact.assists!=null?r.fact.goals+r.fact.assists:null,stars:verifiedGameStars(r.fact.evidence),saves:r.fact.saves??null,ga:r.fact.ga??null,reportUrl:r.fact.reportVerified===false?null:'/game-center/'+r.game_id})),nextCursor:rows.length>limit?codec.encode([items.at(-1).played_on,items.at(-1).started_at,items.at(-1).game_id]):null};
   },
   async rankings(org,input,{preview=false,_resolved=null}={}){
    const {config,scope,playerId}=_resolved??await resolve(org,input,preview);

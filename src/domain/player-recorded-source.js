@@ -1,3 +1,4 @@
+import {recordedPlayerFact,recordedSourceVersion} from './player-recorded-fact.js';
 import {sourcePlayerEvidence,sourceLineupGoalieRole} from './player-source-evidence.js';
 import {isGameId} from './game-summary.js';
 const same=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase();
@@ -16,7 +17,7 @@ export function recordedPlayerSourceFact(game,raw,row){
  const roster=(raw?.Lineups??[]).filter(p=>!p.isDeleted).map(p=>({id:p.playerId??p.Player?.playerId,teamId:p.teamId,isGoalie:sourceLineupGoalieRole(p)}));
  const prepared=sourcePlayerEvidence(game,raw,roster),p=roster.find(p=>same(p.id,row.player_id)&&same(p.teamId,row.team_id));
  if(!p||p.isGoalie!==null&&p.isGoalie!==(row.role==='goalie'))throw new TypeError('Source player role/team mismatch');
- const fact={...row.fact},e={...fact.evidence,source:'verified-source',...prepared.evidence[row.player_id.toLowerCase()]};
+ let fact={...row.fact};delete fact.recordedSourceRevision;const e={...fact.evidence,source:'verified-source',...prepared.evidence[row.player_id.toLowerCase()]};
  if(!Array.isArray(raw.GameEvents)||raw.GameEvents.length>10000)throw new TypeError('Source event bound');
  const events=raw.GameEvents.filter(e=>!e.isDeleted);
  const penalties=events.filter(e=>e.entity==='GameEventPenalty'&&same(e.penalizedPlayerId??e.PenalizedPlayer?.playerId,row.player_id));
@@ -29,12 +30,28 @@ export function recordedPlayerSourceFact(game,raw,row){
   const keeperId=e=>e.savedByPlayerId??e.SavedByPlayer?.playerId;
   const allowedId=e=>e.allowedByPlayerId??e.AllowedByPlayer?.playerId;
   const ownedKeeper=id=>isGameId(id)&&roster.some(p=>same(p.id,id)&&same(p.teamId,row.team_id)&&p.isGoalie!==false);
-  const ownEvents=saves.some(e=>same(keeperId(e),row.player_id))||goals.some(e=>same(allowedId(e),row.player_id));
-  const individualSaves=ownEvents&&saves.length>0&&(teamSaves===null||teamSaves===saves.length)&&saves.every(e=>ownedKeeper(keeperId(e)));
-  const individualGA=ownEvents&&teamGA!==null&&goals.length===teamGA&&goals.every(e=>ownedKeeper(allowedId(e)));
-  fact.saves=individualSaves?saves.filter(e=>same(keeperId(e),row.player_id)).length:teamSaves??count(fact.saves);
-  fact.ga=individualGA?goals.filter(e=>same(allowedId(e),row.player_id)).length:teamGA;
-  fact.goalieStatisticsBasis={saves:individualSaves?'individual-events':'team-lineup-fallback',ga:individualGA?'individual-events':'team-lineup-fallback'};
+  fact=recordedPlayerFact({...fact,recordedContext:{teamGA,teamSaves,savesKnown:teamSaves===null||teamSaves===saves.length,goalsKnown:true,ownSaves:saves.filter(e=>same(keeperId(e),row.player_id)).length,ownGA:goals.filter(e=>same(allowedId(e),row.player_id)).length,saveEvents:saves.length,namedSaves:saves.filter(e=>ownedKeeper(keeperId(e))).length,goalEvents:goals.length,namedGA:goals.filter(e=>ownedKeeper(allowedId(e))).length}},row.role);
+
  }
- fact.evidence=e;fact.recordedSourceRevision='hms-recorded-player-v1';return fact;
+ if(row.role==='skater'){
+  const goals=events.filter(e=>e.entity==='GameEventGoal'),teamId=e=>e.scoredByTeamId??e.ScoredByTeam?.teamId;
+  if(goals.filter(e=>same(teamId(e),game.homeTeamId)).length===game.homeScore&&goals.filter(e=>same(teamId(e),game.awayTeamId)).length===game.awayScore&&goals.every(e=>[game.homeTeamId,game.awayTeamId].some(t=>same(t,teamId(e))))){
+   fact.goals=goals.filter(e=>same(teamId(e),row.team_id)&&same(e.scoredByPlayerId??e.ScoredByPlayer?.playerId,row.player_id)).length;
+   fact.assists=goals.filter(e=>same(teamId(e),row.team_id)&&[e.assistedBy1PlayerId??e.AssistedBy1Player?.playerId,e.assistedBy2PlayerId??e.AssistedBy2Player?.playerId].some(id=>same(id,row.player_id))).length;
+  }
+ }
+ fact.result=game.homeScore===game.awayScore?'DRAW':same(row.team_id,game.homeTeamId)?game.homeScore>game.awayScore?'WIN':'LOSS':game.awayScore>game.homeScore?'WIN':'LOSS';
+ fact.evidence=e;fact.recordedSourceRevision=recordedSourceVersion;return fact;
+}
+
+// Reuse already fetched, identity-bound metadata during ordinary ingestion.
+export function attachRecordedGameFacts(game,raw){
+ if(!raw)return game;
+ const players={};for(const p of game.eventSnapshot.roster??[]){
+  const role=p.isGoalie?'goalie':'skater',s=(role==='goalie'?game.goalieStats:game.playerStats)?.find(s=>same(s.playerId,p.id));
+  try{players[p.id.toLowerCase()+'|'+role]=recordedPlayerSourceFact(game,raw,{player_id:p.id.toLowerCase(),team_id:p.teamId.toLowerCase(),role,fact:role==='goalie'?{saves:s?.saves??null,ga:s?.goalsAgainst??null,pim:null}:{goals:s?.goals??null,assists:s?.assists??null,pim:s?.pim??null}});}catch{/* Optional source failure cannot erase recorded metrics. */}
+ }
+ if(!Object.keys(players).length)return game;game.eventSnapshot.recordedPlayerFacts=players;if((raw.Lineups??[]).filter(p=>!p.isDeleted).every(p=>(game.eventSnapshot.roster??[]).some(r=>same(r.id,p.playerId??p.Player?.playerId)&&same(r.teamId,p.teamId))))game.eventSnapshot.recordedLineupRevision=recordedSourceVersion;
+ game.eventSnapshot.recordedTeamTotals={homeSaves:count(raw.HomeTeamSaves),awaySaves:count(raw.AwayTeamSaves)};
+ return game;
 }

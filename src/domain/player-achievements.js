@@ -1,3 +1,4 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
 import {verifiedGameStars} from './player-source-evidence.js';
 import {achievementCatalog,achievementVersion} from '../../public/players/achievement-catalog.js';
 import {calculatePerformance} from './player-performance.js';
@@ -25,7 +26,7 @@ function occurrence(r,id,value,source='computed-game'){
 export function achievementOccurrences(rows){
  const out=new Map(),first=new Set();
  for(const r of [...rows].sort((a,b)=>date(a.played_on).localeCompare(date(b.played_on))||a.game_id.localeCompare(b.game_id))){
-  const f=r.fact,e=f.evidence??{},goalie=r.role==='goalie';
+  const f=recordedPlayerFact(r.fact,r.role),e=f.evidence??{},goalie=r.role==='goalie';
   const add=(id,v,source)=>{const o=occurrence(r,id,v,source);out.set(o.key,o);};
   if(!first.has(r.role)){add('FIRST_RECORDED_APPEARANCE',1);first.add(r.role);}
   if(!goalie&&known(f.goals)&&f.goals>0&&!first.has('goal')){add('FIRST_RECORDED_GOAL',1);first.add('goal');}
@@ -50,7 +51,7 @@ function family(def,value,{current=null,basis='recorded-history',knownGames=0,to
 export function prepareAchievements(rows,{sources=[],sourceStates={awards:'unavailable',allstars:'prepared'}}={}){
  if(rows.length>20000)throw new RangeError('Achievement history bound');const occurrences=achievementOccurrences(rows),projections=[];
  for(const {key,scope}of achievementScopes(rows)){
-  const selected=rows.filter(r=>matchesScope(bucket(r),scope)),goalie=scope.role==='goalie';
+  const selected=rows.filter(r=>matchesScope(bucket(r),scope)).map(r=>({...r,fact:recordedPlayerFact(r.fact,r.role)})),goalie=scope.role==='goalie';
   const perf=calculatePerformance(selected,scope);
   const families=achievementCatalog.filter(d=>d.levels&&d.roles.includes(scope.role)).map(d=>{
    const m=perf.milestones.items.find(m=>m.metric===d.id);let value=m?.value??null,current=null,basis=m?.basis??'recorded-history',knownGames=m?.known??0;

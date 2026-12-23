@@ -1,61 +1,52 @@
-# Real Data Feedback 05 — recorded goalie statistics
+# Real Data Feedback 05 — systemic recorded statistics
 
-Owner feedback after production PR119 supersedes its strict participation requirement for Player Universe reporting. This increment preserves the current design, routes, organisation isolation and shared Player Intelligence/Achievement Engine. Implementation and isolated real-data replay are complete; this document does not claim a new production deployment.
+The approved [system request](SYSTEM-REQUEST.md) supersedes the earlier two-person rollout proposal. **Scope is every affected profile, organisation and season.** Hadrbolec and Urban are regression examples, not a population allowlist. PR120 extends the existing Player Intelligence and Achievement Engine; design, routes, publication/portrait permissions and organisation boundaries remain unchanged.
 
-## Reporting convention
+## Status
 
-- An existing lineup contribution counts as one appearance, including a listed backup. The UI says **Starty**, not **Ověřené starty**.
-- Recorded saves, GA and penalties do not require the newer optional event-proof envelope. Save percentage is 100 × saves / (saves + GA), using recorded totals; a zero denominator remains unavailable.
-- A Game Star in the source adds one. An explicit empty GameStars list means zero. A missing field is not fabricated as zero.
-- Owner explicitly accepted team totals for **both** listed goalies when individual attribution is missing. Complete individual event assignments take priority. Source-refreshed facts retain `goalieStatisticsBasis` so this convention can later be corrected without losing its provenance.
-- Fair Play, form, records, milestone paths and Trophy Room use the same recorded contributions. Time on ice is still not invented. Goal-location maps retain their separate explicit-attribution rule; no positions are invented.
+Implemented and isolated-validated: shared reporting policy; normal-ingestion mapping; detection and preparation of old models; resumable source-per-game repair; source-bound missing-lineup recovery; atomic overview/module publication; per-page backups and guarded rollback. **No production data repair or public release promotion has been performed for PR120.** The only hosted operation was read-only inventory on protected unaliased builds.
 
-## Confirmed defects
+Production write activation was rejected by automatic approval review because a production build hook capable of system-wide database repair needs the owner's system-release approval. No such write hook was added, no alternate execution was attempted, and no cron was added to bypass the gate. The approved-scope production activation wrapper remains pending that approval. Existing protected worker operations and their isolated end-to-end execution are implemented; the [whole-system rollout](SYSTEM-ROLLOUT.md) specifies their use and limits.
 
-The profile cube could predate PR119 while the current game-log mapper applied its new proof filter immediately. Ales Hadrbolec therefore showed 4,672 saves and 820 GA in the overview but unavailable appearances, save percentage and log values. His stored cube reported `stale:false` despite not having been rebuilt under the stricter interpretation. Optional proof metadata had become a gate hiding existing data.
+## Root causes and correction
 
-Historical GA could also be stored as zero because conceded events did not name the goalie. The bounded log/preparation join now uses the defending team's final score unless an individual source contribution is available. Goalie PIM is recovered from the player's canonical penalty events, independently of saves or participation proof. Missing Stars on previously imported games require source metadata correction, not a rendering substitute.
+- Optional, newer goalie event-proof fields incorrectly became display/aggregation gates for recorded statistics. Old cubes and current log mapping could consequently disagree. Reporting now counts one lineup contribution as one appearance, without an additional proof requirement.
+- Historical GA could be a technical zero because goals lacked goalie IDs. A single shared reporting mapper now uses individual event counts where available, otherwise defending-team totals. By explicit owner instruction the fallback applies to **both** listed goalies. Positive recorded saves survive a sparse historical timeline.
+- Goalie PIM was incorrectly gated by participation or save evidence. Penalty processing now follows the player's actual penalties, preserving fractional minutes and known zeros independently.
+- Stars were missing from earlier imported/prepared contributions. Real GameStars awards add one; explicit source absence adds zero. Missing source fields are not fabricated as zeros. One revision-bound sporting cache serves every player in a game; raw source responses are not stored in it.
+- Generation equality alone did not identify obsolete calculations. Overview, performance and achievement model versions now change; preparation checks the model plus source generation. Legacy compatible caches remain readable with stale status during the controlled upgrade.
+- A profile and its modules were written separately. Their replacement is now one guarded PostgreSQL statement, including model/source generation checks and obsolete-scope cleanup. Concurrent changes cannot publish half-updated modules.
+- Post-import preparation had PHM-specific handling. Configured organisations now reuse the same affected-player statistics and achievement preparation with their own organisation code. No access grants are expanded.
 
-## Actual source comparison and isolated replay
+`recordedPlayerFact` is shared by overview aggregation, performance, achievements, hockey summaries and paged logs. Both ordinary ingestion and the operator source adapter use it. The SQL context contains compact counts, not another analytics engine. Save percentage is 100 × summed saves / (summed saves + summed GA); zero denominator stays unavailable. Form, W/D/L, shutouts, records, Fair Play, milestone paths, Trophy Room and arena visits follow the same recorded contributions. Positions still require actual attributed source events; team-count fallback never creates fictional goal locations or TOI.
 
-The replay covers only the two reported people: 183 existing Hadrbolec goalie contributions and 51 Urban skater contributions in 2024–2025. Public source payloads were cached privately; no production SQL, writes, imports or prior seven-game corrections were performed in this increment. Shared production aggregation, application module selection and renderers were exercised with these facts in isolation. Context identifiers used solely by the local renderer fixture are generated test identifiers, not a production database restoration.
+## Whole-system inventory
 
-| Check | Production observation | Source-backed isolated result |
-| --- | --- | --- |
-| Hadrbolec career appearances | unavailable verified appearances; 183 lineup records | 183 appearances |
-| Hadrbolec career SV / GA / SV% | 4,672 / 820 / unavailable | 4,717 / 1,162 / 80.2347338% under the approved team fallback |
-| Hadrbolec career Stars | 2 from 101/183 covered contributions | 4 from 183/183 covered source game lists |
-| Hadrbolec 2026–2027 PIM | unavailable | 1.75, one penalty on 20 December |
-| Hadrbolec 20 December log | SV / GA / PIM hidden | 27 / 9 / 1.75, SV% 75% |
-| Urban 2024–2025 Stars | unavailable in affected team breakdowns | Fanklub Lev Praha 2; Projektovy ustav 1; HC Kosti 0 |
+[Sanitised evidence](evidence/system-validation.json), captured read-only on 2026-12-23. All baseline states matched their cached generation, but **zero** carried the new reporting model. This demonstrates why generation equality was insufficient.
 
-Hadrbolec's four observed Stars also agree with the available official player-statistics tables for 2022–2027: 1 in 2022–2023, 1 in 2023–2024 and 2 in 2025–2026. The owner's recollection of at least six is **not yet reconciled**. This replay does not claim a complete lifetime history or manufacture the other two. Goalie statistics tables omit Stars; the player statistics table includes Stars for these same player IDs.
+| Organisation | Existing profiles | Existing games | Performance projections | Achievement projections |
+| --- | ---: | ---: | ---: | ---: |
+| PHM | 2,693 | 3,137 | 171,421 | 83,803 |
+| EUCHL | 79 | 3 | 1,700 | 0 |
+| BNHLH | 346 | 25 | 6,670 | 0 |
+| Total | **3,118** | **3,165** | **179,791** | **83,803** |
 
-The latest official season reconciles by team: Kosti 12 GP / 315 SV / 93 GA / 1.75 PIM; Prague Pigeons 1 / 23 / 5 / 0; Traverzaci 1 / 30 / 6 / 0. Historical official GP and totals may differ from the accepted lineup/team reporting convention; official percentages above 100% in an old season are not copied as valid calculated rates.
+PHM includes six imported season scopes spanning 2022–2027 and a secondary competition. The original source-coverage query identified at least 1,891 games needing missing Stars/penalty metadata. The final discovery predicate also checks authoritative lineup completeness: its upper bound is all 3,165 existing games. It does not import missing historical games. Correctly source-bound, complete games are skipped. Newly recovered actual lineup members can increase the baseline profile count; they are inside the existing-game scope, not a hardcoded two-player exception.
 
-## Implementation and validation
+## Actual data and software validation
 
-- Overview and breakdown use recorded appearances; game logs stop masking existing numbers. The overview computes percentage from the displayed saved/conceded totals.
-- `player-recorded-fact.js` supplies one shared bounded SQL expression to the paged log and both preparation repositories. Public requests remain SELECT-only and do not fetch historical HMS data.
-- Existing protected population `evidence` operation accepts one explicit player plus one existing owned game. It can repair just that fact, without changing game snapshots, other players, portraits, publications or schema. Dry-run returns before/after and stable preimage hashes; writes and restoration require a matching preimage. Replay does not dirty the generation again.
-- Seven new regression cases cover both-keeper fallback, individual priority, source binding/missing historical position, zero versus absent Stars, real PostgreSQL log/preparation reconciliation, and scoped dry-run/apply/idempotence/rollback/isolation.
-- Full suite: **837/837 passed**. Desktop 1280px and mobile 390px actual shared renderer replay: no JS errors or horizontal overflow; numeric overview, populated log, form, milestone paths, records and Fair Play.
-- Earlier strict evidence tests remain for event attribution/maps. Reporting expectations were updated explicitly to the owner's new lineup convention.
+- **846/846 regression tests passed.** Nine additional systemic cases cover population convergence across seasons/identities/tenants, missing-lineup recovery, normal ingestion, model/source CAS races, exact-postimage rollback, sparse historical saves, a canary that never advances the population cursor, configured non-PHM imports, production activation fail-closed behavior, and early source-stream cancellation. Earlier strict attribution tests remain for spatial maps, independently of reporting eligibility.
+- Isolated actual-source replay: **249 people / 282 contributions / 10 games / three organisations**. PHM178, EUCHL50, BNHLH21. All sampled profiles prepared; overview/log counts reconcile; zero transport/binding exceptions in this sample. Source mapping ran once per game (10 reads), rather than once per person. Three missing lineup contributions were recovered. Canonical game snapshots remained byte-for-byte unchanged.
+- That broad replay measured 2,826 SQL client queries and 18,699,283 logical bytes, maximum batch 11 SQL / 334,217 bytes. These include operator preparation/inventory calls and are not provider billing.
+- A separate deep-history replay of 234 contributions verifies the reported Hadrbolec/Urban cases. Hadrbolec preparation/read validation: 14 SQL / 3,486,902 bytes; Urban: 14 SQL / 1,008,601 bytes. Both histories use actual source facts; context-only fixture IDs do not claim a production database restoration.
+- Desktop1280/mobile390 shared renderer checks passed without JS errors or horizontal overflow. Numeric overview, populated log, form, records, milestones and Fair Play were exercised.
 
-An isolated PGlite replay also prepared all 234 contributions with the actual repositories, shared SQL, module selection and Achievement Engine. Recorded preparation/read metrics were 28 queries / 3,684,919 bytes for the goalie and 17 queries / 1,017,253 bytes for the skater. These are isolated fixture measurements, not production billing or a guarantee about the size of existing projection backups.
+Examples in the recorded sample: Hadrbolec183 appearances, 4,717 saves, 1,162 GA, 80.23%, PIM1.75, Stars4. His 20 December game is 27 SV / 9 GA / 1.75 PIM. Urban2024–2025 has two Stars for Lev Praha, one for Projektovy ustav and zero for HC Kosti. These are sample/current recorded-history results under the accepted fallback, not hardcoded targets or claims of complete lifetime history. The existing EUCHL source still contains individually named goalie events conflicting with the owner's account of who actually played; the replay does not claim a verified substitution or repair that source contradiction by guessing. The owner's recollection of six Hadrbolec Stars remains unreconciled; available observed 2022–2027 tables/game lists show four.
 
-Raw source responses, sporting identities in fixtures, screenshots and operator journals remain in the private acceptance directory outside Git. No production migration is needed; migration015 is not rerun or edited.
+## Operational contract and limits
 
-## Controlled release and remaining gate
+The source worker operates on existing owned games, one source response per request, and retains a durable run/cutoff/cursor. Sporting overrides are bound to organisation, game and canonical revision. Cache writes and recovered lineup facts commit together, with before/after backups in existing protected tool storage. Existing canonical facts are preserved; only genuinely missing source-bound contributions are inserted. Replayed completed pages perform no source fetch or generation change. Source exceptions retain a retry deadline; unavailable Stars, durations and saves are counted explicitly instead of being called complete.
 
-New production promotion and data scope must be accepted separately from the already completed PR119 seven-game release. Proposed first data scope is exactly these two reported people / 234 existing contributions, not a restart of historical ingestion.
+The preparation worker selects **all** outdated identities across seasons, one or two per bounded technical batch. It is not limited to two identities overall. Added lineup identities can be selected immediately for preparation; the final pass prepares each remaining identity once, without rebuilding each player's career after every source game. Existing source/achievement epochs and leases protect concurrency; no new schema, public SQL endpoint, scheduler or manually supplied DATABASE_URL is required.
 
-1. Record current deployment and profile generations. Preserve the affected prepared projections using the existing controlled snapshot mechanism before any production preparation.
-2. Deploy the reviewed code. No one-off migration build variables and no schema changes.
-3. Use protected `population/evidence` with one `gameIds` entry, one `playerIds` entry, its owned `seasonId` and `dryRun:true`. Persist each before/after/hash receipt privately before mutation.
-4. Canary: Hadrbolec's 20 December game. Apply with `expectedFactHash` from the receipt, then prepare only that player via the existing explicit `population/players` operation. Verify log 27 SV / 9 GA / 1.75 PIM and consistent generations.
-5. Continue only the frozen 234-contribution manifest, one source GET per request, maximum 100 SQL / 20 seconds / 20 MB per batch. Keep a durable completed ledger; do not repeat already applied facts. Prepare the two identities once at the final checkpoint and verify the table above plus source-backed zero Stars.
-6. Measure actual transfer/preparation size in the dry-run/preimage phase before approving the remainder. The previous PR119 1.25 GB operation is complete and its accounting/reserve must not be silently reused for this new scope. No new spend or large refresh is implicitly authorized by this document.
-7. Rollback one affected fact by sending its private `restoreFact` preimage with `expectedFactHash` equal to the current postimage hash. A concurrent change rejects restoration. Restore the code deployment and prepared snapshots where required for exact previous behavior. No rollback of unrelated PR119 games or publications.
-
-Known limitations: source history outside these existing contributions remains incomplete; the six-Star claim remains open; team fallback can credit the same team GA/SV to two goalies by explicit owner preference. Goal locations and TOI are not inferred. Other pre-existing prepared profiles/modules require a separately measured controlled upgrade rather than a visitor-triggered historical scan.
+Remaining gates are production activation/whole-system budgets and final hosted all-scope validation. Genuine missing fields, role/team contradictions, changed source game identities and history bounds are recorded as concrete exceptions. They cannot silently be called complete. Historical games outside the existing imports, unavailable Official Awards/TOI and the open six-Star discrepancy are not manufactured by this repair. The final report must distinguish successful upgrades from source and mapping exceptions.
