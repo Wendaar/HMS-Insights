@@ -25,16 +25,16 @@ function occurrence(r,id,value,source='computed-game'){
 export function achievementOccurrences(rows){
  const out=new Map(),first=new Set();
  for(const r of [...rows].sort((a,b)=>date(a.played_on).localeCompare(date(b.played_on))||a.game_id.localeCompare(b.game_id))){
-  const f=r.fact,e=f.evidence??{},proof=['verified-source','synthetic-acceptance'].includes(e.source),goalie=r.role==='goalie',appearance=!goalie||proof&&e.appearanceVerified===true;
+  const f=r.fact,e=f.evidence??{},goalie=r.role==='goalie';
   const add=(id,v,source)=>{const o=occurrence(r,id,v,source);out.set(o.key,o);};
-  if(appearance&&!first.has(r.role)){add('FIRST_RECORDED_APPEARANCE',1);first.add(r.role);}
+  if(!first.has(r.role)){add('FIRST_RECORDED_APPEARANCE',1);first.add(r.role);}
   if(!goalie&&known(f.goals)&&f.goals>0&&!first.has('goal')){add('FIRST_RECORDED_GOAL',1);first.add('goal');}
   // Use actual shared Insight rules. Team-only events are explicitly discarded.
   const goals=Array.isArray(r.event_snapshot?.events)&&r.event_snapshot.collections?.goals===true?r.event_snapshot.events.filter(x=>x.type==='goal'&&lower(x.player?.id)===r.player_id&&lower(x.teamId)===r.team_id).map(x=>({playerId:r.player_id,teamId:r.team_id,elapsedSeconds:r.event_snapshot.clockBasis==='game-elapsed'&&Number.isFinite(x.clockSeconds)?x.clockSeconds:null,gameTime:x.clock??null,playerName:f.name})):[];
-  const g={gameId:r.game_id,organizationId:r.organization_id,competitionId:r.competition_id,seasonId:r.season_id,groupId:r.group_id,scoreWasOverridden:r.score_was_overridden===true,goals,teamStats:[{teamId:r.team_id,goals:0,goalsAgainst:0},{teamId:null,goals:0,goalsAgainst:0}],playerStats:!goalie&&known(f.goals)&&known(f.assists)?[{playerId:r.player_id,teamId:r.team_id,goals:f.goals,assists:f.assists,points:f.goals+f.assists}]:[],goalieStats:goalie&&appearance&&proof&&e.shotsVerified===true&&known(f.saves)?[{playerId:r.player_id,teamId:r.team_id,saves:f.saves}]:[]};
+  const g={gameId:r.game_id,organizationId:r.organization_id,competitionId:r.competition_id,seasonId:r.season_id,groupId:r.group_id,scoreWasOverridden:r.score_was_overridden===true,goals,teamStats:[{teamId:r.team_id,goals:0,goalsAgainst:0},{teamId:null,goals:0,goalsAgainst:0}],playerStats:!goalie&&known(f.goals)&&known(f.assists)?[{playerId:r.player_id,teamId:r.team_id,goals:f.goals,assists:f.assists,points:f.goals+f.assists}]:[],goalieStats:goalie&&known(f.saves)?[{playerId:r.player_id,teamId:r.team_id,saves:f.saves}]:[]};
   for(const x of detectPriklepy(g))if(x.playerId===r.player_id&&['HATTRICK','MULTIPOINT_GAME','EARLY_GOAL','BIG_SAVES'].includes(x.type))add(x.type,x.facts,'computed-insight');
   if(verifiedGameStars(e)>0)add('GAME_STAR',e.stars,'official-game-star');
-  if(goalie&&appearance&&proof&&e.shutoutVerified===true&&f.ga===0)add('SHUTOUT',1);
+  if(goalie&&f.ga===0)add('SHUTOUT',1);
  }
  const seasons=new Map();for(const r of rows.filter(r=>r.role==='skater')){const key=r.season_id+'|'+r.competition_id;if(!seasons.has(key))seasons.set(key,[]);seasons.get(key).push(r);}
  for(const a of seasons.values()){
@@ -51,15 +51,14 @@ export function prepareAchievements(rows,{sources=[],sourceStates={awards:'unava
  if(rows.length>20000)throw new RangeError('Achievement history bound');const occurrences=achievementOccurrences(rows),projections=[];
  for(const {key,scope}of achievementScopes(rows)){
   const selected=rows.filter(r=>matchesScope(bucket(r),scope)),goalie=scope.role==='goalie';
-  const eligible=goalie?selected.map(r=>{const e=r.fact.evidence??{},proof=['verified-source','synthetic-acceptance'].includes(e.source),appearance=proof&&e.appearanceVerified===true;return {...r,fact:{...r.fact,saves:appearance&&e.shotsVerified===true?r.fact.saves:null,pim:appearance?r.fact.pim:null}};}):selected;
-  const perf=calculatePerformance(eligible,scope);
+  const perf=calculatePerformance(selected,scope);
   const families=achievementCatalog.filter(d=>d.levels&&d.roles.includes(scope.role)).map(d=>{
    const m=perf.milestones.items.find(m=>m.metric===d.id);let value=m?.value??null,current=null,basis=m?.basis??'recorded-history',knownGames=m?.known??0;
    if(['clean','point-streak','win-streak'].includes(d.id)){const s=d.id==='clean'?perf['fair-play'].streak:perf.form.streaks[d.id==='point-streak'?'points':'wins'];value=perf.records.items.find(x=>x.id===(d.id==='clean'?'clean-streak':d.id))?.value??null;current=value===null?null:s.current;knownGames=value===null?0:selected.length;basis=d.id==='win-streak'?'observed-team-results':'best-recorded-streak';}
    if(d.id==='arenas'){
     // Explicit verified physical site IDs. A stable venue UUID alone is not proof
     // that two ice sheets represent different arenas, or that a walkover is real.
-    const physicalSite=r=>{if(goalie&&r.fact.evidence?.appearanceVerified!==true)return null;const verified=reviewedVenue(r.organization_id,r.venue_id);if(verified)return verified.siteId;const legacy=r.event_snapshot?.verifiedVenue;return legacy?.verified===true&&legacy.administrative!==true&&isGameId(legacy.siteId)?legacy.siteId:null;};
+    const physicalSite=r=>{const verified=reviewedVenue(r.organization_id,r.venue_id);if(verified)return verified.siteId;const legacy=r.event_snapshot?.verifiedVenue;return legacy?.verified===true&&legacy.administrative!==true&&isGameId(legacy.siteId)?legacy.siteId:null;};
     const verified=selected.map(physicalSite).filter(Boolean);value=new Set(verified).size||null;knownGames=verified.length;basis='verified-physical-site';
    }
    if(['ppg','shg'].includes(d.id)){const st=perf['special-teams'];value=st.available&&st.coverage.missingSourceEvents===0&&st.coverage.excessSourceEvents===0?st.counts[d.id==='ppg'?'PP':'SH']:null;knownGames=st.coverage.knownCollections;basis='verified-canonical-goal-events';}

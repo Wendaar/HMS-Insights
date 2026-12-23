@@ -1,5 +1,4 @@
 import {verifiedGameStars} from './player-source-evidence.js';
-import {verifiedGoalieFact} from './player-goalie-evidence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
 export const playerModelVersion='player-intelligence-v1.1';
@@ -21,21 +20,19 @@ export function aggregatePlayerFacts(rows){
  const buckets=new Map(),seen=new Set();let identity=null;
  for(const row of rows){
   const key=row.game_id+'|'+row.role;if(seen.has(key))throw new Error('Duplicate canonical contribution');seen.add(key);
-  const f=row.role==='goalie'?verifiedGoalieFact(row.fact):row.fact,scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
+  const f=row.fact,scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
   const bucketKey=JSON.stringify({...scope,role:row.role});
   let b=buckets.get(bucketKey);
   if(!b){b={...scope,role:row.role,competition:text(f.competition),season:text(f.season),group:text(f.group),phase:text(f.phase),team:text(f.team),teamLogoUrl:sportingImage(f.teamLogoUrl),color:/^#[\da-f]{6}$/i.test(f.color??'')?f.color:null,games:0,counts:{},known:{},firstDate:null,lastDate:null};buckets.set(bucketKey,b);}
   b.games++;if((row.role==='skater'?['goals','assists']:['saves','ga']).every(k=>validCount(f[k])!==null))b.usable=(b.usable??0)+1;const date=String(row.played_on instanceof Date?row.played_on.toISOString():row.played_on).slice(0,10);
   b.firstDate=!b.firstDate||date<b.firstDate?date:b.firstDate;b.lastDate=!b.lastDate||date>b.lastDate?date:b.lastDate;
-  for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga','pim']){const value=row.role==='goalie'&&metric==='pim'&&(!['verified-source','synthetic-acceptance'].includes(f.evidence?.source)||f.evidence.pimVerified!==true)?null:validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
+  for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga','pim']){const value=validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
   const evidence=f.evidence;
-  if(row.role==='goalie'&&['verified-source','synthetic-acceptance'].includes(evidence?.source)&&(evidence.appearanceKnown===true||evidence.appearanceVerified===true)){
-   const values={verifiedAppearances:Number(evidence.appearanceVerified===true)};
-   if(evidence.appearanceVerified===true){
-   if(evidence.winVerified===true&&['WIN','DRAW','LOSS'].includes(f.result))Object.assign(values,{wins:Number(f.result==='WIN'),draws:Number(f.result==='DRAW'),losses:Number(f.result==='LOSS')});
-   if(evidence.shutoutVerified===true&&validCount(f.ga)!==null)values.shutouts=Number(f.ga===0);
-   if(evidence.shotsVerified===true&&validCount(f.saves)!==null&&validCount(f.ga)!==null)Object.assign(values,{shotsFaced:Number(f.saves)+Number(f.ga),verifiedSaves:Number(f.saves)});
-   }
+  if(row.role==='goalie'){
+   const values={verifiedAppearances:1};
+   if(['WIN','DRAW','LOSS'].includes(f.result))Object.assign(values,{wins:Number(f.result==='WIN'),draws:Number(f.result==='DRAW'),losses:Number(f.result==='LOSS')});
+   if(validCount(f.ga)!==null)values.shutouts=Number(Number(f.ga)===0);
+   if(validCount(f.saves)!==null&&validCount(f.ga)!==null)Object.assign(values,{shotsFaced:Number(f.saves)+Number(f.ga),verifiedSaves:Number(f.saves)});
    for(const [k,v]of Object.entries(values)){b.counts[k]=(b.counts[k]??0)+v;b.known[k]=(b.known[k]??0)+1;}
   }
   const stars=verifiedGameStars(evidence);if(stars!==null){b.counts.stars=(b.counts.stars??0)+stars;b.known.stars=(b.known.stars??0)+1;}
@@ -53,8 +50,9 @@ export function playerOverview(buckets,role){
  for(const k of role==='skater'?['stars']:['pim','stars'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,k==='stars'?'verified-game-stars':'recorded-events');
  if(role==='skater')result.points=result.goals.value!==null&&result.assists.value!==null?{...result.goals,value:result.goals.value+result.assists.value,state:result.goals.state==='known'&&result.assists.state==='known'?'known':'partial'}:metric(null,0,total);
  else {
-  for(const k of ['verifiedAppearances','shotsFaced','wins','draws','losses','shutouts'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,'verified-goalie-events');
-  const saves=buckets.reduce((s,b)=>s+(b.counts.verifiedSaves??0),0);result.savePercentage={...result.shotsFaced,value:result.shotsFaced.value>0?100*saves/result.shotsFaced.value:null,basis:'actual-attributed-shots'};if(result.savePercentage.value===null)result.savePercentage.state='unavailable';
+  for(const k of ['verifiedAppearances','shotsFaced','wins','draws','losses','shutouts'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,'recorded-lineups-and-statistics');
+  result.verifiedAppearances={...result.appearances};
+  const saves=result.saves.value,ga=result.ga.value,shots=saves!==null&&ga!==null?saves+ga:null;result.savePercentage={...result.saves,value:shots>0?100*saves/shots:null,state:result.saves.state==='known'&&result.ga.state==='known'?'known':'partial',basis:'recorded-saves-and-goals-against'};if(result.savePercentage.value===null)result.savePercentage.state='unavailable';
   for(const k of ['gaa','timeOnIce'])result[k]=metric(null,0,total,'unverified');
  }
  return result;

@@ -47,7 +47,7 @@ test('sparse history stays unknown and eventless goalie has lineup observations 
   await insertPlayerGame(pg,{sparse:true});await insertPlayerGame(pg,{game:101,player:51,goalie:true});await repo.drain(id(1));
   const s=createPlayerIntelligence({env:playerTestEnv,playerRepository:repo});
   const p=await s.profile('phm',{playerId:id(50)},{preview:true});assert.equal(p.overview.goals.value,null);assert.equal(p.coverage.complete,false);
-  const k=await s.profile('phm',{playerId:id(51),role:'goalie'},{preview:true});assert.equal(k.overview.appearances.value,1);assert.equal(k.overview.savePercentage.value,null);assert.equal(k.overview.verifiedAppearances.value,null);assert.equal(k.identity.name,'Matěj Brankář');
+  const k=await s.profile('phm',{playerId:id(51),role:'goalie'},{preview:true});assert.equal(k.overview.appearances.value,1);assert.equal(k.overview.savePercentage.value,null);assert.equal(k.overview.verifiedAppearances.value,1);assert.equal(k.identity.name,'Matěj Brankář');
   await insertPlayerGame(pg,{game:102,player:50,goalie:true});await repo.drain(id(1));
   assert.equal((await s.profile('phm',{playerId:id(50),role:'skater'},{preview:true})).identity.position,'F');assert.equal((await s.profile('phm',{playerId:id(50),role:'goalie'},{preview:true})).identity.position,'G');
   assert.ok(!JSON.stringify(p).includes('registration'));assert.throws(()=>playerScope({range:'career',seasonId:id(10)}),TypeError);

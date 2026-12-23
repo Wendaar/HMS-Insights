@@ -28,7 +28,7 @@ test('canonical 128-game fixture independently reconciles venue games, situation
 });
 test('unknown collection, known zero, explicit goalie attribution, and role scopes remain distinct',()=>{
  assert.equal(calc(2)['scoring-dna'].available,false);assert.equal(calc(3)['scoring-dna'].available,true);assert.equal(calc(3)['special-teams'].total,0);
- assert.equal(calc(4,'goalie')['special-teams'].total,4);assert.equal(calc(5,'goalie')['scoring-dna'].available,false);assert.equal(calc(5,'goalie')['hockey-world'].items[0].saves,null);assert.equal(calc(6,'goalie')['hockey-world'].observed,4);
+ assert.equal(calc(4,'goalie')['special-teams'].total,4);assert.equal(calc(5,'goalie')['scoring-dna'].available,false);assert.equal(calc(5,'goalie')['hockey-world'].items[0].saves,40);assert.equal(calc(6,'goalie')['hockey-world'].observed,4);
 });
 test('event IDs deduplicate, conflicts fail closed, team attribution and score mismatches are explicit',()=>{
  const rows=hockeyFixtureRows(hockeyScenarios[0]).slice(0,1),event=rows[0].event_snapshot.events[0];rows[0].event_snapshot.events.push(structuredClone(event));let d=calculateHockey(rows,{role:'skater'});assert.equal(d['special-teams'].total,1);
