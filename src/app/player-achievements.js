@@ -19,7 +19,7 @@ export function achievementService(options={}){
   const row=await repository.read(config.id,player,scope,{preview});
   if(!row)throw new PlayerError(404,'Player is not published.');
   if(!row.projection)return {schemaVersion:1,modelVersion:achievementVersion,state:'pending',scope,featured:[],families:[],next:[],counts:{},sourceStates:{awards:'unavailable',allstars:'pending'}};
-  const projection=filter(row.projection,settings),result={...projection,state:'prepared',generation:Number(row.generation),asOf:row.prepared_at};
+  const projection=filter(row.projection,settings),result={...projection,state:'prepared',generation:Number(row.generation),asOf:row.prepared_at,freshness:{stale:row.stale===true}};
   if(id){const family=projection.families.find(f=>f.id===id);if(!family)throw new PlayerError(404,'Achievement unavailable.');const events=family.category==='games'?await repository.evidence(config.id,player,scope,id,{generation:row.generation,offset,limit,preview}):[];result.detail={...family,occurrences:events.slice(0,limit).map(r=>r.projection),nextOffset:events.length>limit?offset+limit:null};delete result.families;delete result.next;}
   if(Buffer.byteLength(JSON.stringify(result))>60000)throw new PlayerError(503,'Achievement payload bound.');
   return result;

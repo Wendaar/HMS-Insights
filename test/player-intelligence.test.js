@@ -47,7 +47,7 @@ test('sparse history stays unknown and eventless goalie has lineup observations 
   await insertPlayerGame(pg,{sparse:true});await insertPlayerGame(pg,{game:101,player:51,goalie:true});await repo.drain(id(1));
   const s=createPlayerIntelligence({env:playerTestEnv,playerRepository:repo});
   const p=await s.profile('phm',{playerId:id(50)},{preview:true});assert.equal(p.overview.goals.value,null);assert.equal(p.coverage.complete,false);
-  const k=await s.profile('phm',{playerId:id(51),role:'goalie'},{preview:true});assert.equal(k.overview.appearances.value,1);assert.equal(k.overview.savePercentage.value,null);assert.equal(k.overview.verifiedAppearances.value,null);assert.equal(k.identity.name,'Matěj Brankář');
+  const k=await s.profile('phm',{playerId:id(51),role:'goalie'},{preview:true});assert.equal(k.overview.appearances.value,1);assert.equal(k.overview.savePercentage.value,null);assert.equal(k.overview.verifiedAppearances.value,1);assert.equal(k.identity.name,'Matěj Brankář');
   await insertPlayerGame(pg,{game:102,player:50,goalie:true});await repo.drain(id(1));
   assert.equal((await s.profile('phm',{playerId:id(50),role:'skater'},{preview:true})).identity.position,'F');assert.equal((await s.profile('phm',{playerId:id(50),role:'goalie'},{preview:true})).identity.position,'G');
   assert.ok(!JSON.stringify(p).includes('registration'));assert.throws(()=>playerScope({range:'career',seasonId:id(10)}),TypeError);
@@ -75,7 +75,7 @@ test('existing transactional importer replays/corrects snapshots and CAS cannot 
   const player=analysis.game.playerStats.find(p=>p.goals>0),before=await repo.state(org,player.playerId),count=(await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n;
   await Promise.all([persistAnalysisPostgres(analysis,opts),persistAnalysisPostgres(analysis,opts)]);await repo.drain(org,{limit:50});
   assert.equal((await pg.query('select count(*) n from player_intelligence_facts')).rows[0].n,count);assert.deepEqual((await repo.state(org,player.playerId)).projection.buckets,before.projection.buckets);
-  let raced=false;const raceSql={query:async(t,v)=>{if(!raced&&t.startsWith('update player_intelligence_state set projection')){raced=true;await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);}return sql.query(t,v);}};
+  let raced=false;const raceSql={query:async(t,v)=>{if(!raced&&t.startsWith('with guard as materialized(select st.player_id')){raced=true;await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);}return sql.query(t,v);}};
   await pg.query('update player_game_stats set goals=goals+1 where game_id=$1 and player_id=$2',[analysis.game.gameId,player.playerId]);
   const worker=playerRepository({sql:raceSql,env:playerTestEnv});assert.equal((await worker.drain(org,{limit:50})).saved,0);
   const dirty=await repo.state(org,player.playerId);assert.notEqual(dirty.generation,dirty.cached_generation);await repo.drain(org,{limit:50});

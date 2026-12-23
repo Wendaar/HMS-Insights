@@ -35,14 +35,14 @@ test('development uses calendar gaps and trailing per-game means, not sums or in
  const d=calculatePerformance(a,scope).development;assert.equal(d.monthly[1].label,'2026-10');assert.equal(d.monthly[1].metrics.points,null);assert.equal(d.monthly[1].observed,0);assert.equal(d.rolling[3].metrics.goals,null);assert.equal(d.rolling[4].metrics.goals,2);
  a[3].fact.goals=null;const gap=calculatePerformance(a,scope).development;assert.equal(gap.rolling[4].metrics.goals,null);assert.equal(gap.monthly.at(-1).metrics.points,null);
 });
-test('goalie rates pool verified counts and actual time; zero shots and missing proof remain null',()=>{
+test('goalie rates use recorded counts without evidence gates; unavailable numeric inputs stay null',()=>{
  const a=rows('goalie').slice(0,5);for(const g of a){g.fact.saves=10;g.fact.ga=1;g.fact.evidence.toiSeconds=1800;}
  a[0].fact.saves=100;a[0].fact.ga=0;const d=calculatePerformance(a,{...scope,role:'goalie'});
  assert.equal(d.form.windows[5].metrics.savePercentage,100*140/144);assert.equal(d.form.windows[5].metrics.gaa,4*3600/9000);assert.equal(d.form.windows[5].metrics.appearances,5);
  a[1].fact.saves=0;a[1].fact.ga=0;assert.equal(calculatePerformance(a,{...scope,role:'goalie'}).form.windows[5].metrics.savePercentage,100*130/133);
  a.forEach(g=>{g.fact.saves=0;g.fact.ga=0;});assert.equal(calculatePerformance(a,{...scope,role:'goalie'}).form.windows[5].metrics.savePercentage,null);
  a.forEach(g=>{g.fact.ga=null;});assert.equal(calculatePerformance(a,{...scope,role:'goalie'}).form.windows[5].metrics.shutouts,null);
- const missing=calculatePerformance(rows('goalie-unknown'),{...scope,role:'goalie'});assert.equal(missing.form.windows[5].metrics.appearances,null);assert.ok(!missing.development.metrics.includes('savePercentage'));assert.ok(!missing.milestones.items.some(m=>m.metric==='appearances'||m.metric==='shutouts'));assert.equal(missing.records.items.find(r=>r.id==='best-save-percentage').value,null);
+ const missing=calculatePerformance(rows('goalie-unknown'),{...scope,role:'goalie'});assert.equal(missing.form.windows[5].metrics.appearances,5);assert.ok(missing.development.metrics.includes('savePercentage'));assert.ok(missing.milestones.items.some(m=>m.metric==='appearances'));assert.ok(missing.milestones.items.some(m=>m.metric==='shutouts'));assert.ok(missing.records.items.find(r=>r.id==='best-save-percentage').value!==null);
 });
 test('opponents are keyed by identity, not display name; unknown productivity and low samples disclosed',()=>{
  const a=rows('ties').slice(0,6);a.forEach((r,i)=>{r.fact.opponent='Same name';r.fact.opponentId=pid(i<3?400:401);r.fact.goals=1;r.fact.assists=0;});

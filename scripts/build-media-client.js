@@ -2,6 +2,10 @@ import {build} from 'esbuild';
 import {fileURLToPath} from 'node:url';
 import {buildMediaCatalog} from './build-media-catalog.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
+if(process.env.VERCEL_ENV==='production' && process.env.HMS_RECORDED_PHASE && !['inventory','release'].includes(process.env.HMS_RECORDED_PHASE))throw Error('Only read-only recorded-stat inventory is activated without the explicit approved release activation.');
+if(process.env.VERCEL_ENV==='production' && process.env.HMS_RECORDED_PHASE==='release'){
+ const {runRecordedRelease}=await import('./player-recorded-release.mjs');await runRecordedRelease();
+}
 // Explicit production release only. The protected database credential stays
 // inside Vercel; a migration failure stops the build before alias promotion.
 if(process.env.VERCEL_ENV==='production'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE||'').includes('[hms-short-links-release]')){
@@ -9,6 +13,9 @@ if(process.env.VERCEL_ENV==='production'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE
 }
 if(process.env.VERCEL_ENV==='production' && process.env.HMS_EVIDENCE_PHASE){
  const {runEvidenceRelease}=await import('./player-evidence-release.mjs');await runEvidenceRelease();
+}
+if(process.env.VERCEL_ENV==='production' && process.env.HMS_RECORDED_PHASE==='inventory'){
+ const {recordedInventory}=await import('./player-recorded-inventory.mjs');await recordedInventory();
 }
 await buildMediaCatalog(root);
 await build({absWorkingDir:root,entryPoints:['src/browser/media-blob-upload.js'],outfile:'public/media-mapping/blob-client.js',bundle:true,platform:'browser',format:'esm',target:['es2020'],minify:true,legalComments:'eof'});

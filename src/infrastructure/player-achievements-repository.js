@@ -1,3 +1,4 @@
+import {playerRecordedFactSQL} from './player-recorded-fact.js';
 import {playerPreparationSnapshotSQL} from './player-preparation-snapshot.js';
 import {packPlayerProjections,restoredProjectionSQL} from './player-projection-payload.js';
 import {neon} from '@neondatabase/serverless';
@@ -12,8 +13,8 @@ export function achievementRepository({env=process.env,sql,loadAwardAssignments}
  const api={
   async read(org,player,scope,{preview=false}={}){
    return (await query(`select s.generation,coalesce(p.public,false) as public,
-    case when s.generation=a.generation and j.source_generation=a.source_generation and a.model_version=$5 then a.projection else null end as projection,
-    a.prepared_at from player_intelligence_state s
+    case when s.generation=a.generation and j.source_generation=a.source_generation then a.projection else null end as projection,
+    a.model_version is distinct from $5 as stale,a.prepared_at from player_intelligence_state s
     left join player_intelligence_publications p on p.organization_id=s.organization_id and p.player_id=s.player_id and p.namespace=$4
     left join player_achievement_jobs j on j.organization_id=s.organization_id and j.player_id=s.player_id
     left join player_achievement_projections a on a.organization_id=s.organization_id and a.player_id=s.player_id and a.scope_key=$3
@@ -44,7 +45,7 @@ export function achievementRepository({env=process.env,sql,loadAwardAssignments}
    for(const j of claimed){
     if(Date.now()-started>timeBudgetMs)break;
     try{
-     const rows=await query(`select f.*,f.played_on::text,g.score_was_overridden,g.venue_id,g.venue_name,g.venue_logo_url,${playerPreparationSnapshotSQL} as event_snapshot from player_intelligence_facts f join games g on g.organization_id=f.organization_id and g.game_id=f.game_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id limit 20001`,[org,j.player_id]);
+     const rows=await query(`select f.organization_id,f.player_id,f.game_id,f.role,f.team_id,f.competition_id,f.season_id,f.group_id,f.phase_id,f.started_at,${playerRecordedFactSQL} as fact,f.played_on::text,g.score_was_overridden,g.venue_id,g.venue_name,g.venue_logo_url,${playerPreparationSnapshotSQL} as event_snapshot from player_intelligence_facts f join games g on g.organization_id=f.organization_id and g.game_id=f.game_id where f.organization_id=$1::uuid and f.player_id=$2::uuid order by f.played_on,f.started_at,f.game_id limit 20001`,[org,j.player_id]);
      const sources=verifiedAwardAssignments(awards.records,org,j.player_id);
      if(!sourceUnavailable)for(const e of editorial)for(const [role,people]of Object.entries(e.published.output?.lineup??{}))for(const p of people){
       if(p.playerId?.toLowerCase()!==j.player_id)continue;

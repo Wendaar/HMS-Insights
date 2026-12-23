@@ -1,8 +1,8 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
 import {verifiedGameStars} from './player-source-evidence.js';
-import {verifiedGoalieFact} from './player-goalie-evidence.js';
 import {isGameId} from './game-summary.js';
 import {sportingImage} from '../../public/game-report-media.js';
-export const playerModelVersion='player-intelligence-v1.1';
+export const playerModelVersion='player-intelligence-recorded-v2';
 export const dimensions=['competitionId','seasonId','groupId','phaseId','teamId'];
 const text=v=>typeof v==='string'?v.slice(0,200):'';
 export const validCount=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
@@ -21,21 +21,19 @@ export function aggregatePlayerFacts(rows){
  const buckets=new Map(),seen=new Set();let identity=null;
  for(const row of rows){
   const key=row.game_id+'|'+row.role;if(seen.has(key))throw new Error('Duplicate canonical contribution');seen.add(key);
-  const f=row.role==='goalie'?verifiedGoalieFact(row.fact):row.fact,scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
+  const f=recordedPlayerFact(row.fact,row.role),scope=Object.fromEntries(dimensions.map(k=>[k,row[k.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]]));
   const bucketKey=JSON.stringify({...scope,role:row.role});
   let b=buckets.get(bucketKey);
   if(!b){b={...scope,role:row.role,competition:text(f.competition),season:text(f.season),group:text(f.group),phase:text(f.phase),team:text(f.team),teamLogoUrl:sportingImage(f.teamLogoUrl),color:/^#[\da-f]{6}$/i.test(f.color??'')?f.color:null,games:0,counts:{},known:{},firstDate:null,lastDate:null};buckets.set(bucketKey,b);}
   b.games++;if((row.role==='skater'?['goals','assists']:['saves','ga']).every(k=>validCount(f[k])!==null))b.usable=(b.usable??0)+1;const date=String(row.played_on instanceof Date?row.played_on.toISOString():row.played_on).slice(0,10);
   b.firstDate=!b.firstDate||date<b.firstDate?date:b.firstDate;b.lastDate=!b.lastDate||date>b.lastDate?date:b.lastDate;
-  for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga','pim']){const value=row.role==='goalie'&&metric==='pim'&&(!['verified-source','synthetic-acceptance'].includes(f.evidence?.source)||f.evidence.pimVerified!==true)?null:validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
+  for(const metric of row.role==='skater'?['goals','assists','pim']:['saves','ga','pim']){const value=validCount(f[metric]);if(value!==null){b.counts[metric]=(b.counts[metric]??0)+value;b.known[metric]=(b.known[metric]??0)+1;}}
   const evidence=f.evidence;
-  if(row.role==='goalie'&&['verified-source','synthetic-acceptance'].includes(evidence?.source)&&(evidence.appearanceKnown===true||evidence.appearanceVerified===true)){
-   const values={verifiedAppearances:Number(evidence.appearanceVerified===true)};
-   if(evidence.appearanceVerified===true){
-   if(evidence.winVerified===true&&['WIN','DRAW','LOSS'].includes(f.result))Object.assign(values,{wins:Number(f.result==='WIN'),draws:Number(f.result==='DRAW'),losses:Number(f.result==='LOSS')});
-   if(evidence.shutoutVerified===true&&validCount(f.ga)!==null)values.shutouts=Number(f.ga===0);
-   if(evidence.shotsVerified===true&&validCount(f.saves)!==null&&validCount(f.ga)!==null)Object.assign(values,{shotsFaced:Number(f.saves)+Number(f.ga),verifiedSaves:Number(f.saves)});
-   }
+  if(row.role==='goalie'){
+   const values={verifiedAppearances:1};
+   if(['WIN','DRAW','LOSS'].includes(f.result))Object.assign(values,{wins:Number(f.result==='WIN'),draws:Number(f.result==='DRAW'),losses:Number(f.result==='LOSS')});
+   if(validCount(f.ga)!==null)values.shutouts=Number(Number(f.ga)===0);
+   if(validCount(f.saves)!==null&&validCount(f.ga)!==null)Object.assign(values,{shotsFaced:Number(f.saves)+Number(f.ga),verifiedSaves:Number(f.saves)});
    for(const [k,v]of Object.entries(values)){b.counts[k]=(b.counts[k]??0)+v;b.known[k]=(b.known[k]??0)+1;}
   }
   const stars=verifiedGameStars(evidence);if(stars!==null){b.counts.stars=(b.counts.stars??0)+stars;b.known.stars=(b.known.stars??0)+1;}
@@ -53,8 +51,9 @@ export function playerOverview(buckets,role){
  for(const k of role==='skater'?['stars']:['pim','stars'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,k==='stars'?'verified-game-stars':'recorded-events');
  if(role==='skater')result.points=result.goals.value!==null&&result.assists.value!==null?{...result.goals,value:result.goals.value+result.assists.value,state:result.goals.state==='known'&&result.assists.state==='known'?'known':'partial'}:metric(null,0,total);
  else {
-  for(const k of ['verifiedAppearances','shotsFaced','wins','draws','losses','shutouts'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,'verified-goalie-events');
-  const saves=buckets.reduce((s,b)=>s+(b.counts.verifiedSaves??0),0);result.savePercentage={...result.shotsFaced,value:result.shotsFaced.value>0?100*saves/result.shotsFaced.value:null,basis:'actual-attributed-shots'};if(result.savePercentage.value===null)result.savePercentage.state='unavailable';
+  for(const k of ['verifiedAppearances','shotsFaced','wins','draws','losses','shutouts'])result[k]=metric(buckets.reduce((s,b)=>s+(b.counts[k]??0),0),buckets.reduce((s,b)=>s+(b.known[k]??0),0),total,'recorded-lineups-and-statistics');
+  result.verifiedAppearances={...result.appearances};
+  const saves=result.saves.value,ga=result.ga.value,shots=saves!==null&&ga!==null?saves+ga:null;result.savePercentage={...result.saves,value:shots>0?100*saves/shots:null,state:result.saves.state==='known'&&result.ga.state==='known'?'known':'partial',basis:'recorded-saves-and-goals-against'};if(result.savePercentage.value===null)result.savePercentage.state='unavailable';
   for(const k of ['gaa','timeOnIce'])result[k]=metric(null,0,total,'unverified');
  }
  return result;
@@ -68,5 +67,5 @@ export function profileProjection(cube,scope,{playerId,organisationId,generation
  const breakdown=buckets.slice(breakdownOffset,breakdownOffset+10).map(b=>({...Object.fromEntries([...dimensions,'competition','season','group','phase','team','teamLogoUrl'].map(k=>[k,b[k]])),overview:playerOverview([b],scope.role)}));
  const teamBuckets=cube.buckets.filter(b=>matchesScope(b,{...scope,teamId:undefined})&&dimensions.every(k=>!contextConstraints[k]||b[k]===contextConstraints[k]));
  const teams=[...new Map(teamBuckets.sort((a,b)=>a.lastDate.localeCompare(b.lastDate)).map(b=>[b.teamId,{teamId:b.teamId,name:b.team,logoUrl:b.teamLogoUrl,color:b.color}])).values()].sort((a,b)=>Number(b.teamId===identity?.teamId)-Number(a.teamId===identity?.teamId));
- return {teams:teams.slice(0,50),teamsTruncated:teams.length>50,schemaVersion:1,modelVersion:playerModelVersion,identity:{...identity,playerId,portraitUrl:portraitAllowed?(cube.metadata&&Object.hasOwn(cube.metadata,'portraitUrl')?cube.metadata.portraitUrl:identity?.portraitUrl):null},scope:{...scope,organisationId},generation:Number(generation),policyRevision:Number(policyRevision),overview,contexts:contexts.slice(0,25),contextsNextOffset:contexts.length>25?25:null,breakdown,breakdownNextOffset:buckets.length>breakdownOffset+10?breakdownOffset+10:null,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,usable:buckets.reduce((n,b)=>n+(b.usable??0),0),excluded:(overview.appearances.value??0)-buckets.reduce((n,b)=>n+(b.usable??0),0),basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'overview',state:'known'},{id:'breakdown',state:'known'},{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
+ return {teams:teams.slice(0,50),teamsTruncated:teams.length>50,schemaVersion:1,modelVersion:playerModelVersion,identity:{...identity,playerId,portraitUrl:portraitAllowed?(cube.metadata&&Object.hasOwn(cube.metadata,'portraitUrl')?cube.metadata.portraitUrl:identity?.portraitUrl):null},scope:{...scope,organisationId},generation:Number(generation),sourceGeneration:Number(cube.sourceGeneration??0),policyRevision:Number(policyRevision),overview,contexts:contexts.slice(0,25),contextsNextOffset:contexts.length>25?25:null,breakdown,breakdownNextOffset:buckets.length>breakdownOffset+10?breakdownOffset+10:null,coverage:{complete:false,expected:null,observed:overview.appearances.value??0,usable:buckets.reduce((n,b)=>n+(b.usable??0),0),excluded:(overview.appearances.value??0)-buckets.reduce((n,b)=>n+(b.usable??0),0),basis:'recorded-organization-history',unknown:true},freshness:{aggregatedAt,stale:dirty},modules:[{id:'overview',state:'known'},{id:'breakdown',state:'known'},{id:'rankings',state:scope.seasonId?'lazy':'unavailable'},{id:'games',state:'lazy'}]};
 }

@@ -1,8 +1,9 @@
+import {recordedPlayerFact} from './player-recorded-fact.js';
+import {verifiedGoalieFact} from './player-goalie-evidence.js';
 import {reviewedVenue,venueRegistryVersion} from './venue-registry.js';
 import {sportingImage} from '../../public/game-report-media.js';
 import {SHOT_ZONES,NET_ZONES,publicGoalDetails,recordedSituation} from './goal-details.js';
 import {isGameId} from './game-summary.js';
-import {verifiedGoalieFact} from './player-goalie-evidence.js';
 
 export const hockeyVersion='player-hockey-feedback-01.1';
 export const hockeyModules=['hockey-world','scoring-dna','goal-target','special-teams'];
@@ -17,9 +18,9 @@ export function calculateHockey(rows,scope){
  const buckets=Object.fromEntries(['ALL',...situations].map(s=>[s,{events:0,origin:Object.fromEntries(SHOT_ZONES.map(z=>[z.code,0])),target:Object.fromEntries(NET_ZONES.map(z=>[z.code,0]))}]));
  for(const r of rows){
   if(seenGames.has(r.game_id))throw new Error('Duplicate canonical hockey game');seenGames.add(r.game_id);
-  const f=goalie?verifiedGoalieFact(r.fact??{}):r.fact??{},snapshot=r.event_snapshot??{},e=f.evidence??{},proof=['verified-source','synthetic-acceptance'].includes(e.source),appearance=!goalie||proof&&e.appearanceVerified===true;
+  const f=recordedPlayerFact(r.fact,r.role),snapshot=r.event_snapshot??{},appearance=true;
   if(appearance)eligibleGames++;
-  const stats={goals:number(f.goals),assists:number(f.assists),points:number(f.goals)!==null&&number(f.assists)!==null?f.goals+f.assists:null,saves:goalie&&appearance&&e.shotsVerified===true?number(f.saves):null,ga:goalie&&appearance?number(f.ga):null};
+  const stats={goals:number(f.goals),assists:number(f.assists),points:number(f.goals)!==null&&number(f.assists)!==null?f.goals+f.assists:null,saves:goalie?number(f.saves):null,ga:goalie&&appearance?number(f.ga):null};
   const venueId=isGameId(r.venue_id)?r.venue_id.toLowerCase():null;
   if(!venueId)missingVenue++;else{
    if(!venues.has(venueId))venues.set(venueId,{venueId,name:String(r.venue_name??'').slice(0,160)||venueId,games:[],synthetic:snapshot.acceptanceFixture===true});
@@ -27,7 +28,7 @@ export function calculateHockey(rows,scope){
    const reviewed=reviewedVenue(r.organization_id,venueId);if(reviewed){venue.location=reviewed.location;venue.city=reviewed.city;venue.coordinates=reviewed.coordinates;venue.coordinateSource=reviewed.coordinateSource;venue.siteId=reviewed.siteId;venue.siteName=reviewed.name;venue.surface=reviewed.surface??null;venue.registryVersion=reviewed.registryVersion;}
    venue.games.push({...stats,appearance,result:['WIN','DRAW','LOSS'].includes(f.result)?f.result:null});
   }
-  const total=number(goalie?f.ga:f.goals);if(total!==null&&appearance){expected+=total;expectedKnown++;}
+  const total=number(goalie?(f.recordedSourceRevision==='hms-recorded-player-v1'?f.ga:verifiedGoalieFact(f).ga):f.goals);if(total!==null&&appearance){expected+=total;expectedKnown++;}
   if(snapshot.collections?.goals!==true||!Array.isArray(snapshot.events))continue;knownCollections++;
   if(!appearance){unattributed++;continue;}
   const source=snapshot.events;if(!Array.isArray(source))continue;

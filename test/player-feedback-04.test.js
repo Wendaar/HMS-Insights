@@ -19,10 +19,10 @@ test('unique lineup keeper receives only unassigned events on the defending side
  const corrected=resolveDefaultGoalieEvents(g,resolved,[{id:id(52),teamId:id(20),isGoalie:true}]);assert.equal(corrected.events[0].player.id,id(52));assert.equal(corrected.events[2].player.id,id(51));
  const revoked=resolveDefaultGoalieEvents(g,resolved,[]);assert.equal(revoked.events[0].player.id,null);assert.equal(revoked.events[2].player.id,id(51));
 });
-test('known bench keeper receives no appearance, result or shutout and does not reset played streak',()=>{
+test('recorded profiles count both lineup keepers while strict event evidence stays separate',()=>{
  const r=[...roster,{id:id(51),teamId:id(20),isGoalie:true}],s=snapshot(),e=canonicalGoalieEvidence(game,s,r);assert.equal(e[id(51)].appearanceKnown,true);assert.equal(e[id(51)].appearanceVerified,false);assert.equal(e[id(51)].winVerified,false);assert.equal(e[id(51)].shutoutVerified,false);
  const row={game_id:id(100),player_id:id(50),team_id:id(20),role:'goalie',played_on:'2026-10-10',fact:{result:'WIN',saves:2,ga:0,pim:0,evidence:{source:'verified-source',...e[id(50)],pim:0}}};
- const bench={...row,game_id:id(101),played_on:'2026-10-11',fact:{...row.fact,evidence:{source:'verified-source',...e[id(51)]}}};const p=calculatePerformance([row,bench],{role:'goalie'});assert.equal(p.coverage.benchExcluded,1);assert.equal(p.form.windows[5].metrics.wins,1);
+ const bench={...row,game_id:id(101),played_on:'2026-10-11',fact:{...row.fact,evidence:{source:'verified-source',...e[id(51)]}}};const p=calculatePerformance([row,bench],{role:'goalie'});assert.equal(p.coverage.benchExcluded,0);assert.equal(p.form.windows[5].metrics.wins,2);assert.equal(p.form.windows[5].metrics.appearances,2);
  const noSaves={...s,events:s.events.filter(x=>x.type!=='save')};const zero=canonicalGoalieEvidence(game,noSaves,roster)[id(50)];assert.equal(zero.appearanceVerified,false);assert.equal(zero.shutoutVerified,false);
 });
 test('canonical goalie appearance requires a positive named sporting event; roster and penalty alone do not count',()=>{

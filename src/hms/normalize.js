@@ -1,3 +1,4 @@
+import {attachRecordedGameFacts} from '../domain/player-recorded-source.js';
 import {sourcePlayerEvidence,sourceLineupGoalieRole} from '../domain/player-source-evidence.js';
 import {canonicalGoalieEvidence,resolveDefaultGoalieEvents} from '../domain/player-goalie-evidence.js';
 import {hmsMediaContext} from './media-context.js';
@@ -314,7 +315,7 @@ export function normalizeHmsGame(gameEventsResponse, lineupResponse, gameDetailR
   normalized.eventSnapshot.jerseyColors={home:jerseyColor(gameResponse.homeJerseyColor),away:jerseyColor(gameResponse.awayJerseyColor)};
   normalized.eventSnapshot.media = { albumUrl: flickrAlbum(gameResponse.flickrAlbum)
     ?? (publicMetadata?.gameId?.toLowerCase()===gameId.toLowerCase()?flickrAlbum(publicMetadata.flickrAlbum):null) };
-  return normalized;
+  return attachRecordedGameFacts(normalized,publicMetadata);
 }
 
 export { penaltyMinutes, resolveHmsMediaUrl, secondsFromClock };
