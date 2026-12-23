@@ -49,9 +49,22 @@ async function executeRecordedRelease({env=process.env,db,emit=console.log,maxMs
  const save=async()=>{const r=await db.query("update hms_tool_instances set draft=$4::jsonb,revision=revision+1,updated_at=now() where tool='player-preparation' and organization=$1 and slug=$2 and draft->>'lease'=$3 returning revision",[owner,slug,token,JSON.stringify(ledger)]);if(r.length!==1)throw Error('Release lease lost');};
  const emitLedger=()=>emit('HMS_RECORDED_LEDGER '+JSON.stringify({...ledger,lease:undefined,leaseUntil:undefined,invariants:undefined,canaryPlayers:undefined}));
  try{
+  // The already-authorized PHM owner POST runs the same worker more cheaply
+  // than long builds. Merge its durable cumulative receipt exactly once;
+  // EUCHL/BNHLH retain the existing trusted build context and access policy.
+  const receipt=JSON.parse(env.HMS_RECORDED_EXTERNAL_RECEIPT??'null');
+  if(receipt){
+   if(receipt.runId!==approvedRun)throw Error('External receipt run mismatch');
+   const external={};for(const k of ['bytes','costUSD','upstream','sourcePages','prepared','batches','exceptions']){
+    const value=receipt[k],previous=ledger.external?.[k]??0;
+    if(typeof value!=='number'||!Number.isFinite(value)||value<previous||k!=='costUSD'&&!Number.isSafeInteger(value))throw Error('Monotonic cumulative operator receipt required');
+    ledger[k]=(ledger[k]??0)+value-previous;external[k]=value;
+   }
+   ledger.external=external;if(ledger.bytes>6e9||ledger.costUSD>2||ledger.upstream>3500)throw Error('Combined forward budget gate');
+  }
   for(const org of orgs){
    if(Date.now()-started>maxMs)break;if(step.startsWith('canary')&&org.code!=='PHM')continue;
-   if(['verify','close'].includes(step)){const r=await worker(org.code,{operation:'repair-inventory'},{env,sql:db});ledger.bytes+=Math.max(50000,r.metrics?.bytes??0);emit('HMS_RECORDED_VERIFY '+JSON.stringify({org:org.code,...r}));if(r.pending!==0||r.scope.some(s=>s.source_pending!==0))throw Error('Population not fully prepared');if(step==='close'&&org.code==='BNHLH')ledger.closed=true;continue;}
+   if(['verify','close'].includes(step)){const r=await worker(org.code,{operation:'repair-inventory'},{env,sql:db});ledger.bytes+=Math.max(50000,r.metrics?.bytes??0);emit('HMS_RECORDED_VERIFY '+JSON.stringify({org:org.code,...r}));if(r.pending!==0||r.scope.some(s=>s.source_pending!==0))throw Error('Population not fully prepared');if(step==='verify'){const {verifyRecordedProfiles}=await import('./player-recorded-verify.mjs');let bytes=0;const at=Date.now();await verifyRecordedProfiles(org,{env,emit,sql:{query:async(t,v=[])=>{const rows=await db.query(t,v);bytes+=Buffer.byteLength(JSON.stringify(v))+Buffer.byteLength(JSON.stringify(rows));if(bytes>10000000)throw Error('Read verification byte bound');return rows;}}});ledger.bytes+=bytes;ledger.costUSD+=(Date.now()-at)/1000*0.00055;}if(step==='close'&&org.code==='BNHLH')ledger.closed=true;continue;}
    if(['sources','players'].includes(step)&&!ledger.canaryVerified)throw Error('Canary not verified');
    if(step==='players'&&!orgs.every(o=>ledger.sourcesDone?.[o.code]))throw Error('Complete source pass required before population preparation');
    if(step==='sources'&&ledger.sourcesDone?.[org.code]||step==='players'&&ledger.playersDone?.[org.code])continue;
