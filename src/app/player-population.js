@@ -33,7 +33,7 @@ async function runPlayerPopulation(org,input,options={}){
   const rows=await sql.query(`select s.player_id from player_intelligence_state s left join player_achievement_jobs j using(organization_id,player_id) where s.organization_id=$1::uuid and s.attempts<5 and s.retry_after<=now() and coalesce(j.attempts,0)<5 and (j.lease_until is null or j.lease_until<now()) and ${repairPendingSQL} and ($6::uuid[] is null or s.player_id=any($6::uuid[])) order by s.player_id limit $5`,[config.id,playerModelVersion,performanceVersion,achievementVersion,batchSize,input.playerIds??null]);
   const playerIds=rows.map(r=>r.player_id);if(!playerIds.length)return done({processed:0});
   const statistics=await repo.drain(config.id,{limit:batchSize,playerIds}),achievements=await ach.drain(config.id,{limit:batchSize,playerIds,orgCode:config.code,timeBudgetMs:Math.max(1000,19000-(Date.now()-started))});
-  return done({processed:playerIds.length,statistics,achievements});
+  return done({processed:playerIds.length,playerIds,statistics,achievements});
  }
 
  if(['catalog','history-page'].includes(input.operation)){

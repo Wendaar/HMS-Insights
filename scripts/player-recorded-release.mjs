@@ -40,7 +40,8 @@ async function executeRecordedRelease({env=process.env,db,emit=console.log,maxMs
   const inv=await recordedInventory({env,db,emit});
   if(inv.organizations.some(o=>!ids.includes(o.id))||inv.states.reduce((n,r)=>n+r.players,0)>3300||inv.games.reduce((n,r)=>n+r.games,0)>3200)throw Error('Approved inventory scope growth gate');
   const ro={query:async(t,v=[])=>{const r=await db.transaction([db.query("set local statement_timeout='10000'"),db.query(t,v)],{readOnly:true,isolationLevel:'RepeatableRead'});return r[1];}};
-  emit('HMS_RECORDED_PREFLIGHT '+JSON.stringify({runId:approvedRun,cutoff,expires,invariants:await releaseInvariants(ro,ids)}));return;
+  emit('HMS_RECORDED_PREFLIGHT '+JSON.stringify({runId:approvedRun,cutoff,expires,invariants:await releaseInvariants(ro,ids)}));
+  emit('HMS_RECORDED_EMPTY_STATES '+JSON.stringify(await ro.query("select organization_id::text,player_id::text,generation,cached_generation,projection->>'modelVersion' model,jsonb_array_length(coalesce(projection->'buckets','[]')) buckets,count(*) over()::int total from player_intelligence_state s where s.organization_id=any($1::uuid[]) and not exists(select 1 from player_intelligence_facts f where f.organization_id=s.organization_id and f.player_id=s.player_id) order by organization_id,player_id limit 5",[ids])));return;
  }
  const token=randomUUID(),started=Date.now();
  const initial={runId:approvedRun,cutoff,bytes:0,costUSD:0.03,upstream:0,batches:0,sourcePages:0,prepared:0,exceptions:0,leaseUntil:0,closed:false};

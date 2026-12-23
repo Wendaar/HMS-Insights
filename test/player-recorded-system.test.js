@@ -36,6 +36,13 @@ test('ordinary ingestion keeps per-player source facts without extra HTTP calls 
  const b=normalizeHmsGame(gameEvents,lineup,null,metadata);assert.deepEqual(b.teamStats,before);assert.ok(Object.keys(b.eventSnapshot.recordedPlayerFacts).length>2);assert.ok(Object.values(b.eventSnapshot.recordedPlayerFacts).every(f=>f.evidence.stars===0));
  const wrong=normalizeHmsGame(gameEvents,lineup,null,{...metadata,HomeTeamGoals:999});assert.equal(wrong.eventSnapshot.recordedTeamTotals,undefined);
 });
+test('a current empty-history state is complete without nonexistent module scopes and never loops',async()=>{
+ const {pg,sql}=await playerDatabase();try{await insertPlayerGame(pg);const call=input=>preparePlayerPopulation('phm',input,{sql,env:playerTestEnv});await call({operation:'repair-players',batchSize:1});await sql.query('delete from player_intelligence_facts');
+ const upgraded=await call({operation:'repair-players',batchSize:1});assert.equal(upgraded.processed,1);assert.equal(upgraded.statistics.saved,1);assert.equal((await call({operation:'repair-inventory'})).pending,0);assert.equal((await call({operation:'repair-players',batchSize:1})).processed,0);
+ await insertPlayerGame(pg,{game:101,player:51});assert.equal((await call({operation:'repair-players',batchSize:1})).statistics.saved,1);assert.equal((await call({operation:'repair-inventory'})).pending,0);
+ await sql.query('delete from player_intelligence_modules where player_id=$1',[id(51)]);assert.equal((await call({operation:'repair-inventory'})).pending,1);assert.equal((await call({operation:'repair-players',batchSize:1})).statistics.saved,1);assert.equal((await call({operation:'repair-inventory'})).pending,0);
+ }finally{await pg.close();}
+});
 
 test('model/source race cannot publish half-updated modules; the previous prepared profile remains readable',async()=>{
  const {pg,sql,repo}=await playerDatabase();try{await insertPlayerGame(pg,{goalie:true});await repo.drain(id(1));
