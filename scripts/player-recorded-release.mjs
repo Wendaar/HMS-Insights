@@ -7,6 +7,8 @@ import {organizationConfig} from '../src/app/organizations.js';
 import {recordedInventory} from './player-recorded-inventory.mjs';
 import {playerRecordedFactSQL} from '../src/infrastructure/player-recorded-fact.js';
 import {recordedPlayerFact} from '../src/domain/player-recorded-fact.js';
+import {performanceVersion} from '../src/domain/player-performance.js';
+import {achievementVersion} from '../src/domain/player-achievements.js';
 
 export const approvedRun='30afa35a-6088-4d8c-a8ec-906c40b9ec8c';
 const cutoff='2026-12-23T15:30:15.132Z',expires='2026-12-24T15:30:15.132Z';
@@ -93,6 +95,12 @@ async function executeRecordedRelease({env=process.env,db,emit=console.log,maxMs
     const row=(await db.query(`select f.role,${playerRecordedFactSQL} fact from player_intelligence_facts f join games g on g.game_id=f.game_id and g.organization_id=f.organization_id where f.organization_id=$1::uuid and f.game_id=$2::uuid and f.player_id='f4f5d9c6-b405-4b68-b366-53dcb40d2900'::uuid`,[org.id,canary]))[0],fact=row&&recordedPlayerFact(row.fact,row.role);
     if(!fact||fact.saves!==27||fact.ga!==9||fact.pim!==1.75||fact.evidence?.stars!==0)throw Error('Canary exact source metrics failed');ledger.canaryVerified=true;emit('HMS_RECORDED_CANARY_VERIFIED '+JSON.stringify({saves:fact.saves,ga:fact.ga,pim:fact.pim,stars:fact.evidence.stars}));
    }
+  }
+  if(step==='verify'){
+   const inventory=await recordedInventory({env:{...env,HMS_RECORDED_PHASE:'inventory'},db:neon(env.DATABASE_URL),emit});
+   ledger.bytes+=Buffer.byteLength(JSON.stringify(inventory))+20000;
+   if(inventory.states.some(r=>r.players!==r.convention_current)||inventory.modules.some(r=>r.model_version!==performanceVersion)||inventory.achievements.some(r=>r.model_version!==achievementVersion))throw Error('Old population projections remain');
+   emit('HMS_RECORDED_POPULATION_VERIFIED '+JSON.stringify({profiles:inventory.states.reduce((n,r)=>n+r.players,0),performanceProjections:inventory.modules.reduce((n,r)=>n+r.projections,0),achievementProjections:inventory.achievements.reduce((n,r)=>n+r.projections,0),oldModels:0}));
   }
  }finally{ledger.leaseUntil=0;await save();emitLedger();}
 }
