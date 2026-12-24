@@ -1,4 +1,8 @@
-# Player Universe — whole-system production rollout proposal
+# Player Universe — whole-system production rollout
+
+## Completed data update — 24 December 2026
+
+The [production result](PRODUCTION-RESULT.md) records all-scope acceptance: 3,118 current states, zero pending/old models, 3,165 source GETs for 3,165 existing games, 320 recovered lineup contributions and a closed operation ledger. Conservative accounting is 3,470,864,147 bytes and USD1.8261 estimated infrastructure usage; the 4 GB/USD1 rollback reserves remain untouched. This cleanup removes the temporary write activation from current code. Final deployment/smoke confirmation is recorded in PR120 delivery status. The runbook below preserves the approved execution and rollback procedure; earlier proposal/approval gates are resolved.
 
 ## Approved activation — 23 December 2026
 
@@ -14,9 +18,9 @@ During preparation, the operator detected repeated selection of two empty histor
 
 This replaces the previous two-person /234-contribution proposal. Read the [approved request](SYSTEM-REQUEST.md), [implementation/evidence](ACCEPTANCE.md) and [inventory](evidence/system-validation.json).
 
-**Current state:** implementation and isolated validation complete; production data unchanged. The production-write build-hook activation was rejected by automatic approval review pending explicit owner approval for the system-wide release. This PR contains only the read-only inventory build hook. Do not execute worker operations indirectly to bypass that rejection. After approval, add/review the bounded activation wrapper through the established protected production execution mechanism. Do not request or export DATABASE_URL, change tenant permissions, create another service, add a cron, or run repairs from visitor traffic.
+**Current state:** production data verified and the approved run closed. The temporary write runner is removed by this cleanup; only explicit read-only inventory activation remains. Any future system-wide write requires its own approved scope and bounded operator. Do not request/export DATABASE_URL, expand tenant permissions, create another service/cron or run repairs from visitor traffic.
 
-## Scope and proposed limits — require approval
+## Approved scope and limits
 
 - Existing-game population: PHM3,137 games /2,693 baseline profiles; EUCHL3 /79; BNHLH25 /346. Total3,165 existing games /3,118 baseline profiles. All their actual lineup members and all affected scopes are included. Recovered missing members can increase the count; preserve publication and portrait grants.
 - No new historical game imports, canonical event reimport, migration015 replay or deletion of earlier successful PR119 corrections.
@@ -64,7 +68,7 @@ The current storage unit is a profile overview plus scoped performance bundles, 
 
 Future presentation-only changes need no data preparation or model-version bump. An ordinary game/stat correction uses the existing affected-player path, not a global population drain; it may rebuild those players' bundled scopes. A calculation change requires an explicit dependency/scope decision: do not automatically bump all three global model versions. Under today's coarse cache boundaries, a genuinely shared semantic change may justify a reviewed wider upgrade; the implementation does not promise field-level selective invalidation. The protected population repair is never triggered by profile visits or an ordinary build.
 
-**Technical GO:** the isolated-validated one-time upgrade is suitable within the current architecture, with source completion first and one final stale-profile preparation pass (plus the canary and genuine concurrent-update retries). Production GO remains contingent on explicit release/budget approval, successful planned preflight/canary and durable global budget enforcement. No production writes or new broad audit were performed for this efficiency review; the proposed limits are ceilings, not usage targets.
+**Technical GO:** whole-system production validation passed under the owner's accepted lineup/team-fallback policy. Source completion preceded the final preparation pass; a discovered empty-state completion loop was fixed and regression-tested before resuming the remaining work. Successful models and source pages were skipped. The limits are ceilings, not usage targets. The production result records actual accounting, source limitations and final acceptance evidence.
 
 ## Final acceptance
 

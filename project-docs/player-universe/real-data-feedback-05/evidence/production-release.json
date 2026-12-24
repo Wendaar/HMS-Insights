@@ -1,0 +1,208 @@
+{
+  "verifiedAt": "2026-12-24T01:13:39.595Z",
+  "runId": "30afa35a-6088-4d8c-a8ec-906c40b9ec8c",
+  "closed": true,
+  "scope": {
+    "profiles": 3118,
+    "profilesWithHistory": 3115,
+    "emptyHistoricalStates": 3,
+    "games": 3165,
+    "organizations": [
+      {
+        "code": "PHM",
+        "profiles": 2693,
+        "pending": 0,
+        "games": 3137,
+        "sourcePending": 0,
+        "sourceCached": 3137,
+        "contributionsBefore": 79642,
+        "contributionsAfter": 79936,
+        "recoveredContributions": 294
+      },
+      {
+        "code": "EUCHL",
+        "profiles": 79,
+        "pending": 0,
+        "games": 3,
+        "sourcePending": 0,
+        "sourceCached": 3,
+        "contributionsBefore": 129,
+        "contributionsAfter": 129,
+        "recoveredContributions": 0
+      },
+      {
+        "code": "BNHLH",
+        "profiles": 346,
+        "pending": 0,
+        "games": 25,
+        "sourcePending": 0,
+        "sourceCached": 25,
+        "contributionsBefore": 589,
+        "contributionsAfter": 615,
+        "recoveredContributions": 26
+      }
+    ]
+  },
+  "models": {
+    "old": 0,
+    "performanceProjections": 180480,
+    "achievementProjections": 89152
+  },
+  "sourceReads": 3165,
+  "recoveredContributions": 320,
+  "budget": {
+    "accountedLogicalBytes": 3470864147,
+    "forwardLimitBytes": 6000000000,
+    "rollbackReserveBytes": 4000000000,
+    "totalLimitBytes": 10000000000,
+    "costEstimateUSD": 1.8260599170200018,
+    "costLimitUSD": 3,
+    "rollbackCostReserveUSD": 1,
+    "overheadAllowanceBytes": 250000000,
+    "retainedUnknownReservationBytes": 20200000,
+    "providerInvoiceVerified": false
+  },
+  "validation": {
+    "allScopePendingZero": true,
+    "sourcePendingZero": true,
+    "liveProfileRoleSamples": 15,
+    "profileSamplesByOrg": [
+      {
+        "org": "PHM",
+        "samples": 7
+      },
+      {
+        "org": "EUCHL",
+        "samples": 4
+      },
+      {
+        "org": "BNHLH",
+        "samples": 4
+      }
+    ],
+    "publicAPIExamples": 3,
+    "extras": true,
+    "icerink": true,
+    "desktopMobile": [
+      {
+        "width": 1280,
+        "status": 200,
+        "viewport": 1280,
+        "document": 1280
+      },
+      {
+        "width": 390,
+        "status": 200,
+        "viewport": 390,
+        "document": 390
+      }
+    ],
+    "jsErrors": 0,
+    "environmentDomainsPortalsUnchanged": true,
+    "cronSchedulesUnchanged": true,
+    "cronHostsFollowProductionDeployment": true,
+    "canonicalSnapshotsAndPublicationInvariantsPassed": true,
+    "productRegressions": {
+      "tests": 849,
+      "passed": 849,
+      "failed": 0
+    }
+  },
+  "comparisons": [
+    {
+      "name": "hadrbolec",
+      "before": {
+        "appearances": 183,
+        "saves": 4672,
+        "ga": 820,
+        "savePercentage": null,
+        "pim": null,
+        "stars": 2
+      },
+      "after": {
+        "appearances": 192,
+        "saves": 4878,
+        "ga": 1184,
+        "savePercentage": 80.46849224678324,
+        "pim": 1.75,
+        "stars": 4
+      }
+    },
+    {
+      "name": "urban",
+      "before": {
+        "appearances": 213,
+        "pim": 50.75,
+        "stars": 11
+      },
+      "after": {
+        "appearances": 213,
+        "pim": 50.75,
+        "stars": 15
+      }
+    }
+  ],
+  "urban2024_25": {
+    "stars": 3,
+    "kostiConfirmedZero": true
+  },
+  "sourceExceptions": [
+    {
+      "org": "PHM",
+      "exceptions": [
+        {
+          "reason": "Ambiguous source player",
+          "occurrences": 83,
+          "games": 3
+        },
+        {
+          "reason": "HMS-GameStars-unavailable",
+          "occurrences": 136,
+          "games": 6
+        },
+        {
+          "reason": "HMS-penalty-duration-unavailable",
+          "occurrences": 47,
+          "games": 44
+        },
+        {
+          "reason": "Source game identity mismatch",
+          "occurrences": 1,
+          "games": 1
+        },
+        {
+          "reason": "Source player role/team mismatch",
+          "occurrences": 24,
+          "games": 24
+        },
+        {
+          "reason": "source-lineup-without-position",
+          "occurrences": 115,
+          "games": 94
+        }
+      ]
+    },
+    {
+      "org": "EUCHL",
+      "exceptions": []
+    },
+    {
+      "org": "BNHLH",
+      "exceptions": [
+        {
+          "reason": "HMS-penalty-duration-unavailable",
+          "occurrences": 1,
+          "games": 1
+        }
+      ]
+    }
+  ],
+  "activationCleanup": {
+    "ledgerClosed": true,
+    "removedFromCurrentCode": true,
+    "writeFlagsRejectedBeforeDatabaseAccess": true,
+    "deploymentVerification": "Final production deployment identity and post-cleanup smoke are recorded in PR120 delivery status."
+  },
+  "publicVerifiedAt": "2026-12-24T01:04:51.224Z",
+  "generatedAt": "2026-12-24T01:16:51.709Z"
+}

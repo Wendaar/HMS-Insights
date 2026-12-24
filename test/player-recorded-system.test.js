@@ -68,8 +68,8 @@ test('a later-ID canary never advances the whole-population cursor or skips earl
  }finally{await pg.close();}
 });
 
-test('unapproved production write activation fails before any legacy migration hook or database access',()=>{
- const script=new URL('../scripts/build-media-client.js',import.meta.url),r=spawnSync(process.execPath,['--input-type=module','-e','await import('+JSON.stringify(script.href)+')'],{windowsHide:true,encoding:'utf8',env:{...process.env,VERCEL_ENV:'production',VERCEL_PROJECT_ID:'isolated-test',DATABASE_URL:'',HMS_RECORDED_PHASE:'source',HMS_EVIDENCE_PHASE:'migrate'}});assert.notEqual(r.status,0);assert.match(r.stderr,/Only read-only recorded-stat inventory is activated/);
+test('completed production write activation fails before any legacy migration hook or database access',()=>{
+ const script=new URL('../scripts/build-media-client.js',import.meta.url);for(const phase of ['source','release']){const r=spawnSync(process.execPath,['--input-type=module','-e','await import('+JSON.stringify(script.href)+')'],{windowsHide:true,encoding:'utf8',env:{...process.env,VERCEL_ENV:'production',VERCEL_PROJECT_ID:'isolated-test',DATABASE_URL:'',HMS_RECORDED_PHASE:phase,HMS_EVIDENCE_PHASE:'migrate'}});assert.notEqual(r.status,0);assert.match(r.stderr,/Only read-only recorded-stat inventory is activated/);}
 });
 
 test('ordinary non-PHM imports prepare the affected identities and their own tenant achievements',async()=>{
