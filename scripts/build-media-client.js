@@ -43,3 +43,5 @@ if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF ==
     const {checkGeneralArchive}=await import('../photo-archive/picker-readcheck.mjs');await checkGeneralArchive();
   }
 }
+
+if(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='codex/arena-show-v2-2'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE||'').includes('[announcer-account-check]')){const {announcerAccountProbe}=await import('./announcer-account-probe.mjs');await announcerAccountProbe();}
