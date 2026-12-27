@@ -36,18 +36,19 @@ export function showControlFeed(detail,response,roster=[],{match,metadata}={}){
       const side=same(tid,teamId('home'))?'home':same(tid,teamId('away'))?'away':null;if(!side){omitted++;continue;}
       const p=player(type==='goal'?e.scoredByPlayerId:e.penalizedPlayerId,type==='goal'?e.ScoredByPlayer:e.PenalizedPlayer,side);
       const clock=eventClock(e.gameTime)===null?null:String(e.gameTime),period=eventPeriod(e.period);
-      let announcement,penaltyClause;
+      let announcement,penaltyClause,goalFacts;
       if(type==='goal'){
         const verified=match?.coverage==='matches-score'&&match.ordered?match.goals.find(g=>same(g.id,id)):null;
         const score=verified?.scoreAfter,n=score?.[side],ordinal=ordinals[n];
         const assists=[player(e.assistedBy1PlayerId,e.AssistedBy1Player,side),player(e.assistedBy2PlayerId,e.AssistedBy2Player,side)].filter(a=>a.name);
+        goalFacts={side,team:teamName(side),clock,scorer:{name:p.name,number:p.number},assists,score:score??null};
         announcement=spokenClock(clock)+(ordinal?`${ordinal} branku týmu ${teamName(side)} vstřelil `:`Gól týmu ${teamName(side)}! `)+(p.name?`${ordinal?'hráč':'Střelec, hráč'} ${playerText(p)}!`:ordinal?'hráč neuvedený v zápisu.':'')+(assists.length?` ${assists.length===1?'Asistoval hráč':'Asistovali hráči'} ${assists.map(playerText).join('; a ')}.`:'')+(score?` Stav utkání ${spokenNumber(score.home)} ${spokenNumber(score.away)}.`:'');
       }else{
         const details=penaltyDetails(e),kind=penaltyLabel(details.type?.name),reason=penaltyLabel(details.subtype?.name);
         penaltyClause=`${p.name?`hráč ${playerText(p)}, tým`:'hráč týmu'} ${teamName(side)}${kind?`; ${kind}`:''}${reason?`; ${reason}`:''}`;
         announcement=spokenClock(clock)+`Vyloučen ${penaltyClause}.`;
       }
-      events.push({id:`${type}:${id.toLowerCase()}`,type,side,period,clock,text:announcement,...(penaltyClause?{penaltyClause}:{})});
+      events.push({id:`${type}:${id.toLowerCase()}`,type,side,period,clock,text:announcement,...(goalFacts?{goal:goalFacts}:{}),...(penaltyClause?{penaltyClause}:{})});
     }
   }
   events.sort((a,b)=>(a.period??0)-(b.period??0)||(eventClock(a.clock)??0)-(eventClock(b.clock)??0)||a.id.localeCompare(b.id));

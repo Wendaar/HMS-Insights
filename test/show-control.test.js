@@ -68,18 +68,20 @@ function audioHarness(){
   const synth={cancel(){},pause(){},resume(){},speak(u){spoken.push(u);}};
   return {audio:new ShowAudio({synth,AudioClass:FakeAudio,Utterance:class{constructor(text){this.text=text;}}}),spoken,tracks};
 }
-test('speech ducks both channels and STOP cancels callbacks without marking an event Done',async()=>{
+test('speech replaces all tracks by default; STOP cancels callbacks without marking Done',async()=>{
   const {audio,spoken,tracks}=audioHarness(),states=[];
-  await audio.play(new Blob(['own audio']),'bed',{loop:true});await audio.play(new Blob(['own effect']),'effect');
-  audio.speak('Gól',null,status=>states.push(status));assert.equal(tracks[0].volume,audio.volume*audio.duck);
-  assert.equal(tracks[1].volume,audio.volume*audio.duck);
-  const stale=spoken[0];audio.stop();assert.deepEqual(states,['New']);stale.onend();assert.deepEqual(states,['New']);assert.equal(audio.speaking,false);assert.deepEqual(audio.tracks,{});assert.ok(tracks.every(t=>t.paused));
+  await audio.play(new Blob(['music']),'bed');await audio.play(new Blob(['effect']),'effect');
+  assert.equal(tracks[0].paused,true);assert.equal(Object.keys(audio.tracks).length,1);
+  audio.speak('Gól',null,status=>states.push(status));assert.deepEqual(audio.tracks,{});assert.ok(tracks.every(t=>t.paused));
+  const stale=spoken[0];audio.stop();stale.onend();assert.deepEqual(states,['New']);assert.equal(audio.speaking,false);
 });
-test('natural completion marks Done and restores volume; replacing tracks leaves a single bed',async()=>{
-  const {audio,spoken,tracks}=audioHarness(),states=[];
-  await audio.play(new Blob(['mix']),'bed');audio.speak('Gól',null,s=>states.push(s));spoken[0].onend();assert.deepEqual(states,['Done']);assert.equal(tracks[0].volume,audio.volume);
-  await audio.play(new Blob(['mix2']),'bed');assert.equal(tracks[0].paused,true);assert.equal(Object.keys(audio.tracks).length,1);audio.stop();
+test('explicit ducking preserves only the bed and restores it on natural completion',async()=>{
+  const {audio,spoken,tracks}=audioHarness(),states=[];audio.duckEnabled=true;
+  await audio.play(new Blob(['mix']),'bed');audio.speak('Gól',null,s=>states.push(s));assert.equal(tracks[0].volume,audio.volume*audio.duck);
+  spoken[0].onend();assert.deepEqual(states,['Done']);assert.equal(tracks[0].volume,audio.volume);
+  await audio.play(new Blob(['effect']),'effect');assert.equal(tracks[0].paused,true);assert.equal(Object.keys(audio.tracks).length,1);audio.stop();
 });
+
 test('speech completion/cancellation targets the current event after any number of LIVE reconciliations',()=>{
   const original=feed().events;let rows=reconcile([],original,['goal']),id=rows[0].id,revision=signature(rows[0]);
   rows[0].status='Playing';const old=rows[0];for(let i=0;i<3;i++)rows=reconcile(rows,original,['goal']);assert.notEqual(rows[0],old);
@@ -104,7 +106,7 @@ test('Czech pronunciation dictionary changes speech only, with explicit language
 });
 test('timed pauses keep music ducked and Playing active until the final segment, respecting pause/resume',async()=>{
   const {audio,spoken}=audioHarness(),states=[];audio.pauseMs=10;audio.speak('Číslo osm, Kyle Poirier. PHM Cup.',null,s=>states.push(s));
-  assert.equal(spoken[0].rate,.9);spoken[0].onend();assert.equal(audio.speaking,true);assert.deepEqual(states,[]);
+  assert.equal(spoken[0].rate,1.15);spoken[0].onend();assert.equal(audio.speaking,true);assert.deepEqual(states,[]);
   await new Promise(r=>setTimeout(r,25));assert.equal(spoken[1].text,'Kajl Poariér.');audio.pause();spoken[1].onend();await new Promise(r=>setTimeout(r,25));assert.equal(spoken.length,2);
   await audio.resume();assert.equal(spoken[2].text,'PHM Kap.');spoken[2].onend();assert.deepEqual(states,['Done']);assert.equal(audio.speaking,false);
 });
