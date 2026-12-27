@@ -1,5 +1,6 @@
-export const mediaKinds=['pregame','puckdrop','goal','powerplay','ingame','victory'];
-export const mediaLabels={pregame:'Pregame mix',puckdrop:'Puck drop',goal:'Goal song / horn',powerplay:'Power play',ingame:'In-game mix',victory:'Victory song',ad:'Reklama / znělka sponzora'};
+import {effectSlots} from '../show-control/arena.js';
+export const mediaKinds=['pregame','puckdrop','goal','powerplay','ingame','victory',...effectSlots.map(([key])=>key)];
+export const mediaLabels={...Object.fromEntries(effectSlots),pregame:'Pregame mix',puckdrop:'Puck drop',goal:'Goal song / horn',powerplay:'Power play',ingame:'In-game mix',victory:'Victory song',ad:'Reklama / znělka sponzora'};
 export const mappingKey=b=>[b.scope,b.targetId??'',b.cue,b.side].join(':');
 export const maxBlobBytes=512*1024*1024;
 export const audioTypes={mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',m4a:'audio/mp4',aac:'audio/aac',flac:'audio/flac',webm:'audio/webm'};
@@ -17,7 +18,7 @@ export function mediaPath(value){
 }
 export function resolveMedia(config,assets,{org,gameId,homeId,awayId,cue,side}){
   if(config?.org!==org)return null;
-  const team=side==='away'?awayId:homeId,eq=(a,b)=>String(a??'').toLowerCase()===String(b??'').toLowerCase();
+  const team=side==='both'?null:side==='away'?awayId:homeId,eq=(a,b)=>String(a??'').toLowerCase()===String(b??'').toLowerCase();
   let candidates;
   if(cue.startsWith('ad:hms:'))candidates=[{scope:'sponsor',targetId:cue.slice(7),cue:'ad',side:'both'}];
   else candidates=[{scope:'game',targetId:gameId,cue,side},{scope:'game',targetId:gameId,cue,side:'both'},{scope:'team',targetId:team,cue,side:'both'},{scope:'default',targetId:null,cue,side},{scope:'default',targetId:null,cue,side:'both'}];

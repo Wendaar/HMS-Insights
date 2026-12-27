@@ -9,7 +9,7 @@ try{
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const context=await browser.newContext({viewport:{width:360,height:900}}),page=await context.newPage(),errors=[];await page.clock.install();
   async function finishSpeech(){for(let i=0;i<60;i++){if(await page.locator('.event[data-status=Playing]').count()===0)return;await page.evaluate(()=>window.showTest.spoken.at(-1).onend());await page.clock.fastForward(700);}throw new Error('Speech did not finish');}
-  page.on('pageerror',error=>errors.push(error.message));
+  page.on('pageerror',error=>{errors.push(error.message);console.error(error.message);});
   await page.addInitScript(()=>{
     window.showTest={spoken:[],tracks:[]};
     Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{voiceURI:'test-cs',name:'Testovací český hlas',lang:'cs-CZ',localService:true}],addEventListener(){},cancel(){},pause(){},resume(){},speak(u){window.showTest.spoken.push(u);}}});
@@ -25,7 +25,7 @@ try{
     return route.fulfill({json:q.has('catalog')?{organizations:[{code:'PHM',name:'PHM · testovací fixture'},{code:'EUCHL',name:'EUCHL · testovací fixture'}]}:{source:'HMS',items:omitSchedule?[]:[{gameId:id,date:'2026-10-31',status:'RUNNING',home,away}],hasMore:false}});
   });
   await context.route('**/api/broadcast?*',route=>failed?route.fulfill({status:503,json:{error:'Testovaný výpadek API'}}):route.fulfill({json:{schemaVersion:1,org:new URL(route.request().url()).searchParams.get('org'),gameId:id,home,away,showControl:{events:[{id:'goal:1',type:'goal',side:'home',period:1,clock:'03:20',text:liveText}],types:['goal','penalty'],omitted:0}}}));
-  await page.goto(root+'/studio/announcer');await page.locator('#org:not([disabled])').waitFor();
+  await page.goto(root+'/studio/announcer');await page.locator('#org:not([disabled])').waitFor({state:'attached'});await page.locator('#matchSettings').evaluate(el=>el.open=true);
   await page.selectOption('#mode','test');await page.click('#addTest');assert.equal(await page.locator('.event').count(),1);
   await page.click('#duplicateTest');assert.equal(await page.locator('.event').count(),1);
   await page.locator('.event .play').click();assert.equal(await page.locator('.event').getAttribute('data-status'),'Playing');
