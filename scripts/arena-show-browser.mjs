@@ -35,7 +35,7 @@ try{
   async function clearLog(){await page.click('#stop');await page.evaluate(()=>{window.arenaTest.spoken=[];window.arenaTest.tracks=[];});}
   await page.goto(root+'/show-control?org=PHM');await page.locator('#org:not([disabled])').waitFor({state:'attached'});
   await setup();await page.selectOption('#mode','manual');await page.locator('#arenaSetup[open]').waitFor();
-  await page.fill('#homeName','Spiders');await page.fill('#awayName','Smíchov');await page.fill('#homeShort','SPI');await page.fill('#homePronunciation','Spajdrs');await page.click('#saveTeams');await page.selectOption('#hype','home');
+  await page.fill('#homeName','Spiders');await page.fill('#awayName','Smíchov');await page.fill('#homeShort','SPI');await page.fill('#homePronunciation','Spajdrs');await page.click('#saveTeams');await page.locator('[data-hype=home]').click();
   assert.equal(await page.locator('#rate').inputValue(),'1.15');
   await page.click('#openGoal');await page.fill('#manualClock','14:16');await page.fill('#manualNumber','78');await page.fill('#manualName','Martin Misík');await page.fill('#assist1','Jan Novák');await page.fill('#assist2','Petr Svoboda');await page.fill('#scoreHome','3');await page.fill('#scoreAway','2');
   const remoteBefore=requests.filter(r=>/api\/(broadcast|studio|sponsors)/.test(r.url)).length;
