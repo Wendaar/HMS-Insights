@@ -1,3 +1,5 @@
+import {createAnnouncerHandler} from './web/announcer-handler.js';
+const announcerHandler=createAnnouncerHandler();
 import {createWidgetsHandler} from './web/widgets-handler.js';
 import {createPlayersHandler} from './web/players-handler.js';
 import {createVirtualCameraHandler} from './web/virtual-camera-handler.js';
@@ -187,6 +189,10 @@ export const server = createServer(async (request, response) => {
     response.setHeader('content-security-policy',"default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' blob: https://prod-hms-wootera.s3.eu-central-1.amazonaws.com https://hockeymanagementsystem.s3.amazonaws.com; base-uri 'none'; form-action 'self'; frame-ancestors "+(url.pathname.startsWith('/control')?"'none'":'*'));
     response.end(request.method==='HEAD'?undefined:await readFile(join(publicDirectory,'team-comparison',name)));return;
   }
+  if(url.pathname==='/api/show-announcer'){
+    request.query=Object.fromEntries(url.searchParams);if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>7000){response.writeHead(413);response.end();return;}}request.body=body;}
+    await announcerHandler(request,{once:(...args)=>response.once(...args),off:(...args)=>response.off(...args),get writableEnded(){return response.writableEnded;},setHeader:(k,v)=>response.setHeader(k,v),status(code){response.statusCode=code;return this;},json(body){response.setHeader('content-type','application/json');response.end(JSON.stringify(body));},send(body){response.end(body);}});return;
+  }
   if(url.pathname==='/api/media-mapping'||url.pathname==='/api/game-summary'&&url.searchParams.get('view')==='media-mapping'){
     request.query=Object.fromEntries(url.searchParams);
     if(request.method==='POST'){let body='';for await(const chunk of request){body+=chunk;if(Buffer.byteLength(body)>100000){response.writeHead(413);response.end();return;}}request.body=body;}
@@ -325,7 +331,7 @@ export const server = createServer(async (request, response) => {
     response.setHeader('content-type',url.pathname.endsWith('.css')?'text/css':'font/woff2');
     response.end(await readFile(join(publicDirectory,url.pathname)));return;
   }
-  if(['/studio/announcer','/studio/announcer/','/show-control','/show-control/'].includes(url.pathname)||/^\/show-control\/(index.html|app.js|model.js|audio.js|speech.js|arena.js|style.css)$/.test(url.pathname)){
+  if(['/studio/announcer','/studio/announcer/','/show-control','/show-control/'].includes(url.pathname)||/^\/show-control\/(index.html|app.js|model.js|audio.js|speech.js|arena.js|announcer.js|voice-chain.js|style.css)$/.test(url.pathname)){
     const name=/\.(html|js|css)$/.test(url.pathname)?url.pathname.split('/').pop():'index.html';
     response.setHeader('content-type',name.endsWith('.html')?'text/html; charset=utf-8':name.endsWith('.css')?'text/css':'text/javascript');
     response.setHeader('cache-control','no-cache');response.setHeader('x-robots-tag','noindex, nofollow');

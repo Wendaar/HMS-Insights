@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {server} from '../src/server.js';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+await mkdir('artifacts/announcer',{recursive:true});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const root='http://127.0.0.1:'+server.address().port;
+let browser;try{
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ const context=await browser.newContext({viewport:{width:360,height:900}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
+ let calls=0,fail=false;
+ await context.route('**/api/studio?*',r=>r.fulfill({json:new URL(r.request().url()).searchParams.has('catalog')?{organizations:[{code:'PHM',name:'PHM fixture'},{code:'EUCHL',name:'EUCHL fixture'}]}:{items:[],hasMore:false}}));
+ await context.route('**/api/sponsors?*',r=>r.fulfill({json:{items:[],bindings:[]}}));
+ await context.route('**/api/media-mapping?*',r=>{const org=new URL(r.request().url()).searchParams.get('org');return r.fulfill({json:{org,assets:[],config:{org,bindings:[],announcer:{enabled:org==='PHM',defaultProvider:'system'}}}});});
+ await context.route('**/api/show-announcer?*',async r=>{const action=new URL(r.request().url()).searchParams.get('action');if(action==='access')return r.fulfill({json:{authorized:true,configured:true}});if(action==='generate'){calls++;if(fail)return r.fulfill({status:503,json:{code:'provider_access',error:'Fixture: provider unavailable'}});return r.fulfill({contentType:'audio/wav',body:await readFile('public/media/audio/shared/test-tone.wav'),headers:{'x-announcer-cache':'miss','x-announcer-characters':'30','x-announcer-credits':'30'}});}return r.fulfill({json:{}});});
+ await page.goto(root+'/show-control?org=PHM');await page.locator('#announcerPanel').evaluate(e=>e.open=true);await page.waitForFunction(()=>!document.querySelector('#announcerProvider option[value=elevenlabs]').disabled);assert.equal(calls,0);
+ await page.selectOption('#announcerProvider','elevenlabs');await page.waitForFunction(()=>document.querySelector('#aiAccess').hidden,{},{timeout:5000});
+ await page.locator('#voiceTest').evaluate(e=>e.closest('details').open=true);await page.click('#voiceTest');await page.waitForFunction(()=>document.querySelector('#now').textContent.includes('Hlasatel'));await page.waitForFunction(()=>document.querySelector('#now').textContent==='Žádný zvuk nehraje');assert.equal(calls,1);
+ await page.click('#voiceTest');await page.waitForFunction(()=>document.querySelector('#now').textContent.includes('Hlasatel'));await page.click('#stop');assert.equal(calls,1);assert.match(await page.locator('#announcerLatency').textContent(),/Kliknutí/);
+ // Real native Web Audio graph rendered offline; assert limiter headroom at the highest user gain.
+ const peak=await page.evaluate(async()=>{const {voiceLimiterCurve}=await import('/show-control/voice-chain.js');const c=new OfflineAudioContext(1,44100,44100),source=c.createBufferSource(),b=c.createBuffer(1,44100,44100);for(let i=0;i<44100;i++)b.getChannelData(0)[i]=Math.sin(i*.1);source.buffer=b;const g=c.createGain();g.gain.value=2;const limiter=c.createWaveShaper();limiter.curve=voiceLimiterCurve();limiter.oversample='4x';source.connect(g).connect(limiter).connect(c.destination);source.start();const rendered=await c.startRendering();return rendered.getChannelData(0).reduce((p,x)=>Math.max(p,Math.abs(x)),0);});assert.ok(peak<.9&&peak>.5);
+ fail=true;await page.locator('#quick').evaluate(e=>e.open=true);await page.fill('#customText','Jedinečný test chyby poskytovatele.');await page.click('#sayCustom');await page.waitForFunction(()=>!document.querySelector('#fallbackSystem').hidden);assert.equal(calls,2);await page.click('#fallbackSystem');assert.equal(await page.inputValue('#announcerProvider'),'system');assert.equal(calls,2);
+ await page.screenshot({path:'artifacts/announcer/operator-360.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.locator('#matchSettings').evaluate(e=>e.open=true);await page.selectOption('#org','EUCHL');await page.waitForFunction(()=>document.querySelector('#announcerProvider').value==='system'&&document.querySelector('#announcerProvider option[value=elevenlabs]').disabled);assert.equal(calls,2);assert.deepEqual(errors,[]);
+ const report={result:'passed',paidRequests:0,checks:['no generation on open','native Web Audio decode/end','device cache replay','STOP','latency display','explicit fallback without retry/replay','offline limiter headroom','360px layout','organization AI isolation'],peak,limitations:['Synthetic WAV fixture; no ElevenLabs quality, credits or latency claim']};await writeFile('artifacts/announcer/browser-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
