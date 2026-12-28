@@ -26,7 +26,7 @@ export const defaultGoalTemplates={neutral:base(),hype:{...base(),time:{rate:.98
 export function goalTemplates(value){return Object.fromEntries(['neutral','hype'].map(mode=>[mode,Object.fromEntries(templateParts.map(([key])=>{const input=value?.[mode]?.[key],fallback=defaultGoalTemplates[mode][key];return [key,Object.fromEntries([['rate',.75,1.25],['pitch',.7,1.3],['pauseMs',0,1000]].map(([prop,min,max])=>[prop,Number.isFinite(input?.[prop])&&input[prop]>=min&&input[prop]<=max?input[prop]:fallback[prop]]))];}))]));}
 export function goalPlan(input,hype='neutral',teams={},templates){
   const g=normalizeGoal(input),favored=hype===g.side,styles=goalTemplates(templates)[favored?'hype':'neutral'];
-  const steps=[{slot:'announcement-intro'}],say=(key,text)=>{if(!text)return;const {rate,pitch,pauseMs}=styles[key];steps.push({text,rate,pitch});if(pauseMs)steps.push({pauseMs});};
+  const steps=[{slot:'announcement-intro'}],say=(key,text)=>{if(!text)return;const {rate,pitch,pauseMs}=styles[key];steps.push({text,rate,pitch,delivery:favored?'hype':'neutral'});if(pauseMs)steps.push({pauseMs});};
   say('time',clockText(g.clock));say('goal',`Gól${g.team?' týmu '+g.team:''}!`);
   if(playerText(g.scorer))say('scorer','Střelcem gólu je hráč '+playerText(g.scorer)+'.');
   steps.push({slot:'goal-accent'});

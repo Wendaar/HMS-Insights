@@ -1,3 +1,4 @@
+import {createAnnouncerCache} from '../app/announcer-cache.js';
 import {createMediaBlob} from '../app/media-blob.js';
 import {organizationEntry,organizationConfig} from '../app/organizations.js';
 import {hasBearerSecret} from '../security/bearer-secret.js';
@@ -8,7 +9,7 @@ import {fetchGameDetail,hmsConfigFromEnv} from '../hms/client.js';
 export const mediaTool=env=>env.VERCEL_ENV==='production'?'media-mapping':'media-mapping-preview';
 export function createMediaMappingHandler(options={}){
   const env=options.env??process.env,store=options.store??toolStore({env,tool:mediaTool(env)});
-  const blob=options.blob??createMediaBlob({env});
+  const blob=options.blob??createMediaBlob({env}),announcerCache=options.announcerCache??createAnnouncerCache({env});
   return async(req,res)=>{
     res.setHeader('cache-control','no-store');res.setHeader('x-content-type-options','nosniff');res.setHeader('referrer-policy','no-referrer');
     const fail=(code,error)=>res.status(code).json({error});const q=req.query??{},action=q.action??'public';
@@ -31,10 +32,10 @@ export function createMediaMappingHandler(options={}){
         const uploaded=await blob.assets(org.code,{refresh:true});return res.status(200).json({org:org.code,assets:[...await(options.readAssets??readMediaAssets)(org.code),...uploaded]});
       }
       let blobAssets=[],blobAvailable=blob.ready();try{blobAssets=await blob.assets(org.code);}catch{blobAvailable=false;}
-      const assets=[...await(options.readAssets??readMediaAssets)(org.code),...blobAssets],empty={schemaVersion:1,org:org.code,bindings:[]};
+      const assets=[...await(options.readAssets??readMediaAssets)(org.code),...blobAssets,...await announcerCache.assets(org.code).catch(()=>[])],empty={schemaVersion:1,org:org.code,bindings:[]};
       if(action==='context'){const config=organizationConfig(org.code,env);if(!config.token)throw new Error();return res.status(200).json(await(options.loadSponsors??loadSponsorCatalog)(config,{...options,env}));}
       const instance=await store.get(org.code,'library');
-      if(action==='public')return res.status(200).json({org:org.code,assets,blobAvailable,uploadConfigured:blob.ready(),config:instance?.published??empty,publishedAt:instance?.publishedAt??null,storageReady,sourceBranch:env.VERCEL_GIT_COMMIT_REF??'main',sandbox:mediaTool(env).endsWith('preview')});
+      if(action==='public')return res.status(200).json({org:org.code,assets,blobAvailable,uploadConfigured:blob.ready(),announcerConfigured:!!env.ELEVENLABS_API_KEY,config:instance?.published??empty,publishedAt:instance?.publishedAt??null,storageReady,sourceBranch:env.VERCEL_GIT_COMMIT_REF??'main',sandbox:mediaTool(env).endsWith('preview')});
       if(action==='manage')return res.status(200).json({org:org.code,assets,blobAvailable,uploadConfigured:blob.ready(),instance:instance??{draft:empty,revision:0,published:null},storageReady,sandbox:mediaTool(env).endsWith('preview')});
       if(!storageReady)return fail(503,'Centrální databáze není připojená. Koncept se nezveřejnil.');
       if(!String(req.headers['content-type']??'').startsWith('application/json'))return fail(400,'Vyžadován JSON.');
@@ -43,7 +44,8 @@ export function createMediaMappingHandler(options={}){
       if(action==='publish'&&!instance)return fail(400,'Nejdříve uložte koncept.');
       const proposed=action==='save'?body.config:instance.draft;
       // Older editors do not send colors. Preserve them unless explicitly supplied ({} clears).
-      const config=mediaMapping(proposed&&!Object.hasOwn(proposed,'buttonColors')&&instance?.draft?.buttonColors?{...proposed,buttonColors:instance.draft.buttonColors}:proposed,org.code,assets);
+      const preserved=proposed&&typeof proposed==='object'?{...proposed}:proposed;for(const field of ['buttonColors','announcer'])if(preserved&&!Object.hasOwn(preserved,field)&&instance?.draft?.[field])preserved[field]=instance.draft[field];
+      const config=mediaMapping(preserved,org.code,assets);
       const targets=config.bindings.filter(b=>b.scope!=='default');
       if(targets.length){
         const scoped=organizationConfig(org.code,env);if(!scoped.token)throw new Error();
