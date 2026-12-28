@@ -45,3 +45,5 @@ if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF ==
 }
 
 if(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='codex/arena-show-v2-2'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE||'').includes('[announcer-account-check]')){const {announcerAccountProbe}=await import('./announcer-account-probe.mjs');await announcerAccountProbe();}
+
+if(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='codex/arena-show-v2-2'&&(process.env.VERCEL_GIT_COMMIT_MESSAGE||'').includes('[announcer-voice-review]')){const {announcerVoiceReview}=await import('./announcer-voice-review.mjs');await announcerVoiceReview();}
