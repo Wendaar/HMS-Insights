@@ -1,3 +1,4 @@
+import {cues} from '../show-control/model.js';
 import {effectSlots} from '../show-control/arena.js';
 export const mediaKinds=['pregame','puckdrop','goal','powerplay','ingame','victory',...effectSlots.map(([key])=>key)];
 export const mediaLabels={...Object.fromEntries(effectSlots),pregame:'Pregame mix',puckdrop:'Puck drop',goal:'Goal song / horn',powerplay:'Power play',ingame:'In-game mix',victory:'Victory song',ad:'Reklama / znělka sponzora'};
@@ -25,4 +26,21 @@ export function resolveMedia(config,assets,{org,gameId,homeId,awayId,cue,side}){
   for(const c of candidates){if(c.scope!=='default'&&!c.targetId)continue;const binding=config.bindings?.find(b=>b.scope===c.scope&&eq(b.targetId,c.targetId)&&b.cue===c.cue&&b.side===c.side);if(!binding)continue;
     const asset=assets.find(a=>a.id===binding.assetId&&(a.owner==='*'||a.owner===org)&&mediaAssetPath(a.path));return {binding,asset:asset??null,source:c.scope};}
   return null;
+}
+
+// Organization defaults identify individual HOME/AWAY pads, independently of audio bindings.
+export const colorPads=cues;
+export const isButtonColor=value=>typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value);
+export function buttonColors(value){
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length>colorPads.length)throw new TypeError('Neplatné barvy tlačítek.');
+  const result={};for(const [id,color] of Object.entries(value)){if(!colorPads.some(p=>p[0]===id)||!isButtonColor(color))throw new TypeError('Neplatné tlačítko nebo barva.');result[id]=color.toLowerCase();}return result;
+}
+export function resolveButtonColor(config,local,{org,id,kind}){
+  const own=local&&typeof local==='object'&&!Array.isArray(local)?local:{};
+  if(isButtonColor(own[id]))return {color:own[id],source:'local'};
+  // An explicit null chooses organization defaults for this pad while retaining
+  // a pre-V2.1 cue-wide override for its sibling and all other saved choices.
+  if(own[id]!==null&&isButtonColor(own[kind]))return {color:own[kind],source:'legacy'};
+  if(config?.org===org&&isButtonColor(config.buttonColors?.[id]))return {color:config.buttonColors[id],source:'organization'};
+  return {color:'#20314a',source:'default'};
 }

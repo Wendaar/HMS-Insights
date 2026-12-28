@@ -41,7 +41,9 @@ export function createMediaMappingHandler(options={}){
       let body;try{if(Buffer.byteLength(JSON.stringify(req.body??''))>100000)return fail(413,'Konfigurace je příliš velká.');body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return fail(400,'Neplatná konfigurace.');}
       if(!Number.isInteger(body?.revision)||body.revision!==(instance?.revision??0))return fail(409,'Konfiguraci mezitím změnil jiný správce. Načtěte ji znovu.');
       if(action==='publish'&&!instance)return fail(400,'Nejdříve uložte koncept.');
-      const config=mediaMapping(action==='save'?body.config:instance.draft,org.code,assets);
+      const proposed=action==='save'?body.config:instance.draft;
+      // Older editors do not send colors. Preserve them unless explicitly supplied ({} clears).
+      const config=mediaMapping(proposed&&!Object.hasOwn(proposed,'buttonColors')&&instance?.draft?.buttonColors?{...proposed,buttonColors:instance.draft.buttonColors}:proposed,org.code,assets);
       const targets=config.bindings.filter(b=>b.scope!=='default');
       if(targets.length){
         const scoped=organizationConfig(org.code,env);if(!scoped.token)throw new Error();

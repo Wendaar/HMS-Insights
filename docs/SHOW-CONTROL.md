@@ -1,10 +1,24 @@
 Ostré adresy: [Show Control](https://public.heromanagementsystem.com/show-control?org=PHM), [Media Mapping](https://public.heromanagementsystem.com/media-mapping?org=PHM), [rozcestník](https://public.heromanagementsystem.com/control?org=phm). Staré adresy `/studio/announcer` a `/studio/media-mapping` zůstávají přesměrováním.
 
-# HMS LIVE Show Control · Arena Show V2
+# HMS LIVE Show Control · Arena Show V2.1
 
 Open `/studio/announcer` or `/show-control/index.html`. Media Studio links to the panel and passes the selected organization. Designed for a separate 320–480 px browser window beside the HMS timekeeper. No production deployment or HMS writes are required.
 
 The primary shared audio setup is now [Media Mapping](MEDIA-MAPPING.md) at `/studio/media-mapping`, linked from Studio, Control Center and this panel's settings. Prepare files in GitHub once, then publish organization/team/match/sponsor assignments into the existing shared database. Published assignments override the legacy local test profiles, which remain available for regression/manual tests. Show Control refreshes central metadata on match selection and polling without interrupting the current audio track.
+
+## V2.1 · colors and configuration
+
+**Upravit tlačítka** opens local grid editing. Click a sound pad (including an unmapped one) to edit that exact HOME/AWAY button; clicking pads in edit mode never plays sound. The inline editor explicitly labels **this device** and shows whether the color comes from an individual local choice, a legacy cue-wide choice, the organization's publication or the application default. STOP ALL and the active-pad outline remain available during editing. Exit with the toolbar's **Hotovo · tlačítka**.
+
+**Barvy celé organizace** links to the existing Media Mapping color grid. Its twelve HOME/AWAY defaults are part of the existing organization draft/publication, protected by the same Operations/admin code and revision checks as sound assignments. Select colors, **Uložit koncept**, then **Zveřejnit pro Show Control**. Central colors need no assigned sound. Audio bindings, file identities and playback are unchanged. Sponsor/custom AD colors retain local editing; the central default grid targets the twelve HOME/AWAY sound pads.
+
+Precedence is individual local color → retained Arena V2 cue-wide local color → published organization color → application default. Existing local storage is never migrated, cleared or overwritten on load or publication. **Použít barvu organizace** opts the selected pad out of the legacy local color while leaving its sibling unchanged. **Použít barvy organizace na tomto zařízení** is an explicit reset of this organization's local colors. Local settings are never uploaded automatically. Older Media Mapping editors omitting the new field preserve existing central colors on save; an explicit empty color map clears central overrides.
+
+Every device loads the organization's publication on opening/selecting a match and through the existing LIVE/HYBRID metadata refresh. In manual mode **Obnovit** reloads media metadata/colors without HMS polling or interrupting audio. No new polling, database table, endpoint or external service is introduced.
+
+The match header now exposes **HOME HYPE / NEUTRAL / AWAY HYPE**, with the selected mode and favored team's actual name. The same match-scoped setting works in LIVE, HYBRID and MANUAL; event templates and speech logic are unchanged. All voice/music/effects/ducking/template sliders show current percentages, multipliers or milliseconds and update while dragging. **Test gólu · neutrálně / emotivně** plays the same sample goal using the corresponding existing template without changing the match's selected HYPE mode. Speech stays capped at 1; ElevenLabs is not implemented.
+
+Verification: 866 Node tests; `scripts/arena-configuration-browser.mjs` runs the real save/publish handler with an injected shared store and two independent browser contexts. It checks draft visibility, admin isolation, publication/republishing, individual HOME/AWAY defaults, retained legacy locals, per-pad inheritance, no audio on edit clicks, active cues, match-scoped HYPE across all three modes, live slider values, A/B goal tests and 320/360/480 px overflow. Existing Arena V2/Show Control/Media Mapping browser regressions remain available. No production writes are part of this verification.
 
 ## Arena V2 operation
 

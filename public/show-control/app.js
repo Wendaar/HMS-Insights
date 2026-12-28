@@ -3,7 +3,7 @@ import {ShowAudio} from './audio.js';
 import {effectSlots,quickAnnouncements,normalizeGoal,announcementPlan,manualPenalty,goalTemplates,templateParts} from './arena.js';
 import {defaultPronunciations,pronunciationRules} from './speech.js';
 import {fetchSponsorCatalog} from '../sponsors/model.js';
-import {resolveMedia,mediaAssetUrl} from '../media-mapping/model.js';
+import {resolveMedia,mediaAssetUrl,resolveButtonColor} from '../media-mapping/model.js';
 import {loadStudioAsset,saveStudioAsset,removeStudioAsset} from '../studio/preferences.js';
 const $=id=>document.getElementById(id),option=(value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o;};
 const notice=message=>{$('notice').textContent=message??'';};
@@ -14,7 +14,7 @@ document.querySelector('#settings h2').after(selectionDetails);
 $('openSettings').onclick=()=>{selectionDetails.open=true;selectionDetails.scrollIntoView({behavior:'smooth',block:'start'});};
 let orgs=[],selected=null,events=[],generation=0,browseVersion=0,offset=0,timer,controller,liveReady=false,lastRead=0,padVersion=0,pollInFlight=null;
 let catalog=null,sponsorVersion=0,activeAnnouncement=null;
-let centralMedia=null,mappingVersion=0,liveSnapshot=null,arenaSession=null;
+let centralMedia=null,mappingVersion=0,liveSnapshot=null,arenaSession=null,colorEditing=false,editingPad=null;
 const remote=()=>['live','hybrid'].includes(mode());
 const assets=new Map(),synth=globalThis.speechSynthesis;
 const audio=new ShowAudio({onChange:message=>{if(message)notice(message);$('now').textContent=Object.entries(audio.tracks).map(([channel,t])=>`${channel==='bed'?'Hudba':'Efekt'}: ${t.label}`).join(' · ')||(audio.speaking?'Hlasatel · sekvence probíhá':'Žádný zvuk nehraje');syncActivePads();}});
@@ -25,7 +25,7 @@ const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{notice('Nastavení nelze uložit v tomto prohlížeči.');}}
 const hypeKey=()=>`show:hype:v2:${org()}:${gameId()}`;
 function loadArena(){arenaSession=readLocal(arenaKey(),null);if(!arenaSession||typeof arenaSession.id!=='string')arenaSession={id:'arena-'+crypto.randomUUID(),home:{name:''},away:{name:''}};for(const side of ['home','away']){const t=arenaSession[side]??{};$(side+'Name').value=t.name??'';$(side+'Short').value=t.shortName??'';$(side+'Pronunciation').value=t.pronunciation??'';}writeLocal(arenaKey(),arenaSession);}
-function syncArena(){const saved=readLocal(hypeKey(),'neutral');$('hype').value=['neutral','home','away'].includes(saved)?saved:'neutral';$('manualTeams').hidden=!['manual','hybrid'].includes(mode());}
+function syncArena(){const saved=readLocal(hypeKey(),'neutral');$('hype').value=['neutral','home','away'].includes(saved)?saved:'neutral';$('manualTeams').hidden=!['manual','hybrid'].includes(mode());renderHype();}
 function arenaTeams(){return Object.fromEntries(['home','away'].map(side=>[side,{...selected?.[side],...(mode()==='manual'?arenaSession?.[side]:{}),...(mode()==='hybrid'&&arenaSession?.[side]?.name?arenaSession[side]:{})}]));}
 function syncActivePads(){for(const b of document.querySelectorAll('[data-play-id]')){const active=b.dataset.playId===audio.activeId;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));}}
 function applyPronunciations(){audio.pronunciations=[...['home','away'].flatMap(side=>{const t=arenaTeams()[side];return t?.name&&t?.pronunciation?[[t.name,t.pronunciation]]:[];}),...pronunciationRules($('pronunciations').value)];}
@@ -37,6 +37,7 @@ const staleMs=()=>Math.max(45000,pollMs()+20000);
 function rememberSelection(){try{localStorage.setItem('show:last-org:v1',org());localStorage.setItem(`show:selection:v1:${org()}`,JSON.stringify({mode:mode(),gameId:remote()&&validGame(selected?.id)?selected.id:null,label:selected?.home&&selected?.away?`${selected.home.name} × ${selected.away.name}`:'Obnovený zápas',filter:$('filter').value}));}catch{notice('Vybraný zápas nelze v tomto prohlížeči zapamatovat.');}}
 function restoreSelection(){try{const saved=JSON.parse(localStorage.getItem(`show:selection:v1:${org()}`)??'null');if(!saved)return;if(['live','hybrid','manual','test'].includes(saved.mode))$('mode').value=saved.mode;if([...$('filter').options].some(o=>o.value===saved.filter))$('filter').value=saved.filter;if(['live','hybrid'].includes(saved.mode)&&validGame(saved.gameId)){$('game').append(option(saved.gameId,typeof saved.label==='string'?saved.label.slice(0,240):'Obnovený zápas'));$('game').value=saved.gameId;}}catch{}}
 function saveVoice(){
+  updateSliderValues();
   audio.rate=Number($('rate').value);audio.pitch=Number($('pitch').value);audio.pauseMs=Number($('speechPause').value);
   audio.volume=Number($('volume').value)/100;audio.effectVolume=Number($('effectVolume').value)/100;audio.voiceVolume=Number($('voiceVolume').value)/100;audio.duck=Number($('duck').value)/100;audio.duckEnabled=$('duckEnabled').checked;
   applyPronunciations();audio.levels();writeLocal(`show:voice:v1:${org()}`,{rate:audio.rate,pitch:audio.pitch,pauseMs:audio.pauseMs,pronunciations:$('pronunciations').value.slice(0,12000),pollInterval:$('pollInterval').value,voice:$('voice').value,volume:audio.volume,effectVolume:audio.effectVolume,voiceVolume:audio.voiceVolume,duck:audio.duck,duckEnabled:audio.duckEnabled});
@@ -48,7 +49,7 @@ function loadVoice(){
   $('pollInterval').value=['10','30'].includes(saved.pollInterval)?saved.pollInterval:'30';
   for(const [id,key,fallback] of [['volume','volume',.65],['effectVolume','effectVolume',.65],['voiceVolume','voiceVolume',1],['duck','duck',.12]])$(id).value=bounded(key,0,1,fallback)*100;
   $('duckEnabled').checked=saved.duckEnabled===true;voices();
-  audio.rate=Number($('rate').value);audio.pitch=Number($('pitch').value);audio.pauseMs=Number($('speechPause').value);audio.volume=Number($('volume').value)/100;audio.effectVolume=Number($('effectVolume').value)/100;audio.voiceVolume=Number($('voiceVolume').value)/100;audio.duck=Number($('duck').value)/100;audio.duckEnabled=$('duckEnabled').checked;applyPronunciations();audio.levels();
+  audio.rate=Number($('rate').value);audio.pitch=Number($('pitch').value);audio.pauseMs=Number($('speechPause').value);audio.volume=Number($('volume').value)/100;audio.effectVolume=Number($('effectVolume').value)/100;audio.voiceVolume=Number($('voiceVolume').value)/100;audio.duck=Number($('duck').value)/100;audio.duckEnabled=$('duckEnabled').checked;applyPronunciations();audio.levels();updateSliderValues();
 }
 for(const id of ['rate','pitch','speechPause','pronunciations','volume','effectVolume','voiceVolume','duck','duckEnabled','voice'])$(id).onchange=saveVoice;
 for(const id of ['rate','pitch','speechPause','volume','effectVolume','voiceVolume','duck'])$(id).oninput=saveVoice;
@@ -71,7 +72,7 @@ $('addAd').onclick=()=>{const name=$('adName').value.trim();if(!name)return noti
 function key(){return ledgerKey(org(),gameId(),mode()==='hybrid'?'live':mode());}
 function persist(){try{localStorage.setItem(key(),JSON.stringify(events));}catch{notice('Historii nelze uložit. Neobnovujte stránku během obsluhy zápasu.');}}
 function restore(){try{const rows=JSON.parse(localStorage.getItem(key())??'[]');events=Array.isArray(rows)?rows.filter(e=>typeof e.id==='string'&&typeof e.text==='string'&&['New','Playing','Done','Skipped'].includes(e.status)).map(e=>({...e,status:e.status==='Playing'?'New':e.status})):[];}catch{events=[];}}
-function reset(){generation++;padVersion++;sponsorVersion++;for(const b of document.querySelectorAll('.pad'))b.disabled=true;clearTimeout(timer);controller?.abort();audio.stop();activeAnnouncement=null;centralMedia=null;mappingVersion++;assets.clear();liveReady=false;lastRead=0;liveSnapshot=null;events=[];render();}
+function reset(){setColorEditing(false);generation++;padVersion++;sponsorVersion++;$('pads').replaceChildren();$('adPads').replaceChildren();$('adCount').textContent='0';clearTimeout(timer);controller?.abort();audio.stop();activeAnnouncement=null;centralMedia=null;mappingVersion++;assets.clear();liveReady=false;lastRead=0;liveSnapshot=null;events=[];render();}
 function connection(message,state='error'){$('connection').textContent=message;$('connection').dataset.state=state;}
 function render(){
   $('events').replaceChildren();const visible=events.filter(e=>!e.withdrawn).slice(-Number($('count').value)).reverse();
@@ -92,6 +93,7 @@ function render(){
 }
 function voice(){return synth?.getVoices().find(v=>v.voiceURI===$('voice').value);}
 function speakEvent(e){
+  if(!allowPlayback())return;
   if(remote()&&(!liveReady||Date.now()-lastRead>staleMs()))return notice('LIVE data nejsou aktuální. Nejdříve je obnovte.');
   const v=voice();if(!v)return notice('V zařízení není dostupný český hlas. Doplňte jej v nastavení systému a obnovte stránku.');
   audio.cancel(audio.duckEnabled);const revision=signature(e),run=generation,id=e.id;activeAnnouncement={id,revision};finishAnnouncement(events,id,revision,'Playing');persist();render();
@@ -115,7 +117,7 @@ async function poll(run=generation){
   try{const data=await get('/api/broadcast?'+new URLSearchParams({org:currentOrg,gameId:current,live:'1'}),requestController.signal);if(run!==generation)return;
     if(data.org!==currentOrg||data.gameId?.toLowerCase()!==current.toLowerCase()||data.schemaVersion!==1)throw new Error('Odpověď neodpovídá vybrané organizaci a zápasu.');
     selected={id:current,home:data.home,away:data.away};liveSnapshot=data;$('match').textContent=`${data.home.name} × ${data.away.name}`;
-    rememberSelection();
+    rememberSelection();renderHype();
     const feed=data.showControl;if(mode()==='live'&&(!feed||!Array.isArray(feed.events)||!feed.types?.length))throw new Error('LIVE kolekce událostí nejsou dostupné. Lze použít ruční test.');
     if(events.some(e=>e.status==='Playing'&&feed?.types.includes(e.type)&&!feed.events.some(n=>n.id===e.id&&signature(n)===signature(e))))audio.cancel();
     events=reconcile(events,feed?.events??[],feed?.types??[]);persist();liveReady=true;lastRead=Date.now();
@@ -137,39 +139,57 @@ async function resolveAsset(cue,currentOrg){const mapped=resolveMedia(centralMed
 async function loadPads(){
   const version=++padVersion,current=org(),activeCues=[...cues,...adCues(activeAds())];setupKinds();
   const buttons=[];
-  for(const cue of activeCues){const b=document.createElement('button');b.className='pad';b.dataset.cue=cue[0];b.dataset.playId=cue[0];setPadColor(b,cue[3]);const title=document.createElement('strong');title.textContent=cue[3].startsWith('ad:')?cue[2]:cue[1];const side=document.createElement('span');side.textContent=cue[3].startsWith('ad:')?cue[1]:cue[2];const hint=document.createElement('small');b.append(title,side,hint);b.disabled=true;b.onclick=()=>playCue(cue);buttons.push(b);}
-  try{const values=await Promise.all(activeCues.map(c=>resolveAsset(c,current)));if(version!==padVersion||current!==org())return;assets.clear();values.forEach((asset,i)=>{assets.set(activeCues[i][0],asset);const b=buttons[i];b.disabled=!asset||asset.missing;b.lastChild.textContent=asset?`${asset.sourceLabel??(asset.key.includes(':team:')?'Tým':asset.key.includes(':organization:')?'Organizace':'Výchozí')} · ${asset.name}`:'Nenastaveno · přiřaďte v Media Mapping';});$('pads').replaceChildren(...buttons.filter((_,i)=>!activeCues[i][3].startsWith('ad:')));$('adPads').replaceChildren(...buttons.filter((_,i)=>activeCues[i][3].startsWith('ad:')));$('adCount').textContent=String(activeCues.length-cues.length);}catch{if(version===padVersion)notice('Úložiště zvuků není dostupné v tomto prohlížeči.');}
-  syncActivePads();updateAssetLabel();
+  for(const cue of activeCues){const b=document.createElement('button');b.className='pad';b.dataset.cue=cue[0];b.dataset.playId=cue[0];b.dataset.kind=cue[3];setPadColor(b,cue[0],cue[3]);const title=document.createElement('strong');title.textContent=cue[3].startsWith('ad:')?cue[2]:cue[1];const side=document.createElement('span');side.textContent=cue[3].startsWith('ad:')?cue[1]:cue[2];const hint=document.createElement('small');b.append(title,side,hint);b.disabled=true;b.onclick=()=>colorEditing?openPadEditor(b):playCue(cue);buttons.push(b);}
+  try{const values=await Promise.all(activeCues.map(c=>resolveAsset(c,current)));if(version!==padVersion||current!==org())return;assets.clear();values.forEach((asset,i)=>{assets.set(activeCues[i][0],asset);const b=buttons[i];b.dataset.available=String(!!asset&&!asset.missing);b.disabled=!colorEditing&&b.dataset.available!=='true';b.lastChild.textContent=asset?`${asset.sourceLabel??(asset.key.includes(':team:')?'Tým':asset.key.includes(':organization:')?'Organizace':'Výchozí')} · ${asset.name}`:'Nenastaveno · přiřaďte v Media Mapping';});const edited=editingPad?.id;$('colorTools').after($('padEditor'));$('pads').replaceChildren(...buttons.filter((_,i)=>!activeCues[i][3].startsWith('ad:')));$('adPads').replaceChildren(...buttons.filter((_,i)=>activeCues[i][3].startsWith('ad:')));$('adCount').textContent=String(activeCues.length-cues.length);if(edited&&colorEditing){const tile=buttons.find(b=>b.dataset.cue===edited);if(tile)openPadEditor(tile,false);else closePadEditor();}}catch{if(version===padVersion)notice('Úložiště zvuků není dostupné v tomto prohlížeči.');}
+  syncActivePads();refreshColorLinks();updateAssetLabel();
 }
-async function playCue(cue){const asset=assets.get(cue[0]);if(!asset||asset.missing)return;try{await audio.play(asset.blob??asset.url,cueChannel(cue[3]),{loop:asset.binding?.loop??['pregame','ingame'].includes(cue[3]),gain:asset.binding?.volume??1,label:cue[1]+' '+cue[2],id:cue[0]});}catch{notice('Zvuk se nepodařilo spustit. Ověřte formát souboru a jeho dostupnost.');}}
+async function playCue(cue){if(!allowPlayback())return;const asset=assets.get(cue[0]);if(!asset||asset.missing)return;try{await audio.play(asset.blob??asset.url,cueChannel(cue[3]),{loop:asset.binding?.loop??['pregame','ingame'].includes(cue[3]),gain:asset.binding?.volume??1,label:cue[1]+' '+cue[2],id:cue[0]});}catch{notice('Zvuk se nepodařilo spustit. Ověřte formát souboru a jeho dostupnost.');}}
 function editKey(){const p=$('profile').value,kind=$('kind').value;if(kind.startsWith('ad:'))return profileKeys(org(),null,kind)[0];if(p.startsWith('team-')){const id=team(p.slice(5));if(!id)throw new Error('Nejdříve načtěte zápas nebo zvolte ruční test.');return profileKeys(org(),id,kind)[0];}return `show:v1:${org()}:${p}:${kind}`;}
 async function updateAssetLabel(){let k;try{k=editKey();const data=await loadStudioAsset(k);if(k===editKey())$('asset').textContent=data?`V profilu: ${data.name}`:'Profil je prázdný. Použije se organizace nebo výchozí zvuk.';}catch(error){$('asset').textContent=error.message;}}
 $('upload').onchange=async()=>{const file=$('upload').files[0];if(!file)return;if(file.size>30*1024*1024||!(/\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i.test(file.name)||file.type.startsWith('audio/')))return notice('Vyberte audio soubor do 30 MB.');try{await saveStudioAsset(editKey(),{blob:file,name:file.name});notice('Zvuk uložen do profilu v tomto prohlížeči.');await loadPads();}catch(error){notice('Zvuk nelze uložit. '+error.message);}finally{$('upload').value='';}};
 $('clear').onclick=async()=>{try{await removeStudioAsset(editKey());await loadPads();}catch(error){notice(error.message);}};
 $('profile').onchange=updateAssetLabel;$('kind').onchange=()=>{updateAssetLabel();$('padColor').value=readColors()[$('kind').value]??'#20314a';};
 $('stop').onclick=()=>{audio.stop();render();notice('Všechny zvuky a hlasatel zastaveny.');};
-$('pause').onclick=()=>{audio.pause();notice('Zvuk i hlasatel pozastaveny.');};$('resume').onclick=()=>audio.resume().then(()=>notice('Přehrávání obnoveno.')).catch(()=>notice('Zvuk nelze obnovit. Zkuste povel znovu.'));
-$('voiceTest').onclick=()=>{const v=voice();if(!v)return notice('Český hlas není dostupný.');try{audio.speak('Vítejte na dnešním utkání. Hlasatel je připraven.',v,()=>{});}catch(error){notice(error.message);}};
-$('mode').onchange=()=>{choose();if(remote())browse();};$('game').onchange=choose;$('refresh').onclick=()=>{if(!remote())notice('Ruční režim nepoužívá LIVE API.');else choose();};
+$('pause').onclick=()=>{audio.pause();notice('Zvuk i hlasatel pozastaveny.');};$('resume').onclick=()=>{if(!allowPlayback())return;return audio.resume().then(()=>notice('Přehrávání obnoveno.')).catch(()=>notice('Zvuk nelze obnovit. Zkuste povel znovu.'));};
+$('voiceTest').onclick=()=>{if(!allowPlayback())return;const v=voice();if(!v)return notice('Český hlas není dostupný.');try{audio.speak('Vítejte na dnešním utkání. Hlasatel je připraven.',v,()=>{});}catch(error){notice(error.message);}};
+$('mode').onchange=()=>{choose();if(remote())browse();};$('game').onchange=choose;$('refresh').onclick=()=>{if(!remote())loadCentralMedia().then(()=>loadPads());else choose();};
 $('org').onchange=()=>{browseVersion++;reset();selected=null;$('game').replaceChildren(option('','Vyberte zápas'));offset=0;restoreSelection();choose();browse();};
 $('filter').onchange=()=>{offset=0;browse();};$('browse').onclick=()=>browse();$('previous').onclick=()=>{offset=Math.max(0,offset-20);browse();};$('next').onclick=()=>{offset+=20;browse();};$('count').onchange=render;
 function testEvent(edit=false,duplicate=false){if(mode()!=='test')return;const value=$('testText').value.trim();if(!value)return;const old=events.filter(e=>!e.withdrawn).at(-1);if((edit||duplicate)&&!old)return notice('Nejdříve přidejte testovací událost.');const incoming=events.map(e=>({...e}));if(edit){const i=incoming.findIndex(e=>e.id===old.id);incoming[i]={...old,text:value};if(old.status==='Playing')audio.cancel();}else if(!duplicate)incoming.push({id:'test:'+crypto.randomUUID(),type:$('testType').value,side:'home',period:null,clock:null,text:value});events=reconcile(events,incoming,[]);persist();render();notice(duplicate?'Stejné ID přijato znovu · žádný nový event.':edit?'Oprava přijata pod stejným ID.':'Testovací event přidán.');}
 $('addTest').onclick=()=>testEvent();$('editTest').onclick=()=>testEvent(true);$('duplicateTest').onclick=()=>testEvent(false,true);
 
-function readColors(){return readLocal(`show:colors:v2:${org()}`,{});}
-function setPadColor(button,kind){const color=readColors()[kind];if(/^#[a-f0-9]{6}$/i.test(color??''))button.style.setProperty('--pad-color',color);}
-$('padColor').oninput=()=>{const colors=readColors();colors[$('kind').value]=$('padColor').value;writeLocal(`show:colors:v2:${org()}`,colors);loadPads();};
-$('resetColor').onclick=()=>{const colors=readColors();delete colors[$('kind').value];writeLocal(`show:colors:v2:${org()}`,colors);$('padColor').value='#20314a';loadPads();};
+
+function allowPlayback(){if(!colorEditing)return true;notice('Nejdříve ukončete režim Upravit tlačítka.');return false;}
+const colorsKey=()=>`show:colors:v2:${org()}`;
+function readColors(){const value=readLocal(colorsKey(),{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
+function padColor(id,kind){return resolveButtonColor(centralMedia?.config,readColors(),{org:org(),id,kind});}
+function setPadColor(button,id,kind){const result=padColor(id,kind);button.style.setProperty('--pad-color',result.color);button.dataset.colorSource=result.source;}
+function refreshPadColors(){for(const b of document.querySelectorAll('.pad'))setPadColor(b,b.dataset.cue,b.dataset.kind);if(editingPad)showPadColorSource();}
+function refreshColorLinks(){const query=new URLSearchParams({org:org()});$('organizationColors').href='/media-mapping?'+query+'#buttonColors';}
+function closePadEditor(){const panel=$('padEditor');panel.hidden=true;$('colorTools').after(panel);editingPad=null;}
+function setColorEditing(value){colorEditing=value;$('inheritAllColors').hidden=!value;$('editColors').setAttribute('aria-pressed',String(value));$('editColors').textContent=value?'Hotovo · tlačítka':'Upravit tlačítka';$('colorMode').textContent=value?'Lokální úpravy tohoto zařízení · kliknutí na zvukové tlačítko nyní upravuje barvu a nepřehrává zvuk.':'Místní barvy tohoto zařízení mají přednost před zveřejněnými barvami organizace.';document.querySelector('[aria-label="Zvukové povely"]').classList.toggle('editing-colors',value);if(!value)closePadEditor();for(const b of document.querySelectorAll('.pad'))b.disabled=!value&&b.dataset.available!=='true';}
+function showPadColorSource(){if(!editingPad)return;const value=padColor(editingPad.id,editingPad.kind);$('editPadColor').value=value.color;$('padColorSource').textContent=({local:'Vlastní barva tohoto tlačítka na tomto zařízení.',legacy:'Zachovaná lokální barva celého povelu z Arena V2.',organization:'Zveřejněná výchozí barva organizace.',default:'Výchozí vzhled aplikace · organizace barvu nezveřejnila.'})[value.source];}
+function openPadEditor(button,focus=true){editingPad={id:button.dataset.cue,kind:button.dataset.kind};$('editingPadName').textContent=button.querySelector('strong').textContent+' · '+button.querySelector('span').textContent;const siblings=[...button.parentElement.querySelectorAll(':scope > .pad')],index=siblings.indexOf(button);(index%2===0&&siblings[index+1]?siblings[index+1]:button).after($('padEditor'));$('padEditor').hidden=false;showPadColorSource();const central=editingPad.id.startsWith('ad:')?null:'/media-mapping?'+new URLSearchParams({org:org(),button:editingPad.id})+'#buttonColors';$('editCentralColor').hidden=!central;if(central)$('editCentralColor').href=central;if(focus)$('editPadColor').focus();}
+$('editColors').onclick=()=>setColorEditing(!colorEditing);
+$('closePadEditor').onclick=closePadEditor;
+$('editPadColor').oninput=()=>{if(!colorEditing||!editingPad)return;const colors=readColors();colors[editingPad.id]=$('editPadColor').value;writeLocal(colorsKey(),colors);refreshPadColors();};
+$('inheritPadColor').onclick=()=>{if(!editingPad)return;const colors=readColors();colors[editingPad.id]=null;writeLocal(colorsKey(),colors);refreshPadColors();};
+$('inheritAllColors').onclick=()=>{writeLocal(colorsKey(),{});refreshPadColors();notice('Toto zařízení používá zveřejněné barvy organizace.');};
+$('padColor').oninput=()=>{const colors=readColors();colors[$('kind').value]=$('padColor').value;writeLocal(colorsKey(),colors);refreshPadColors();};
+$('resetColor').onclick=()=>{const colors=readColors(),kind=$('kind').value;delete colors[kind];for(const [id,,,cue] of cues)if(cue===kind)delete colors[id];writeLocal(colorsKey(),colors);$('padColor').value='#20314a';refreshPadColors();};
 async function resolveEffect(slot,side=null){return resolveAsset([slot,slot,side==='away'?'AWAY':side==='home'?'HOME':'BOTH',slot],org());}
 function speakManual(event,id='manual'){
+  if(!allowPlayback())return;
   const v=voice();if(!v)return notice('Český hlas není dostupný. Vyberte jej v nastavení hlasatele.');
   applyPronunciations();try{audio.sequence(announcementPlan(event,$('hype').value,arenaTeams(),readTemplates()),v,status=>notice(status==='Done'?'Hlášení dokončeno.':'Hlášení přerušeno.'),{id,resolveSlot:slot=>resolveEffect(slot,event.side)});}catch(error){notice(error.message);}
 }
-for(const [id,label,text] of quickAnnouncements){const button=document.createElement('button');button.textContent=label;button.dataset.playId='quick:'+id;button.onclick=()=>{const v=voice();if(!v)return notice('Český hlas není dostupný.');applyPronunciations();audio.sequence([{slot:'attention-chime'},{text}],v,()=>{},{id:'quick:'+id,resolveSlot:slot=>resolveEffect(slot)});};$('quickPads').append(button);}
+for(const [id,label,text] of quickAnnouncements){const button=document.createElement('button');button.textContent=label;button.dataset.playId='quick:'+id;button.onclick=()=>{if(!allowPlayback())return;const v=voice();if(!v)return notice('Český hlas není dostupný.');applyPronunciations();audio.sequence([{slot:'attention-chime'},{text}],v,()=>{},{id:'quick:'+id,resolveSlot:slot=>resolveEffect(slot)});};$('quickPads').append(button);}
 const custom=document.createElement('button');custom.textContent='Vlastní text ↓';custom.onclick=()=>$('customText').focus();$('quickPads').append(custom);
 $('sayCustom').dataset.playId='custom';$('sayCustom').onclick=()=>{const text=$('customText').value.trim();if(text)speakManual({type:'other',text},'custom');else notice('Zadejte text hlášení.');};
-$('hype').onchange=()=>writeLocal(hypeKey(),$('hype').value);
-$('saveTeams').onclick=()=>{if(!['manual','hybrid'].includes(mode()))return;for(const side of ['home','away'])arenaSession[side]={name:$(side+'Name').value.trim(),shortName:$(side+'Short').value.trim(),pronunciation:$(side+'Pronunciation').value.trim()};writeLocal(arenaKey(),arenaSession);if(mode()==='manual'){$('match').textContent=(arenaSession.home.name||'Domácí')+' × '+(arenaSession.away.name||'Hosté');selected.home={id:arenaSession.id+'-home',...arenaSession.home};selected.away={id:arenaSession.id+'-away',...arenaSession.away};}applyPronunciations();notice('Nastavení týmů uloženo pro toto ruční utkání.');};
+function renderHype(){const value=$('hype').value;for(const b of document.querySelectorAll('[data-hype]')){b.setAttribute('aria-pressed',String(b.dataset.hype===value));b.disabled=!selected;}const name=arenaTeams()[value]?.name||(value==='home'?'Domácí':'Hosté');$('hypeTeam').textContent=value==='neutral'?'NEUTRAL · oba týmy stejně':'Favorizovaný tým: '+name;}
+$('hype').onchange=()=>{writeLocal(hypeKey(),$('hype').value);renderHype();};
+for(const b of document.querySelectorAll('[data-hype]'))b.onclick=()=>{$('hype').value=b.dataset.hype;$('hype').onchange();};
+$('saveTeams').onclick=()=>{if(!['manual','hybrid'].includes(mode()))return;for(const side of ['home','away'])arenaSession[side]={name:$(side+'Name').value.trim(),shortName:$(side+'Short').value.trim(),pronunciation:$(side+'Pronunciation').value.trim()};writeLocal(arenaKey(),arenaSession);if(mode()==='manual'){$('match').textContent=(arenaSession.home.name||'Domácí')+' × '+(arenaSession.away.name||'Hosté');selected.home={id:arenaSession.id+'-home',...arenaSession.home};selected.away={id:arenaSession.id+'-away',...arenaSession.away};}applyPronunciations();renderHype();notice('Nastavení týmů uloženo pro toto ruční utkání.');};
 $('newArena').onclick=()=>{if(mode()!=='manual')return;audio.stop();arenaSession={id:'arena-'+crypto.randomUUID(),home:{name:''},away:{name:''}};writeLocal(arenaKey(),arenaSession);choose();};
 function manualFields(){$('goalFields').hidden=$('manualType').value!=='goal';$('penaltyFields').hidden=$('manualType').value!=='penalty';}
 function freshSnapshot(){return remote()&&liveReady&&Date.now()-lastRead<=staleMs()?liveSnapshot:null;}
@@ -195,13 +215,18 @@ $('manualForm').onsubmit=event=>{
 
 const templateKey=()=>`show:templates:v2:${org()}`;
 function readTemplates(){return goalTemplates(readLocal(templateKey(),null));}
-function loadTemplateFields(){const style=readTemplates()[$('templateMode').value][$('templatePart').value||'time'];$('templateRate').value=style.rate;$('templatePitch').value=style.pitch;$('templatePause').value=style.pauseMs;}
+function loadTemplateFields(){const style=readTemplates()[$('templateMode').value][$('templatePart').value||'time'];$('templateRate').value=style.rate;$('templatePitch').value=style.pitch;$('templatePause').value=style.pauseMs;updateSliderValues();}
 $('templatePart').replaceChildren(...templateParts.map(([key,label])=>option(key,label)));
 $('templateMode').onchange=loadTemplateFields;$('templatePart').onchange=loadTemplateFields;
 for(const id of ['templateRate','templatePitch','templatePause'])$(id).oninput=()=>{const templates=readTemplates();templates[$('templateMode').value][$('templatePart').value]={rate:Number($('templateRate').value),pitch:Number($('templatePitch').value),pauseMs:Number($('templatePause').value)};writeLocal(templateKey(),templates);};
 $('templateReset').onclick=()=>{writeLocal(templateKey(),null);loadTemplateFields();};
-$('templateTest').onclick=()=>{const v=voice();if(!v)return notice('Český hlas není dostupný.');const goal={side:'home',team:arenaTeams().home?.name||'domácích',clock:'14:16',scorer:{number:10,name:'Milan Nový'}};applyPronunciations();audio.sequence(announcementPlan({type:'goal',goal},$('templateMode').value==='hype'?'home':'neutral',arenaTeams(),readTemplates()),v,()=>{},{resolveSlot:slot=>resolveEffect(slot,'home')});};
+function testGoal(style){if(!allowPlayback())return;const v=voice();if(!v)return notice('Český hlas není dostupný.');const goal={side:'home',team:arenaTeams().home?.name||'domácích',clock:'14:16',scorer:{number:10,name:'Milan Nový'}};applyPronunciations();audio.sequence(announcementPlan({type:'goal',goal},style==='hype'?'home':'neutral',arenaTeams(),readTemplates()),v,()=>{},{resolveSlot:slot=>resolveEffect(slot,'home')});}
+$('templateTest').onclick=()=>testGoal($('templateMode').value);
+$('testNeutralGoal').onclick=()=>testGoal('neutral');$('testHypeGoal').onclick=()=>testGoal('hype');
 
+function updateSliderValues(){for(const input of document.querySelectorAll('input[type="range"]')){const value=Number(input.value),unit=['rate','pitch','templateRate','templatePitch'].includes(input.id)?'×':['speechPause','templatePause'].includes(input.id)?' ms':' %';let output=document.getElementById(input.id+'Value');if(!output){output=document.createElement('output');output.id=input.id+'Value';output.setAttribute('for',input.id);input.before(output);}const text=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2}).format(value)+unit;output.value=text;input.setAttribute('aria-valuetext',text);}}
+for(const input of document.querySelectorAll('input[type="range"]'))input.addEventListener('input',updateSliderValues);
+updateSliderValues();
 window.addEventListener('pagehide',()=>{clearTimeout(timer);controller?.abort();audio.stop();});
 async function init(){try{const data=await get('/api/studio?catalog=1');orgs=data.organizations;if(!orgs?.length)throw new Error('Žádná připojená organizace.');$('org').replaceChildren(...orgs.map(o=>option(o.code,o.name)));let storedOrg;try{storedOrg=localStorage.getItem('show:last-org:v1');}catch{}const requested=new URLSearchParams(location.search).get('org')??storedOrg;if(requested&&!orgs.some(o=>o.code===requested))throw new Error('Požadovaná organizace není dostupná.');if(requested)$('org').value=requested;$('org').disabled=false;restoreSelection();const requestedMode=new URLSearchParams(location.search).get('mode');if(['live','hybrid','manual','test'].includes(requestedMode))$('mode').value=requestedMode;const requestedGame=new URLSearchParams(location.search).get('gameId');if(validGame(requestedGame)&&!['manual','test'].includes(requestedMode)){$('mode').value=requestedMode==='hybrid'?'hybrid':'live';if(![...$('game').options].some(o=>o.value===requestedGame))$('game').append(option(requestedGame,'Vybraný zápas z rozcestníku'));$('game').value=requestedGame;}await choose();browse();}catch(error){$('org').replaceChildren(option('LOCAL-TEST','Lokální test · bez organizace'));$('mode').value='manual';$('org').disabled=false;await choose();notice('Katalog organizací není dostupný. '+error.message);}}
 init();
