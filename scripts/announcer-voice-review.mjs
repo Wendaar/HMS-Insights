@@ -32,8 +32,10 @@ export async function announcerVoiceReview(){
   }state.status='complete';}catch(e){state.status='stopped';state.error=e.message;}
   row=await store.save(org,slug,state,row.revision,null);if(!row)throw Error('Review completion conflict');
  }
+ const verified=await provider.inspect(janVoice);if(verified.subscriptionStatus===200){row.draft.usageAfter=verified.subscription.used;row.draft.accountDelta=verified.subscription.used-row.draft.baseline;}
  await mkdir('public/announcer-review',{recursive:true});
  for(let i=0;i<row.draft.samples.length;i++){const clip=await store.get(org,slug+'-clip-'+i);await writeFile('public/announcer-review/'+row.draft.samples[i].file,Buffer.from(clip.draft.base64,'base64'));}
  await writeFile('public/announcer-review/report.json',JSON.stringify(row.draft,null,2));
+ await writeFile('public/announcer-review/index.html', '<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Arena AI · hlasové porovnání</title><body><h1>Jan · skutečné hlasové ukázky</h1><p>Preview test. Již hotové klipy: přehrání nic negeneruje. Stejný gól ve všech modelech. Časy níže měří server → hotový zvuk, nikoli celé kliknutí v aplikaci.</p>'+row.draft.samples.map(s=>'<section><h2>'+s.modelId+' · '+s.style+'</h2><p>'+s.elapsedMs+' ms · '+s.chargedCredits+' účtovaných kreditů</p><audio controls preload="none" src="'+s.file+'"></audio></section>').join('')+'<p>Celkem '+row.draft.reserved+' vstupních znaků, '+row.draft.samples.reduce((n,s)=>n+s.chargedCredits,0)+' potvrzených character-cost kreditů. Limit 2 000.</p></body></html>');
  console.log('ANNOUNCER_VOICE_REVIEW '+JSON.stringify(row.draft));
 }
